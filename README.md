@@ -1,0 +1,49 @@
+# Guía de flujos de trabajo con agentes
+
+Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos, patrones de arquitectura, arquetipos reutilizables, método de diseño y plantillas. Incluye su aplicación al desarrollo de software (desarrollo agéntico), a migraciones a gran escala y a la protección de datos, y perfiles de ejemplo para uso personal, empresa privada y Administración General del Estado.
+
+> **Trabajo personal.** No representa la posición de ningún organismo ni empresa. Elaborado con asistencia de IA y revisado por el autor. No es asesoramiento jurídico.
+
+## Estado
+
+- **Revisado:** 8 de diciembre de 2026. Próxima revisión: marzo de 2027.
+- **Validación:** los arquetipos y el método aún no se han validado en un caso real completo. El plan está en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
+- **Contenido volátil** (normas, servicios, productos, versiones): marcado con *[Volátil]*.
+
+## Contenido
+
+| Ruta | Qué es |
+|---|---|
+| [`docs/index.md`](docs/index.md) | Portada: mapa de la documentación y códigos |
+| [`docs/guia/`](docs/guia/) | La guía, en 15 páginas |
+| [`docs/perfiles/`](docs/perfiles/) | Perfiles de organización de ejemplo: personal, empresa privada, AGE |
+| [`docs/fichas/`](docs/fichas/) | Fichas de flujo resueltas (anonimización de consultas a modelos públicos) |
+| [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |
+| [`docs/validacion/`](docs/validacion/) | Banco de pruebas y plan de validación |
+| [`docs/plantillas/`](docs/plantillas/) | Plantillas reutilizables |
+| [`tools/comprobar.py`](tools/comprobar.py) | Comprobaciones de coherencia (fechas de revisión, códigos, enlaces internos) |
+
+## Leer como sitio web
+
+```bash
+pip install mkdocs-material
+mkdocs serve
+```
+
+## Contribuir
+
+Las propuestas de cambio son bienvenidas mediante *issues* o *pull requests*. Antes de enviar una:
+
+```bash
+python tools/comprobar.py
+mkdocs build --strict
+```
+
+Las instrucciones para agentes que trabajen en este repositorio están en [`AGENTS.md`](AGENTS.md).
+
+## Licencia
+
+- Documentación: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+- Código y plantillas ejecutables: [EUPL 1.2](LICENSES/EUPL-1.2.txt).
+
+Detalle en [`LICENSE.md`](LICENSE.md).

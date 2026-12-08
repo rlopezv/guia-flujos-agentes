@@ -1,0 +1,36 @@
+# Plantilla: instrucciones del proyecto (`AGENTS.md`)
+
+Contrato mínimo de un repositorio para el desarrollo agéntico (A9). Se explica en [Desarrollo agéntico](../guia/08-desarrollo-agentico.md) y en el [ejemplo con OpenCode](../ejemplos/opencode/marco.md).
+
+```markdown
+# <nombre del servicio>
+
+## Qué es
+Una o dos frases: qué hace, quién lo usa, con qué otros sistemas habla.
+
+## Clasificación
+<público | interno | confidencial | restringido>, según el perfil de organización.
+
+## Cómo se trabaja aquí
+- Comprobar un cambio: `<comando único>` (build + tests + lint + tipos). Un cambio no está terminado si falla.
+- Tests de un módulo: `<comando>`
+- Arrancar en local: `<comando>`
+
+## Estructura
+- `<carpeta>/`: <qué contiene y qué no>
+
+## Convenciones
+- <convención concreta y su porqué>
+
+## Límites
+- <qué no debe tocar el agente y por qué>
+- Datos de prueba sintéticos; nunca datos reales.
+
+## Decisiones vigentes
+Ver `docs/decisiones/`. Respetarlas salvo que la tarea diga lo contrario.
+
+## Especificaciones
+Ver `docs/especificaciones/`. Se actualizan en la misma PR que el código.
+```
+
+Cuanto más concreto, mejor: comandos exactos, rutas reales y el porqué de cada límite.

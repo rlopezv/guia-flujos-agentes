@@ -1,0 +1,174 @@
+# Perfil de ejemplo: Administración General del Estado
+
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 8 de diciembre de 2026 | marzo de 2027 | **Casi todo**: normas, guías y servicios cambian con frecuencia. Lo estable es la estructura (qué preguntar y dónde encaja en el marco) | Propuesta sin validar con un organismo. No es asesoramiento jurídico |
+
+> Es un **perfil de organización** en el sentido del marco común de desarrollo ([marco](../ejemplos/opencode/marco.md), sección 2): fija qué accesos a modelos se admiten, qué controles aplican y qué requisitos debe cumplir el código. Cada ministerio u organismo lo concreta con su responsable de seguridad, su DPD y sus servicios jurídicos.
+> Es uno de tres perfiles de ejemplo, con la misma estructura: **personal** ([personal](personal.md)), **empresa privada** ([empresa](empresa.md)) y **AGE**.
+> Complementa la [ficha de anonimización](../fichas/anonimizacion.md) en lo relativo al sector público. Elaborado a partir de fuentes públicas; no refleja la situación de ningún organismo concreto.
+
+---
+
+## 1. Qué cambia respecto al marco general
+
+| Tema del marco | En la AGE |
+|---|---|
+| Matriz clasificación × tipo de acceso (marco, 7.5) | La clasificación del repositorio se deriva de la **categoría ENS** del sistema al que pertenece el código (sección 3) |
+| Cuentas personales (situación C de la guía de uso) | **No admitidas** para trabajo de la Administración, salvo en código ya publicado como abierto (sección 4) |
+| Modelos on-premise y corporativos | Preferencia por **servicios comunes** y modelos bajo control público; los de proveedores, solo con contrato y servicio con certificación ENS adecuada (secciones 6 y 7) |
+| Requisitos del código (contrato mínimo del repositorio) | Se añaden ENS (desarrollo seguro), accesibilidad, interoperabilidad y lenguas cooficiales en `AGENTS.md` y en el agente revisor (sección 9) |
+| Distribución del marco común | Candidato a **reutilización entre organismos** a través del Centro de Transferencia de Tecnología (sección 8) |
+| Paso "Especificar" de A9 | **Desarrollo guiado por especificaciones** como práctica por defecto para funcionalidades y sistemas nuevos (sección 10) |
+| Vibe coding | Solo prototipos desechables con datos sintéticos; nunca en sistemas de la Administración (sección 10) |
+| Banco de pruebas y tabla de aptitud | Compartible entre organismos: cada uno tiene modelos distintos y todos se benefician de las mediciones de los demás |
+
+---
+
+## 2. Marco aplicable *[Volátil]*
+
+| Norma o guía | Qué aporta a los flujos con agentes |
+|---|---|
+| **Esquema Nacional de Seguridad** (RD 311/2022) | Categoría del sistema (BÁSICA, MEDIA, ALTA) y medidas del anexo II. Las de desarrollo de aplicaciones y aceptación y puesta en servicio aplican igual al código generado por agentes |
+| **CCN-STIC 863**, uso seguro de los sistemas de IA en el marco del ENS (CCN, noviembre de 2026) | No añade obligaciones: explica cómo cumplir las medidas del ENS cuando hay un modelo de IA en el sistema. Amplía el inventario (modelos, datos, cadena de terceros) y pide leer la categoría ENS junto con la clasificación del Reglamento de IA |
+| **CCN-STIC 861** (IA ofensiva) y **CCN-CERT BP/36** | Amenazas que la IA multiplica; complementan a la 863 |
+| **RGPD y LOPDGDD** | Sin datos personales reales en desarrollo; seudonimización y DPD del organismo |
+| **Política de IA generativa de la AEPD** (27 de noviembre de 2025) | Política interna de la AEPD, no obligatoria para otros organismos. Útil como modelo: selección de soluciones, tratamiento de datos, diseño de casos de uso, supervisión humana y gobernanza |
+| **Reglamento de IA** (UE 2024/1689, modificado por el Reglamento 2026/1744) | Alfabetización en IA del personal; alto riesgo aplazado a diciembre de 2027 (anexo III). Atención: el anexo III incluye sistemas para el acceso a servicios públicos esenciales, así que **lo que se desarrolla** puede ser de alto riesgo aunque el asistente de código no lo sea |
+| **Guía para la adopción ética de la IA en las Administraciones Públicas** (Ministerio para la Transformación Digital y de la Función Pública, noviembre de 2026) | Cómo aplica el Reglamento de IA a las administraciones según su papel (proveedor, responsable del despliegue), contratación, gobernanza de datos, supervisión humana y formación. Se actualizará periódicamente |
+| **Ley de Contratos del Sector Público** (Ley 9/2017) | Todo acceso a modelos de proveedores requiere cobertura contractual |
+| **Ley 40/2015**, arts. 157 y 158 | Reutilización de aplicaciones y transferencia de tecnología entre administraciones |
+| **Accesibilidad** (RD 1112/2018) | Requisitos para sitios web y aplicaciones móviles del sector público, que el código generado debe cumplir |
+
+---
+
+## 3. Matriz de accesos derivada del ENS *(propuesta)*
+
+La clasificación del repositorio se toma de la categoría ENS del sistema al que pertenece el código y de la información que maneja. Propuesta de partida, **a validar con el responsable de seguridad de cada organismo**:
+
+| Clasificación del repositorio | On-premise o servicio común | Proveedor con contrato | Clave o suscripción personal |
+|---|---|---|---|
+| **Público** (código publicado como abierto) | Sí | Sí | Solo si el organismo lo admite expresamente |
+| **Sistema ENS BÁSICA** | Sí | Con contrato y servicio con certificación ENS adecuada | No |
+| **Sistema ENS MEDIA** | Sí | Con contrato y servicio certificado ENS MEDIA o superior | No |
+| **Sistema ENS ALTA** | Sí, si el servicio está certificado para ALTA | Solo con servicio certificado ENS ALTA | No |
+| **Información clasificada** | Fuera del alcance de este perfil | No | No |
+
+Cuando el detector de la pasarela o el propio modelo es un servicio en la nube, el dato llega a ese proveedor: también ese servicio debe tener la certificación ENS que corresponda.
+
+---
+
+## 4. Cuentas personales
+
+En la AGE no hay contrato con el proveedor ni encargo de tratamiento cuando se usa una cuenta personal, y el servicio no está certificado en el ENS para el organismo. Por eso:
+
+- No se usan para código, documentación ni datos de sistemas de la Administración.
+- Excepción posible: código ya publicado como abierto, si el organismo lo admite.
+- Hipótesis: en la guía de uso, las situaciones más probables en la AGE son **A** (equipo gestionado) o **D** (sin modelos aptos todavía). Para la D, el marco sigue aportando las piezas que no dependen del modelo.
+
+---
+
+## 5. Protección de datos y anonimización
+
+- No consta un servicio común de la AGE para anonimizar las consultas a modelos públicos. *[Volátil]*
+- **ADIA** (Ministerio de Justicia): anonimización de documentos con IA (PDF, DOC, DOCX, RTF, también escaneados) para operadores jurídicos. Consultar su posible uso o reutilización. *[Volátil; pendiente de verificar su estado actual]*
+- En desarrollo, la regla más eficaz es la higiene del entorno: datos sintéticos, secretos en un almacén, escáner de secretos.
+- Si se usan modelos de proveedores, la pasarela de seudonimización de la ficha es obligatoria y su despliegue debe cumplir el ENS de la categoría correspondiente.
+
+---
+
+## 6. Servicios comunes y modelos públicos *[Volátil]*
+
+| Servicio | Estado conocido | Uso en el marco |
+|---|---|---|
+| **Plataforma Soberana de IA de la AGE** (Agencia Estatal de Administración Digital) | Suministro adjudicado en marzo de 2026 (expediente CEA747/2026). Prevista para desplegar modelos como ALIA y ofrecer IA generativa a organismos, sobre el CPD de El Escorial y NubeSARA. Disponibilidad efectiva: consultar al Centro de Servicios de la AEAD | Candidato a proveedor "on-premise o servicio común" en la matriz |
+| **ALIA** | Familia pública de modelos abiertos en castellano y lenguas cooficiales | Pasar por el banco de pruebas para saber para qué roles es apto |
+| **NubeSARA** | Nube de la Administración | Alojamiento de pasarela, detectores y modelos propios |
+
+---
+
+## 7. Contratación
+
+- El acceso a modelos de proveedores, pasarelas o herramientas de control requiere contrato. Revisar si existen acuerdos de contratación centralizada aplicables.
+- La guía del Ministerio da criterios para planificar, evaluar riesgos y redactar pliegos alineados con el Reglamento de IA.
+- Incluir en los pliegos: no uso de los datos para entrenamiento, retención, ubicación del tratamiento, certificación ENS del servicio, titularidad del resultado y obligaciones del proveedor sobre el uso de IA en desarrollos encargados.
+
+---
+
+## 8. Reutilización entre organismos
+
+- El marco común (agentes, comandos, skills, plantillas) y el banco de pruebas son buenos candidatos a publicarse en el **Centro de Transferencia de Tecnología** (Ley 40/2015, arts. 157 y 158).
+- La **tabla de aptitud** del banco de pruebas es especialmente valiosa compartida: cada organismo tiene acceso a modelos distintos, y las mediciones de unos sirven a los demás.
+- Antes de publicar, retirar cualquier configuración interna (proveedores, direcciones, políticas propias).
+
+---
+
+## 9. Requisitos del código generado
+
+Se añaden a la sección "Límites" o "Convenciones" de `AGENTS.md` y al prompt del agente revisor:
+
+| Requisito | Fuente | Qué comprobar |
+|---|---|---|
+| Desarrollo seguro | ENS, medidas de desarrollo de aplicaciones | Sin secretos en el código, validación de entradas, dependencias revisadas, pruebas antes de la puesta en servicio |
+| Accesibilidad | RD 1112/2018 | Interfaces web y móviles conformes con los requisitos de accesibilidad aplicables |
+| Interoperabilidad | Esquema Nacional de Interoperabilidad | Formatos y estándares exigidos |
+| Lenguas cooficiales | Normativa del organismo | Textos de interfaz preparados para traducción |
+| Reglamento de IA | Si el sistema desarrollado usa IA | Clasificación del sistema y obligaciones según la guía del Ministerio |
+
+---
+
+## 10. Desarrollo guiado por especificaciones y vibe coding
+
+En la AGE, especificar antes de generar código no es solo una buena práctica: encaja con obligaciones que ya existen.
+
+| Por qué en la AGE | Cómo lo aprovecha la especificación |
+|---|---|
+| **Trazabilidad y rendición de cuentas** | Cada requisito se puede vincular a su base normativa (la norma o el procedimiento que lo exige) y a los tests que lo comprueban |
+| **Contratación** | Los pliegos de prescripciones técnicas ya son especificaciones. Si los desarrollos encargados entregan especificación, plan y criterios de aceptación en el repositorio, la recepción del contrato se puede comprobar contra ellos |
+| **ENS: aceptación y puesta en servicio** | Criterios de aceptación definidos antes de implementar y pruebas que los comprueban dan la evidencia que piden las medidas de desarrollo y aceptación |
+| **Reglamento de IA** | Si lo que se desarrolla es un sistema de IA de alto riesgo, la especificación alimenta la documentación técnica exigida |
+| **Rotación y externalización** | El conocimiento queda en el repositorio, no en la empresa adjudicataria ni en la persona que se va |
+| **Reutilización entre organismos** | Un sistema con especificación es mucho más fácil de reutilizar desde el Centro de Transferencia de Tecnología |
+| **Requisitos transversales** | Accesibilidad, interoperabilidad, lenguas cooficiales y seguridad van en las reglas del proyecto ("constitución") y se aplican a toda especificación |
+
+**Matices para no convertirlo en burocracia:**
+- **Proporcional, no universal.** Especificar funcionalidades, sistemas nuevos y cambios que cruzan módulos. Las correcciones pequeñas, los refactors locales y los tests siguen el flujo normal de A9: la evidencia disponible no muestra mejora en esos casos.
+- **Especificación anclada, no especificación como fuente.** El código y los tests son la verdad ejecutable; la especificación explica qué y por qué, y se actualiza en la misma PR que el código.
+- **Corta.** De una a tres páginas, con "fuera de alcance" explícito. Si parece pseudocódigo, sobra detalle.
+- **Revisada por una persona.** Una especificación equivocada que el código cumple da falsa confianza. La revisión humana de la especificación es el punto de control que más importa.
+- **No duplicar el pliego.** La especificación del repositorio enlaza al pliego y a la norma; no los copia.
+
+**Vibe coding:** útil para prototipos y exploración con datos sintéticos, fuera de cualquier sistema de la Administración. Un prototipo que se quiere llevar a producción empieza de nuevo por la especificación.
+
+---
+
+## 11. Lista de comprobación para un organismo
+
+- [ ] Responsable de seguridad, DPD y servicios jurídicos identificados para el marco
+- [ ] Matriz de accesos aprobada a partir de la propuesta de la sección 3
+- [ ] Clasificación ENS de los repositorios
+- [ ] Modelos disponibles: servicios comunes, propios y contratados; resultado del banco de pruebas
+- [ ] Contratos revisados con las cláusulas de la sección 7
+- [ ] Plan de alfabetización en IA del personal que usará los agentes
+- [ ] Requisitos de la sección 9 incorporados a las plantillas de `AGENTS.md` y al agente revisor
+- [ ] Criterio para cuándo es obligatorio especificar antes de implementar, y plantilla de especificación con las reglas del organismo
+- [ ] Cláusula en los pliegos de desarrollo: entrega de especificación, plan y criterios de aceptación en el repositorio
+- [ ] Decisión sobre publicar el marco común en el Centro de Transferencia de Tecnología
+
+---
+
+### Fuentes (consultadas en diciembre de 2026)
+
+- Desarrollo guiado por especificaciones en 2026, grados y críticas: https://dev.to/krlz/spec-driven-development-in-2026-what-it-is-the-tooling-and-how-teams-actually-use-it-2fk2
+- Medición independiente del desarrollo guiado por especificaciones: https://uvik.net/blog/spec-driven-development-benchmark/
+- Karpathy, del vibe coding a la ingeniería agéntica: https://businessdatasolutions.github.io/ai-wiki/sources/2026-04-29-andrej-karpathy-from-vibe-coding-to-agentic-engineering
+
+- CCN-STIC 863, uso seguro de los sistemas de IA en el marco del ENS (resumen): https://legalauditors.es/ccn-stic-863-como-aplicar-las-medidas-del-ens-a-los-sistemas-de-inteligencia-artificial/
+- Guía CCN-STIC 863 (PDF): https://www.ccn-cert.cni.es/es/800-guia-esquema-nacional-de-seguridad/7553-ccn-stic-863-uso-seguro-de-los-sistemas-de-inteligencia-artificial-en-el-marco-del-ens-pdf/file.html
+- Guías CCN-STIC 861 y 862: https://www.ituser.es/ciberseguridad-aapp/2026/11/el-ccn-publica-dos-guias-para-adaptar-el-ens-a-las-amenazas-de-la-ia-y-la-computacion-cuantica
+- Política de IA generativa de la AEPD: https://www.aepd.es/documento/politica-iag-aepd.pdf y https://www.legaltoday.com/legaltech/novedades-legaltech/la-aepd-publica-su-politica-interna-de-uso-de-inteligencia-artificial-la-primera-de-este-tipo-en-el-sector-publico-2025-11-27/
+- Guía para la adopción ética de la IA en las AAPP: https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/estadisticas-e-informes/Guia-de-IA-en-las-AAPP.pdf y https://www.esmartcity.es/2026/11/24/nueva-guia-orientar-administraciones-publicas-adopcion-etica-ia
+- Reglamento (UE) 2026/1744 (modificación del Reglamento de IA): https://lawandtechnology.eu/en/digital-omnibus-on-ai-official-journal-regulation-2026-1744/
+- Aplazamientos del Reglamento de IA: https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/
+- Plataforma Soberana de IA de la AGE (licitación): https://opendatalicit.com/licitaciones/19337698-plataforma-soberana-de-inteligencia-artificial-de-la-administracion-general-del
+- CPD de El Escorial y plataforma pública de IA: https://www.datacentermarket.es/ciberseguridad/el-escorial-se-convierte-en-una-pieza-clave-de-la-nube-del-estado-y-de-la-futura-plataforma-publica-de-ia/

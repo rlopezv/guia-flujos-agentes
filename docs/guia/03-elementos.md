@@ -1,0 +1,234 @@
+# Fichas de elementos
+
+Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un ejemplo concreto.
+
+## Núcleo (M)
+
+*Lo mínimo para que exista un agente.*
+
+### M1 · Modelo
+
+- **Qué es:** El LLM que razona y decide. Los modelos se ordenan por capacidad, velocidad y coste (por ejemplo, en Claude: Haiku, Sonnet, Opus).
+- **Cuándo:** Modelos grandes para planificar, razonar o escribir con criterio; modelos pequeños para clasificar, extraer o resumir en volumen.
+- **Evitar:** Usar el modelo más caro en todos los pasos. Mezcla tamaños según la dificultad de cada paso.
+- **Ejemplo:** Un modelo pequeño clasifica 2.000 correos al día; uno grande redacta solo las respuestas complejas.
+
+### M2 · Instrucciones (system prompt)
+
+- **Qué es:** El texto que fija rol, objetivo, criterios, límites y formato de salida del agente.
+- **Cuándo:** Siempre. Es el elemento más barato de mejorar y el que más impacto tiene.
+- **Evitar:** Listas de reglas sin el porqué. Explica la intención para que el modelo generalice a casos no previstos.
+- **Ejemplo:** "Eres analista de compras. Prioriza el coste total sobre el precio unitario porque…"
+
+### M3 · Bucle agéntico
+
+- **Qué es:** El ciclo pensar → actuar (llamar herramienta) → observar resultado → repetir, hasta cumplir el objetivo o un límite.
+- **Cuándo:** Cuando el número de pasos no se conoce de antemano o depende de lo que se vaya encontrando.
+- **Evitar:** Bucles sin condición de parada. Define siempre máximo de iteraciones, presupuesto y criterio de "terminado".
+- **Ejemplo:** Depurar un fallo: leer el log, formular hipótesis, probar, revisar, repetir.
+
+## Capacidades (H)
+
+*Las manos del agente. Una herramienta bien descrita vale más que un prompt largo.*
+
+### H1 · Herramientas (tools)
+
+- **Qué es:** Funciones con nombre, descripción y parámetros que el modelo puede invocar: buscar, consultar una base de datos, enviar un correo.
+- **Cuándo:** Cuando el agente necesita datos actuales o producir efectos reales.
+- **Evitar:** Herramientas ambiguas o solapadas. Pocas, con nombres claros, errores informativos y salidas compactas.
+- **Ejemplo:** `buscar_pedido(id)`, `crear_ticket(titulo, prioridad)`.
+
+### H2 · Conectores MCP
+
+- **Qué es:** Model Context Protocol: estándar abierto que empaqueta herramientas y datos de un sistema (Slack, Drive, Jira, CRM) para cualquier agente compatible.
+- **Cuándo:** Para acceder a aplicaciones de la organización sin programar integraciones a medida.
+- **Evitar:** Conectar decenas de servidores "por si acaso": cada uno ocupa contexto y amplía la superficie de riesgo.
+- **Ejemplo:** Un agente lee incidencias de Jira y publica el resumen en un canal de Slack.
+
+### H3 · Ejecución de código
+
+- **Qué es:** Un entorno aislado (sandbox) donde el agente escribe y ejecuta scripts, normalmente Python o shell.
+- **Cuándo:** Cálculos exactos, análisis de datos, transformar ficheros, generar documentos o gráficos.
+- **Evitar:** Pedir al modelo que calcule "de cabeza" lo que un script hace sin errores.
+- **Ejemplo:** Cargar un Excel de ventas, calcular márgenes por región y producir un gráfico.
+
+### H4 · Navegador y uso del ordenador
+
+- **Qué es:** El agente ve la pantalla o la página y hace clic, escribe y navega como una persona.
+- **Cuándo:** Sistemas sin API: portales antiguos, formularios web, aplicaciones de escritorio.
+- **Evitar:** Usarlo cuando existe API o conector: es más lento, más frágil y más caro.
+- **Ejemplo:** Descargar facturas mensuales de un portal de proveedor que solo tiene interfaz web.
+
+## Conocimiento (S)
+
+*Lo que convierte a un agente genérico en uno experto en tu forma de trabajar.*
+
+### S1 · Skills
+
+- **Qué es:** Carpeta con un `SKILL.md` (instrucciones), y opcionalmente scripts, plantillas y referencias. El agente solo ve nombre y descripción, y carga el contenido cuando la tarea lo requiere (divulgación progresiva).
+- **Cuándo:** Procedimientos que se repiten: "cómo hacemos un informe trimestral", "cómo revisar un contrato según nuestra política".
+- **Evitar:** Descripciones vagas: la descripción decide cuándo se activa la skill. Escribe exactamente en qué situaciones usarla.
+- **Ejemplo:** Skill `informe-ventas`: estructura, fuentes, fórmulas y plantilla de marca.
+
+### S2 · Recuperación documental (RAG)
+
+- **Qué es:** Buscar fragmentos relevantes en una base de documentos e incorporarlos al contexto antes de responder.
+- **Cuándo:** Bases de conocimiento grandes o cambiantes: manuales, normativa, histórico de tickets.
+- **Evitar:** RAG para documentos pequeños que caben enteros en el contexto: inclúyelos directamente.
+- **Ejemplo:** Responder dudas de empleados consultando 600 páginas de políticas internas.
+
+### S3 · Ejemplos y plantillas
+
+- **Qué es:** Muestras de entrada y salida esperada (few-shot) y formatos de referencia.
+- **Cuándo:** Cuando importa el formato, el tono o un criterio difícil de describir con palabras.
+- **Evitar:** Ejemplos todos iguales: el modelo copiará sus detalles. Varía casos y longitudes.
+- **Ejemplo:** Tres respuestas modelo a reclamaciones: una sencilla, una con reembolso, una escalada.
+
+## Contexto y memoria (C)
+
+*El contexto es un recurso limitado. Diseñar qué entra y cuándo es tan importante como el prompt.*
+
+### C1 · Ventana de contexto
+
+- **Qué es:** Todo lo que el modelo "ve" en una llamada: instrucciones, historial, resultados de herramientas, documentos.
+- **Cuándo:** Siempre presente; el diseño consiste en mantenerla relevante.
+- **Evitar:** Volcar resultados enormes de herramientas. Filtra y resume antes de devolverlos.
+- **Ejemplo:** La herramienta devuelve las 10 filas relevantes, no la tabla de 50.000.
+
+### C2 · Memoria de trabajo
+
+- **Qué es:** Notas, listas de tareas o ficheros que el agente escribe durante la tarea para no perder el hilo.
+- **Cuándo:** Tareas largas con muchos pasos o que se reparten entre subagentes.
+- **Evitar:** Confiar en que el modelo recuerde todo del historial en tareas de horas.
+- **Ejemplo:** Un fichero `progreso.md` con lo hecho, lo pendiente y las decisiones tomadas.
+
+### C3 · Memoria persistente
+
+- **Qué es:** Información que sobrevive entre sesiones: preferencias, datos del cliente, decisiones previas.
+- **Cuándo:** Asistentes recurrentes que deben conocer al usuario o al proyecto.
+- **Evitar:** Guardar datos sensibles sin política de retención y sin que el usuario pueda verlos y borrarlos.
+- **Ejemplo:** Un asistente de ventas recuerda el historial de cada cuenta.
+
+### C4 · Compactación
+
+- **Qué es:** Resumir o recortar el historial cuando se acerca al límite, conservando lo esencial.
+- **Cuándo:** Conversaciones o bucles largos que superarían la ventana.
+- **Evitar:** Compactar sin conservar decisiones y restricciones clave: el agente las "olvida".
+- **Ejemplo:** Tras 80 pasos, se sustituye el historial por un resumen de estado y la lista de pendientes.
+
+## Patrones de arquitectura (P)
+
+*Ordenados de menor a mayor autonomía. Empieza por el primero que resuelva tu caso.*
+
+### P1 · Llamada aumentada
+
+- **Qué es:** Una sola llamada al modelo con buenas instrucciones, herramientas y contexto recuperado.
+- **Cuándo:** Preguntas y tareas acotadas. Resuelve más casos de lo que parece.
+- **Evitar:** Saltar a multiagentes sin haber probado esto antes.
+- **Ejemplo:** Responder una consulta de cliente con acceso a su pedido.
+
+### P2 · Encadenamiento (prompt chaining)
+
+- **Qué es:** Secuencia fija de pasos; la salida de uno es la entrada del siguiente, con validaciones intermedias.
+- **Cuándo:** La tarea se descompone limpiamente en etapas conocidas.
+- **Evitar:** Cadenas largas sin controles: un error temprano se arrastra hasta el final.
+- **Ejemplo:** Esquema → borrador → revisión de estilo → traducción.
+
+### P3 · Enrutamiento (routing)
+
+- **Qué es:** Un clasificador decide a qué flujo especializado va cada entrada.
+- **Cuándo:** Entradas de tipos distintos que se tratan de forma distinta.
+- **Evitar:** Categorías solapadas; incluye siempre una ruta "otros / humano".
+- **Ejemplo:** Soporte: facturación, incidencia técnica, baja, otros.
+
+### P4 · Paralelización
+
+- **Qué es:** Varias llamadas a la vez. *Sectioning*: cada una hace una parte. *Voting*: varias hacen lo mismo y se compara.
+- **Cuándo:** Subtareas independientes, o decisiones donde conviene una segunda opinión.
+- **Evitar:** Paralelizar pasos que dependen unos de otros.
+- **Ejemplo:** Revisar un contrato en paralelo: cláusulas legales, financieras y de datos.
+
+### P5 · Orquestador–trabajadores
+
+- **Qué es:** Un agente principal planifica, reparte subtareas dinámicamente a trabajadores y sintetiza los resultados.
+- **Cuándo:** No sabes de antemano cuántas subtareas habrá ni cuáles.
+- **Evitar:** Encargos vagos a los trabajadores: dales objetivo, formato de salida y límites.
+- **Ejemplo:** Investigación de mercado: el orquestador decide qué competidores analizar y lanza uno por cada uno.
+
+### P6 · Evaluador–optimizador
+
+- **Qué es:** Un modelo genera, otro evalúa con criterios explícitos y devuelve correcciones, en bucle.
+- **Cuándo:** Hay criterios de calidad claros y la iteración mejora el resultado.
+- **Evitar:** Evaluadores sin rúbrica concreta, o sin límite de iteraciones.
+- **Ejemplo:** Redactar una propuesta comercial y revisarla contra una lista de requisitos del cliente.
+
+### P7 · Agente autónomo
+
+- **Qué es:** Bucle abierto (M3) con herramientas, donde el modelo decide todo el recorrido hasta cumplir el objetivo.
+- **Cuándo:** Tareas abiertas, largas o impredecibles, en entornos con buen feedback (tests, validadores).
+- **Evitar:** Acciones irreversibles sin supervisión, o entornos sin forma de comprobar el progreso.
+- **Ejemplo:** Resolver una incidencia de código hasta que pasen los tests.
+
+## Orquestación y ejecución (O)
+
+*Cómo arranca, se coordina y se detiene el trabajo.*
+
+### O1 · Subagentes
+
+- **Qué es:** Agentes hijos con su propio contexto limpio y, a menudo, sus propias herramientas e instrucciones.
+- **Cuándo:** Aislar exploraciones que generan mucho ruido, especializar roles o trabajar en paralelo.
+- **Evitar:** Usarlos para tareas pequeñas: cada subagente arranca de cero y consume más tokens.
+- **Ejemplo:** Un subagente "revisor" con acceso solo de lectura evalúa el trabajo del principal.
+
+### O2 · Hooks
+
+- **Qué es:** Código que se ejecuta automáticamente antes o después de ciertas acciones del agente.
+- **Cuándo:** Reglas que deben cumplirse siempre, sin depender de que el modelo las recuerde.
+- **Evitar:** Lógica de negocio compleja en hooks: son para validar, bloquear, registrar o formatear.
+- **Ejemplo:** Bloquear cualquier envío de correo a dominios externos; formatear el código tras cada edición.
+
+### O3 · Disparadores y programación
+
+- **Qué es:** Lo que inicia el flujo: una petición, un horario (cron), un evento (correo nuevo, ticket creado, webhook).
+- **Cuándo:** Tareas recurrentes o reactivas que no deben depender de que alguien las lance.
+- **Evitar:** Flujos programados sin notificación de resultado ni de error.
+- **Ejemplo:** Cada lunes a las 8:45, informe de métricas de la semana anterior.
+
+### O4 · Intervención humana
+
+- **Qué es:** Puntos donde el flujo se detiene para que una persona apruebe, corrija o decida.
+- **Cuándo:** Acciones irreversibles, de alto impacto, con clientes o con dinero.
+- **Evitar:** Pedir aprobación para todo: la gente acaba aprobando sin leer.
+- **Ejemplo:** El agente prepara el reembolso; un supervisor lo aprueba si supera 200 €.
+
+## Gobernanza (G)
+
+*Lo que hace que un prototipo pase a producción.*
+
+### G1 · Permisos y salvaguardas
+
+- **Qué es:** Qué puede tocar el agente: herramientas permitidas, solo lectura o escritura, listas de dominios, límites de gasto.
+- **Cuándo:** Desde el primer día. Principio de mínimo privilegio.
+- **Evitar:** Dar permisos amplios "para probar" y olvidarlos. Ojo con instrucciones ocultas en contenido externo (prompt injection).
+- **Ejemplo:** El agente de análisis lee la base de datos con un usuario sin permisos de escritura.
+
+### G2 · Evaluaciones (evals)
+
+- **Qué es:** Conjunto de casos reales con resultado esperado para medir la calidad de forma repetible.
+- **Cuándo:** Antes de cambiar prompts, modelos o herramientas, y para decidir si algo está listo.
+- **Evitar:** Evaluar "a ojo" con dos ejemplos. Empieza con 20–50 casos representativos.
+- **Ejemplo:** 40 tickets históricos etiquetados para medir el acierto del enrutador.
+
+### G3 · Observabilidad
+
+- **Qué es:** Trazas de cada paso: qué decidió el agente, qué herramientas llamó, qué devolvieron, cuánto costó.
+- **Cuándo:** Siempre en producción; imprescindible para depurar agentes.
+- **Evitar:** Registrar solo la salida final: no sabrás dónde se torció.
+- **Ejemplo:** Panel con tasa de éxito, pasos medios y errores por herramienta.
+
+### G4 · Coste y latencia
+
+- **Qué es:** Tokens consumidos, tiempo de respuesta y su relación con el valor aportado.
+- **Cuándo:** Al elegir patrón y modelo, y al escalar volumen.
+- **Evitar:** Ignorar que los sistemas multiagente multiplican el consumo de tokens.
+- **Ejemplo:** Caché de instrucciones repetidas y modelo pequeño para pasos sencillos.
