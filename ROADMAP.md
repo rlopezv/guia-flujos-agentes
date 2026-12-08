@@ -19,15 +19,15 @@ La guía es plausible pero no está demostrada. Plan completo en [`docs/validaci
 
 ## 2. Integrar repositorios relacionados
 
-Solo se enlazan desde la guía los repositorios de madurez 2 o superior y con licencia. Propuesta: recrearlos con historial limpio, autor con dirección `noreply` y contenido curado.
+Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de madurez 2 o superior, con licencia y recreados con historial limpio; hasta entonces se citan por su nombre. Propuesta: recrearlos con historial limpio, autor con dirección `noreply` y contenido curado.
 
 | Orden | Repositorio | Madurez | Qué falta |
 |---|---|---|---|
-| 2.1 | [ai-assisted-docs-spec](https://github.com/rlopezv/ai-assisted-docs-spec): plantillas de documentación por capas | 3 · completo, sin validar | Licencia. Alinear sus plantillas de requisitos y decisiones con la [especificación](docs/plantillas/especificacion.md) y con `docs/decisiones/`. Piloto real junto con V3 |
-| 2.2 | [llm-interaction-spec](https://github.com/rlopezv/llm-interaction-spec): protocolo de interacción conversacional con LLM | 2 · borrador | El contenido está en la rama `draft`. Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
-| 2.3 | Mesa de anonimización (repositorio nuevo) | 1 · prototipo | Publicar el código del prototipo, revisarlo y enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) |
-| 2.4 | [ollama-environment](https://github.com/rlopezv/ollama-environment): entorno de modelos locales con observabilidad | 1 · prototipo | Fijar versiones de imágenes, probarlo, documentar la conexión con herramientas de agentes y su uso para el banco de pruebas |
-| 2.5 | [prompt-engieneering-tutorial](https://github.com/rlopezv/prompt-engieneering-tutorial): itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre. Decidir si el manual de la rama `notes` (`.work/`) se integra en la guía o se publica aparte |
+| 2.1 | `ai-assisted-docs-spec`: plantillas de documentación por capas | 3 · completo, sin validar | Licencia. Alinear sus plantillas de requisitos y decisiones con la [especificación](docs/plantillas/especificacion.md) y con `docs/decisiones/`. Piloto real junto con V3 |
+| 2.2 | `llm-interaction-spec`: protocolo de interacción conversacional con LLM | 2 · borrador | El contenido está en la rama `draft`. Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
+| 2.3 | `mesa-anonimizacion` (repositorio nuevo, privado): prototipo con especificación y hoja de ruta | 1 · prototipo | Tests, librerías incluidas en el repositorio, sin conexiones salientes. Es el caso V3. Enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) al llegar a madurez 2 |
+| 2.4 | `ollama-environment`: entorno de modelos locales con observabilidad | 1 · prototipo | Fijar versiones de imágenes, probarlo, documentar la conexión con herramientas de agentes y su uso para el banco de pruebas |
+| 2.5 | `prompt-engieneering-tutorial`: itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre. Decidir si el manual de la rama `notes` (`.work/`) se integra en la guía o se publica aparte |
 
 ## 3. Contenido
 
