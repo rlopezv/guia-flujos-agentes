@@ -16,9 +16,8 @@ Referencia de partida: el *OWASP Top 10 for Agentic Applications* (diciembre de 
 | **Datos y registros** | Logs, datos de prueba o mensajes de error con texto preparado |
 | **Memoria compartida** | Notas o ficheros de estado que otro proceso alteró |
 
-!!! note "La combinación peligrosa"
-
-    Un ataque por inyección necesita tres cosas a la vez: que el agente acceda a algo valioso (código, secretos, datos), que lea contenido no confiable y que pueda comunicar hacia fuera (red, comentarios, push). Si se rompe cualquiera de las tres en una misma sesión, el ataque pierde su efecto. Pedir al modelo que "ignore las instrucciones del contenido" ayuda, pero no es una defensa suficiente.
+> [!NOTE]
+> **La combinación peligrosa.** Un ataque por inyección necesita tres cosas a la vez: que el agente acceda a algo valioso (código, secretos, datos), que lea contenido no confiable y que pueda comunicar hacia fuera (red, comentarios, push). Si se rompe cualquiera de las tres en una misma sesión, el ataque pierde su efecto. Pedir al modelo que "ignore las instrucciones del contenido" ayuda, pero no es una defensa suficiente.
 
 ## Controles
 
@@ -35,3 +34,8 @@ Referencia de partida: el *OWASP Top 10 for Agentic Applications* (diciembre de 
 | **Límites y trazas** | Límite de pasos y de presupuesto; registro de qué herramientas se llamaron y con qué argumentos | `G3` `G4` |
 
 Estos controles se combinan con la higiene del entorno descrita en [anonimización](12-anonimizacion.md): lo que no está en el espacio de trabajo no se puede filtrar, aunque el agente obedezca una instrucción maliciosa.
+
+---
+
+<!-- navegación -->
+[← Anonimización de consultas a modelos públicos](12-anonimizacion.md) · [Índice](../index.md) · [Marco legal y propiedad intelectual →](14-marco-legal.md)

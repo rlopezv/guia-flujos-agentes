@@ -8,11 +8,9 @@
     // Por defecto, preguntar antes de ejecutar cualquier comando
     { "action": "shell", "resource": "*", "effect": "ask" },
 
-    // Comandos del proyecto: comprobaciones y sitio
+    // Comandos del proyecto: comprobaciones
     { "action": "shell", "resource": "python tools/comprobar.py *", "effect": "allow" },
     { "action": "shell", "resource": "python3 tools/comprobar.py *", "effect": "allow" },
-    { "action": "shell", "resource": "mkdocs build *", "effect": "allow" },
-    { "action": "shell", "resource": "mkdocs serve *", "effect": "allow" },
 
     // Git de solo lectura
     { "action": "shell", "resource": "git status *", "effect": "allow" },

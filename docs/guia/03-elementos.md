@@ -232,3 +232,8 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 - **Cuándo:** Al elegir patrón y modelo, y al escalar volumen.
 - **Evitar:** Ignorar que los sistemas multiagente multiplican el consumo de tokens.
 - **Ejemplo:** Caché de instrucciones repetidas y modelo pequeño para pasos sencillos.
+
+---
+
+<!-- navegación -->
+[← Taxonomía completa](02-taxonomia.md) · [Índice](../index.md) · [Casos de uso y su composición →](04-casos-de-uso.md)

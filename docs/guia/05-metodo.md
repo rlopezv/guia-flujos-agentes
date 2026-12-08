@@ -9,3 +9,8 @@ El orden importa: cada paso depende del anterior. Documenta cada respuesta en la
 5. **Diseña contexto y puntos de control.** Qué información entra en cada paso (C), dónde para a validar una persona (O4) y qué reglas fijas aplican los hooks (O2).
 6. **Construye un conjunto de evaluación.** 20–50 casos reales, incluidos los difíciles y los que deben escalarse. Define cómo se puntúa cada uno.
 7. **Prototipa, mide e itera.** Ejecuta, revisa trazas (G3), corrige instrucciones y herramientas antes que añadir complejidad. Pasa a producción con disparador (O3) y monitorización.
+
+---
+
+<!-- navegación -->
+[← Casos de uso y su composición](04-casos-de-uso.md) · [Índice](../index.md) · [Elegir el patrón →](06-elegir-patron.md)

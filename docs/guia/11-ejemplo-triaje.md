@@ -24,3 +24,8 @@ flowchart LR
 | Herramientas | Conector del CRM en solo lectura | Necesita datos del cliente, pero no debe modificar nada. |
 | Control humano | Revisión de todos los borradores al principio | Cuando las evaluaciones superen el umbral, se envían solos los de facturación simple. |
 | Evaluación | 50 correos históricos etiquetados | Mide acierto de categoría y detección de urgencias antes de cada cambio. |
+
+---
+
+<!-- navegación -->
+[← Plantilla de diseño de flujo](10-plantilla.md) · [Índice](../index.md) · [Anonimización de consultas a modelos públicos →](12-anonimizacion.md)

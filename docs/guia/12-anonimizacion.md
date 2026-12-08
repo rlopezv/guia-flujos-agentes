@@ -10,9 +10,8 @@ Implementación del componente compartido **hook de envío externo**: todo lo qu
 | **¿Sigue siendo dato personal?** | Sí, para quien tiene la tabla | No, si la reidentificación no es razonablemente posible |
 | **Cuándo** | El usuario necesita la respuesta con los datos reales (correo a un cliente, informe) | Análisis, resúmenes, clasificación, donde los datos reales no aportan |
 
-!!! note "Casi siempre es seudonimización reversible"
-
-    Es una medida de seguridad y de privacidad desde el diseño, pero no sustituye la base jurídica ni el contrato con el proveedor. El texto libre nunca queda anonimizado al 100 %: los controles contractuales (sin entrenamiento, retención mínima, región) siguen siendo necesarios. La política la firma el delegado de protección de datos.
+> [!NOTE]
+> **Casi siempre es seudonimización reversible.** Es una medida de seguridad y de privacidad desde el diseño, pero no sustituye la base jurídica ni el contrato con el proveedor. El texto libre nunca queda anonimizado al 100 %: los controles contractuales (sin entrenamiento, retención mínima, región) siguen siendo necesarios. La política la firma el delegado de protección de datos.
 
 ## Antes de anonimizar: abstraer
 
@@ -108,9 +107,8 @@ Los marcadores son **tipados**, así que el modelo sabe que `<PERSONA_1>` es una
 | **Copilotos integrados en la suite ofimática** | Etiquetas de confidencialidad + prevención de fugas del propio ecosistema | No: bloquea |
 | **Ingesta para búsqueda documental** | Transformación por lotes (A5) antes de indexar | Anonimiza, sin restaurar |
 
-!!! note "Principio general"
-
-    Poner la anonimización en la red, no en cada cliente: si solo la pasarela puede salir hacia los proveedores, cualquier herramienta pasa por ella o no funciona. Y el control más amplio es la higiene del entorno: lo que no está en el espacio de trabajo (datos reales, secretos en ficheros) no lo puede enviar ningún asistente.
+> [!NOTE]
+> **Principio general.** Poner la anonimización en la red, no en cada cliente: si solo la pasarela puede salir hacia los proveedores, cualquier herramienta pasa por ella o no funciona. Y el control más amplio es la higiene del entorno: lo que no está en el espacio de trabajo (datos reales, secretos en ficheros) no lo puede enviar ningún asistente.
 
 ## Evaluación
 
@@ -124,3 +122,8 @@ Los marcadores son **tipados**, así que el modelo sabe que `<PERSONA_1>` es una
 | Reidentificación | Por debajo del azar razonable | Pedir a un modelo que adivine persona, empresa o sede a partir del texto saliente |
 
 La ficha completa, con opciones de implementación, despliegue y la situación por canal, está en la [ficha de anonimización](../fichas/anonimizacion.md).
+
+---
+
+<!-- navegación -->
+[← Triaje de solicitudes de soporte](11-ejemplo-triaje.md) · [Índice](../index.md) · [Seguridad de los agentes →](13-seguridad.md)

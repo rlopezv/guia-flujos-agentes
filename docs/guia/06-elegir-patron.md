@@ -19,6 +19,10 @@ flowchart TD
   F -->|Sí| P6["Añadir P6 · Evaluador–optimizador"]
 ```
 
-!!! note "Regla práctica"
+> [!NOTE]
+> **Regla práctica.** Antes de pasar de un workflow a un agente, pregúntate si el agente tiene forma de saber que va bien (tests, validadores, datos de contraste). Sin feedback del entorno, la autonomía solo multiplica los errores.
 
-    Antes de pasar de un workflow a un agente, pregúntate si el agente tiene forma de saber que va bien (tests, validadores, datos de contraste). Sin feedback del entorno, la autonomía solo multiplica los errores.
+---
+
+<!-- navegación -->
+[← Método en siete pasos](05-metodo.md) · [Índice](../index.md) · [Arquetipos de flujo →](07-arquetipos.md)

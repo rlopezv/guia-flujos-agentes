@@ -6,3 +6,8 @@
 - **Contexto saturado.** Volcar documentos y resultados completos degrada la calidad. Filtra, resume, delega en subagentes.
 - **Aprobar todo o nada.** Pon la intervención humana solo donde el error es caro o irreversible.
 - **Iterar sin evaluaciones.** Sin un conjunto de casos fijo, cada cambio arregla un ejemplo y rompe otro sin que lo veas.
+
+---
+
+<!-- navegación -->
+[← Marco legal y propiedad intelectual](14-marco-legal.md) · [Índice](../index.md)

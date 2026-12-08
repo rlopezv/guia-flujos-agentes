@@ -1,8 +1,7 @@
 # Marco legal y propiedad intelectual
 
-!!! note "No es asesoramiento jurídico"
-
-    Resume el marco español y europeo aplicable a diciembre de 2026 para orientar las preguntas que hay que hacer a los servicios jurídicos. Contenido volátil: revisar cada trimestre.
+> [!NOTE]
+> **No es asesoramiento jurídico.** Resume el marco español y europeo aplicable a diciembre de 2026 para orientar las preguntas que hay que hacer a los servicios jurídicos. Contenido volátil: revisar cada trimestre.
 
 | Tema | Situación | Qué implica en los flujos |
 |---|---|---|
@@ -18,3 +17,8 @@
 | **Sector público** | Requisitos adicionales: seguridad, contratación, reutilización, accesibilidad | Ver los [perfiles de organización](../perfiles/age.md) |
 
 **Regla práctica:** el código generado es código de la organización, con la misma responsabilidad, revisión y pruebas que el escrito por personas. La PR indica que hubo asistencia de un agente.
+
+---
+
+<!-- navegación -->
+[← Seguridad de los agentes](13-seguridad.md) · [Índice](../index.md) · [Antipatrones →](15-antipatrones.md)

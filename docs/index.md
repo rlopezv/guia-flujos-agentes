@@ -2,9 +2,8 @@
 
 Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de los elementos que los componen, patrones de arquitectura, arquetipos reutilizables, un método de diseño y plantillas. Incluye su aplicación al desarrollo de software (desarrollo agéntico), a migraciones a gran escala y a la protección de datos, además de perfiles de ejemplo para distintos contextos.
 
-!!! warning "Trabajo personal"
-
-    Este repositorio es un trabajo personal. No representa la posición de ningún organismo ni empresa. Se ha elaborado con asistencia de IA y lo ha revisado el autor. Nada de lo que contiene es asesoramiento jurídico.
+> [!WARNING]
+> **Trabajo personal.** Este repositorio es un trabajo personal. No representa la posición de ningún organismo ni empresa. Se ha elaborado con asistencia de IA y lo ha revisado el autor. Nada de lo que contiene es asesoramiento jurídico.
 
 ## Estado
 

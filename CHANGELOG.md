@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.2.0 · 8 de diciembre de 2026
+
+- La guía se lee directamente en GitHub: se retira MkDocs (configuración, dependencias y workflow de publicación).
+- Avisos convertidos a la sintaxis de GitHub (`> [!NOTE]`, `> [!WARNING]`).
+- Navegación anterior / índice / siguiente al final de cada página de la guía.
+- Las comprobaciones solo necesitan Python 3 y detectan avisos con sintaxis de MkDocs.
+
 ## 0.1.2 · 8 de diciembre de 2026
 
 - Casos de uso: diagrama de cuadrantes según autonomía y repetición.

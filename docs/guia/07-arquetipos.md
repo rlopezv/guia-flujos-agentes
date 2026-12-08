@@ -86,9 +86,8 @@ Desarrollado en [Desarrollo agéntico](08-desarrollo-agentico.md).
 - **Métrica:** Cambios aceptados sin cambios mayores · retrabajo tras revisión · defectos escapados
 - **Instancias:** Funcionalidad nueva, corrección de bugs, generación de tests, actualización de dependencias, corrección de vulnerabilidades, refactor local
 
-!!! note "Por qué A9 admite un agente autónomo"
-
-    Es el único arquetipo en que el entorno dice al agente, en cada vuelta, si va bien. Con una verificación ejecutable fiable, P7 deja de ser el último recurso. Sin ella, el cambio vuelve a ser A2 (borrador revisado por una persona).
+> [!NOTE]
+> **Por qué A9 admite un agente autónomo.** Es el único arquetipo en que el entorno dice al agente, en cada vuelta, si va bien. Con una verificación ejecutable fiable, P7 deja de ser el último recurso. Sin ella, el cambio vuelve a ser A2 (borrador revisado por una persona).
 
 ## Un arquetipo, dos instancias
 
@@ -179,3 +178,8 @@ Los procesos reales suelen encadenar arquetipos. La salida de uno es la entrada 
 - **Pocos parámetros.** Si un arquetipo necesita más de diez parámetros para cubrir un caso, probablemente son dos arquetipos.
 - **Aprobación por instancia.** Dónde interviene una persona depende del riesgo del caso concreto, no del arquetipo.
 - **Evaluación por instancia.** La métrica es del arquetipo; el conjunto de casos de prueba es de cada instancia.
+
+---
+
+<!-- navegación -->
+[← Elegir el patrón](06-elegir-patron.md) · [Índice](../index.md) · [Desarrollo agéntico →](08-desarrollo-agentico.md)

@@ -12,6 +12,10 @@ Veintiocho elementos en siete familias. La columna "Pregunta de diseño" es la q
 | `O` Orquestación | O1 Subagentes · O2 Hooks · O3 Disparadores y programación · O4 Intervención humana | ¿Cómo empieza, quién participa y dónde hay que parar a validar? |
 | `G` Gobernanza | G1 Permisos y salvaguardas · G2 Evaluaciones · G3 Observabilidad · G4 Coste y latencia | ¿Cómo sé que funciona, que es seguro y que es rentable? |
 
-!!! note "Workflow o agente"
+> [!NOTE]
+> **Workflow o agente.** Los patrones P1–P4 y P6 son *workflows*: el código fija el recorrido y el modelo ejecuta cada paso. P5 y P7 son *agentes*: el modelo decide el recorrido. Cuanto más arriba en la lista, más predecible, barato y fácil de depurar; cuanto más abajo, más flexible.
 
-    Los patrones P1–P4 y P6 son *workflows*: el código fija el recorrido y el modelo ejecuta cada paso. P5 y P7 son *agentes*: el modelo decide el recorrido. Cuanto más arriba en la lista, más predecible, barato y fácil de depurar; cuanto más abajo, más flexible.
+---
+
+<!-- navegación -->
+[← Mapa por capas](01-vision-general.md) · [Índice](../index.md) · [Fichas de elementos →](03-elementos.md)

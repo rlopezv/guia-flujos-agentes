@@ -40,7 +40,6 @@ Solo se enlazan desde la guía los repositorios de madurez 2 o superior y con li
 ## 4. Publicación
 
 - [ ] Revisar el repositorio completo y hacerlo público.
-- [ ] Publicar el sitio en GitHub Pages (workflow manual "Publicar sitio").
 - [ ] Añadir el mapa común de repositorios y el aviso de trabajo personal a los README de los repositorios relacionados.
 
 ## Cómo trabajar
@@ -48,5 +47,5 @@ Solo se enlazan desde la guía los repositorios de madurez 2 o superior y con li
 Instrucciones para agentes en [`AGENTS.md`](AGENTS.md). Comprobar cada cambio con:
 
 ```bash
-python tools/comprobar.py && mkdocs build --strict
+python tools/comprobar.py
 ```

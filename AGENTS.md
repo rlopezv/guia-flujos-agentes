@@ -1,6 +1,6 @@
 # Instrucciones para agentes
 
-Este repositorio es una guía en Markdown publicada como sitio con MkDocs. Los agentes que trabajen en él siguen estas instrucciones.
+Este repositorio es una guía en Markdown que se lee directamente en GitHub. Los agentes que trabajen en él siguen estas instrucciones.
 
 ## Qué es
 
@@ -8,9 +8,9 @@ Guía para diseñar flujos de trabajo con agentes de IA. Está escrita en españ
 
 ## Cómo se trabaja aquí
 
-- Comprobar un cambio: `python tools/comprobar.py && mkdocs build --strict`. Un cambio no está terminado si alguna de las dos falla.
-- Ver el sitio en local: `mkdocs serve`.
-- Dependencias: `pip install -r requirements.txt`.
+- Comprobar un cambio: `python tools/comprobar.py`. Un cambio no está terminado si falla. Solo necesita Python 3, sin dependencias.
+- Formato: Markdown de GitHub. Avisos con la sintaxis `> [!NOTE]` o `> [!WARNING]`; diagramas en bloques ```` ```mermaid ````.
+- Navegación: cada página de `docs/guia/` termina con enlaces a la anterior, el índice y la siguiente. Al añadir o reordenar páginas, se actualizan.
 - Trabajo pendiente y prioridades: `ROADMAP.md`. Al cerrar un punto, marcarlo allí y anotarlo en `CHANGELOG.md`.
 - Configuración de OpenCode para este repositorio: `opencode.jsonc`.
 

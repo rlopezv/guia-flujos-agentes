@@ -39,3 +39,8 @@ La posición es orientativa: el mismo caso se mueve en el diagrama según cómo 
 | **Asistente interno de RR. HH.** | `P1` | `S2` `C3` `G1` | Preguntas acotadas sobre políticas; una llamada con buena recuperación basta. |
 | **Migración o refactor de código** | `P5` `P7` | `O1` `O2` `G2` tests | Muchos ficheros independientes; los tests dan el feedback que permite autonomía. Ver arquetipos A9 y A7. |
 | **Gestión de facturas de proveedores** | `P2` | `H4` `H3` `O4` | Portales sin API, extracción de datos y aprobación antes del pago. |
+
+---
+
+<!-- navegación -->
+[← Fichas de elementos](03-elementos.md) · [Índice](../index.md) · [Método en siete pasos →](05-metodo.md)

@@ -58,3 +58,8 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 
 Fórmula resumen: A_ / P_ + [H_, S_, O_, G_]
 ```
+
+---
+
+<!-- navegación -->
+[← A7 · Migración asistida](09-migracion-asistida.md) · [Índice](../index.md) · [Triaje de solicitudes de soporte →](11-ejemplo-triaje.md)

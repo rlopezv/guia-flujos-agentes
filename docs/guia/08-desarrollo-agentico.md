@@ -83,3 +83,8 @@ Lo que cambia de un contexto a otro se recoge en un **perfil de organización**:
 | **Vibe coding** | Aceptable en prototipos y herramientas personales | Solo prototipos internos | Solo prototipos fuera de los sistemas de la Administración |
 
 Cada perfil completo: [personal](../perfiles/personal.md), [empresa privada](../perfiles/empresa.md) y [Administración General del Estado](../perfiles/age.md).
+
+---
+
+<!-- navegación -->
+[← Arquetipos de flujo](07-arquetipos.md) · [Índice](../index.md) · [A7 · Migración asistida →](09-migracion-asistida.md)

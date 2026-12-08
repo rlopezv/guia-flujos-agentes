@@ -6,6 +6,7 @@
 2. Los códigos de arquetipo (A1–A9) y de nivel de autonomía (N0–N3) existen.
 3. Los enlaces relativos entre ficheros Markdown apuntan a ficheros existentes.
 4. No quedan marcadores de contenido privado (enlaces a páginas privadas, "documento interno").
+5. No quedan avisos con sintaxis de MkDocs ("!!! note"), que GitHub no muestra.
 
 Uso: python tools/comprobar.py   (código de salida 1 si hay errores)
 """
@@ -70,6 +71,11 @@ def comprobar_privado(ruta, texto):
             errores.append(f"{ruta}: marcador de contenido privado ({patron})")
 
 
+def comprobar_formato(ruta, texto):
+    if re.search(r"^!!! ", texto, re.M):
+        errores.append(f"{ruta}: aviso con sintaxis de MkDocs; usar > [!NOTE]")
+
+
 for ruta in ficheros_md():
     texto = ruta.read_text(encoding="utf-8")
     rel = ruta.relative_to(RAIZ)
@@ -78,6 +84,7 @@ for ruta in ficheros_md():
     comprobar_codigos(rel, texto)
     comprobar_enlaces(ruta, texto)
     comprobar_privado(rel, texto)
+    comprobar_formato(rel, texto)
 
 if errores:
     print("\n".join(errores))

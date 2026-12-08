@@ -25,12 +25,9 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | [`opencode.jsonc`](opencode.jsonc) | Configuración de OpenCode para trabajar en el repositorio |
 | [`tools/comprobar.py`](tools/comprobar.py) | Comprobaciones de coherencia (fechas de revisión, códigos, enlaces internos) |
 
-## Leer como sitio web
+## Cómo leerla
 
-```bash
-pip install mkdocs-material
-mkdocs serve
-```
+Directamente en GitHub: empieza por [`docs/index.md`](docs/index.md), que tiene el mapa de la documentación y los códigos. Cada página de la guía enlaza con la anterior y la siguiente.
 
 ## Contribuir
 
@@ -38,7 +35,6 @@ Las propuestas de cambio son bienvenidas mediante *issues* o *pull requests*. An
 
 ```bash
 python tools/comprobar.py
-mkdocs build --strict
 ```
 
 Las instrucciones para agentes que trabajen en este repositorio están en [`AGENTS.md`](AGENTS.md).

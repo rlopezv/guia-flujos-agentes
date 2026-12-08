@@ -29,9 +29,8 @@ flowchart LR
 | **Tres modos de despliegue** | Asistente, verificación y campaña | Se adopta por pasos, justificando cada uno con datos |
 | **Evidencia y evaluación** | Métricas reales y unidades ya migradas como referencia | Priorizar por impacto y medir la calidad del asistente |
 
-!!! note "La pregunta que más condiciona el diseño:"
-
-    ¿cómo se comprueba que origen y destino son equivalentes? Cuanto más mecánica es esa comprobación, más trabajo pasa a los scripts, más fiable es el resultado y antes se puede automatizar y bloquear.
+> [!NOTE]
+> **La pregunta que más condiciona el diseño:.** ¿cómo se comprueba que origen y destino son equivalentes? Cuanto más mecánica es esa comprobación, más trabajo pasa a los scripts, más fiable es el resultado y antes se puede automatizar y bloquear.
 
 ## Cuándo encaja
 
@@ -204,3 +203,8 @@ modelo: <proveedor-onprem>/<modelo>
 | Despliegues a GitOps | Servicio | Estructura del repo de despliegue | Despliegues imperativos en scripts | Diff del controlador GitOps |
 | Cambio de herramienta BI | Informe | Modelo semántico del destino | Fórmulas propias de la herramienta antigua | Cifras comparadas por informe |
 | Adaptación a una normativa | Aplicación o documento | El texto normativo como requisitos | Datos personales, accesibilidad | Auditoría por requisito |
+
+---
+
+<!-- navegación -->
+[← Desarrollo agéntico](08-desarrollo-agentico.md) · [Índice](../index.md) · [Plantilla de diseño de flujo →](10-plantilla.md)

@@ -25,3 +25,8 @@ flowchart LR
   HU --> R["Resultado"]
   G["Gobernanza: permisos, evals, trazas(G1–G4)"] -.supervisa.-> A
 ```
+
+---
+
+<!-- navegación -->
+[Índice](../index.md) · [Taxonomía completa →](02-taxonomia.md)
