@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.1.1 · 8 de diciembre de 2026
+
+- Anonimización: nueva sección "Antes de anonimizar: abstraer". Las consultas generales con suficiente nivel de abstracción se pueden hacer con modelos públicos y cuentas personales; niveles de caso completo, seudonimizado, generalizado y abstraído, y preguntas para comprobarlo.
+- Marco legal: no hay una norma general que prohíba los modelos públicos o las cuentas personales; de dónde vienen las restricciones.
+- Perfiles AGE y empresa: cuentas personales admitidas solo para consultas abstraídas; ejemplos de instrucciones internas (CGPJ 2/2026, Diputación de Cádiz).
+
 ## 0.1.0 · 8 de diciembre de 2026
 
 Primera versión pública.

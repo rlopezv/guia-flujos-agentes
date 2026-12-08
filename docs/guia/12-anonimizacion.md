@@ -14,6 +14,29 @@ Implementación del componente compartido **hook de envío externo**: todo lo qu
 
     Es una medida de seguridad y de privacidad desde el diseño, pero no sustituye la base jurídica ni el contrato con el proveedor. El texto libre nunca queda anonimizado al 100 %: los controles contractuales (sin entrenamiento, retención mínima, región) siguen siendo necesarios. La política la firma el delegado de protección de datos.
 
+## Antes de anonimizar: abstraer
+
+La forma más segura de proteger un caso es no enviarlo. Muchas consultas no necesitan el caso concreto, sino el problema general: cómo funciona algo, qué dice una norma, cómo se resuelve un tipo de problema, cómo se escribe un tipo de código.
+
+**Buena práctica:** las consultas generales se pueden hacer con modelos públicos y con cuentas personales si están formuladas con **suficiente nivel de abstracción**, es decir, si no permiten deducir el caso, la persona, la organización ni información que no sea pública. La respuesta general se aplica después al caso, en un entorno autorizado.
+
+| Nivel | Qué sale | Ejemplo | Dónde se puede enviar |
+|---|---|---|---|
+| **Caso completo** | El texto tal cual | "Redacta una respuesta a Lucía Fernández (DNI…) que reclama 412,50 €…" | Solo servicios con contrato y condiciones adecuadas |
+| **Seudonimizado** | El caso con marcadores | "Redacta una respuesta a `<PERSONA_1>` que reclama `<IMPORTE_1>`…" | A través de la pasarela (este flujo) |
+| **Generalizado** | El caso sin detalles identificativos | "Una clienta reclama el reembolso de un vuelo cancelado en marzo…" | Según la política de cada organización |
+| **Abstraído** | La pregunta general, sin el caso | "¿Qué debe incluir la respuesta a una reclamación por cancelación de vuelo según la normativa europea de derechos de los pasajeros?" | Modelos públicos y cuentas personales |
+
+Para comprobar que una consulta está suficientemente abstraída:
+
+- ¿Podría alguien, con la consulta, identificar a una persona, una organización, un expediente o un sistema?
+- ¿Contiene información que no es pública: nombres internos, cifras, arquitectura, código propio?
+- ¿Sumada a las consultas anteriores de la misma conversación, revela el caso (efecto mosaico)?
+
+Si alguna respuesta es sí, no está suficientemente abstraída. En código: preguntar cómo resolver el problema con un ejemplo mínimo inventado, no pegar el código propio.
+
+La abstracción no sustituye a la seudonimización cuando el caso es imprescindible (redactar una respuesta concreta), pero cubre la mayoría de las consultas de aprendizaje, diseño y resolución de dudas.
+
 ## El flujo
 
 ```mermaid

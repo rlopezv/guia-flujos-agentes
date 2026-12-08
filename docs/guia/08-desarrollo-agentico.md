@@ -75,7 +75,7 @@ Lo que cambia de un contexto a otro se recoge en un **perfil de organización**:
 | Tema | Personal | Empresa privada (sector no regulado) | Administración pública (AGE) |
 |---|---|---|---|
 | **Qué decide la clasificación** | Si el proyecto es público, privado propio o tiene datos de terceros | De quién son el código y los datos: propios o de un cliente | La categoría ENS del sistema |
-| **Cuentas personales** | La vía normal | No para código de la empresa ni de clientes | No para trabajo de la Administración |
+| **Cuentas personales** | La vía normal | Solo para consultas generales abstraídas; nunca código ni datos de la empresa o de clientes | Solo para consultas generales abstraídas; nunca código, datos ni información del servicio |
 | **Modelos habituales** | Locales, clave de API o suscripción | Planes de empresa con contrato; on-premise opcional | Servicios comunes y modelos propios; proveedores con contrato y certificación ENS |
 | **Marco aplicable** | Mínimo: condiciones del proveedor, licencias; el Reglamento de IA no aplica al uso puramente personal | Protección de datos, secretos empresariales, contratos con clientes, Reglamento de IA y, si vende productos con software, ciberresiliencia | Lo anterior, más ENS, contratación pública, reutilización y accesibilidad |
 | **Riesgo principal** | El propio equipo: credenciales y datos personales al alcance del agente | Uso de cuentas personales sin alternativa corporativa | Adopción lenta o fuera de los cauces de seguridad y contratación |

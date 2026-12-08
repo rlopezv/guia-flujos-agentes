@@ -14,7 +14,7 @@
 | Tema del marco | En una empresa privada |
 |---|---|
 | Matriz clasificación × tipo de acceso | La clasificación depende sobre todo de **de quién es el código y los datos**: propios o de un cliente (sección 3) |
-| Cuentas personales | No para código de la empresa ni de clientes; como mucho en código ya publicado (sección 4) |
+| Cuentas personales | Solo para consultas generales con suficiente nivel de abstracción y código ya publicado; nunca código ni datos de la empresa o de clientes (sección 4) |
 | Modelos | Normalmente planes de empresa de proveedores comerciales, con contrato de encargo de tratamiento; on-premise opcional (sección 6) |
 | Contratación | Libre, sin procedimiento público: la adopción puede ser rápida, pero hay que revisar las condiciones igual (sección 7) |
 | Contratos con clientes | Pueden prohibir o limitar el uso de IA sobre su código o sus datos: **mandan sobre la matriz** |
@@ -52,6 +52,8 @@
 Es el riesgo más habitual en empresas: personas que usan su suscripción personal porque es más cómodo o porque la empresa no ofrece alternativa ("IA en la sombra").
 
 - No se admiten para código ni datos de la empresa o de clientes.
+- **Sí para consultas generales con suficiente nivel de abstracción**: cómo funciona algo, cómo resolver un tipo de problema, con ejemplos inventados. Es una buena práctica que conviene enseñar, porque reduce la tentación de pegar el caso real (ver "Antes de anonimizar: abstraer" en la guía).
+- No hay una norma que lo prohíba con carácter general: la restricción viene de la protección de datos, los secretos empresariales, los contratos con clientes y la política interna de la empresa.
 - La mejor prevención es **ofrecer una alternativa corporativa** cómoda; prohibir sin alternativa empuja al uso oculto.
 - Se combinan con las medidas de la ficha de anonimización: prevención de fugas en el navegador y bloqueo de las API directas salvo por la vía corporativa.
 

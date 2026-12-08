@@ -15,7 +15,7 @@
 | Tema del marco | En la AGE |
 |---|---|
 | Matriz clasificación × tipo de acceso (marco, 7.5) | La clasificación del repositorio se deriva de la **categoría ENS** del sistema al que pertenece el código (sección 3) |
-| Cuentas personales (situación C de la guía de uso) | **No admitidas** para trabajo de la Administración, salvo en código ya publicado como abierto (sección 4) |
+| Modelos públicos y cuentas personales (situación C de la guía de uso) | **Solo para consultas generales con suficiente nivel de abstracción** y para código ya publicado como abierto; nunca código, datos ni información del servicio (sección 4) |
 | Modelos on-premise y corporativos | Preferencia por **servicios comunes** y modelos bajo control público; los de proveedores, solo con contrato y servicio con certificación ENS adecuada (secciones 6 y 7) |
 | Requisitos del código (contrato mínimo del repositorio) | Se añaden ENS (desarrollo seguro), accesibilidad, interoperabilidad y lenguas cooficiales en `AGENTS.md` y en el agente revisor (sección 9) |
 | Distribución del marco común | Candidato a **reutilización entre organismos** a través del Centro de Transferencia de Tecnología (sección 8) |
@@ -49,21 +49,34 @@ La clasificación del repositorio se toma de la categoría ENS del sistema al qu
 | Clasificación del repositorio | On-premise o servicio común | Proveedor con contrato | Clave o suscripción personal |
 |---|---|---|---|
 | **Público** (código publicado como abierto) | Sí | Sí | Solo si el organismo lo admite expresamente |
-| **Sistema ENS BÁSICA** | Sí | Con contrato y servicio con certificación ENS adecuada | No |
-| **Sistema ENS MEDIA** | Sí | Con contrato y servicio certificado ENS MEDIA o superior | No |
-| **Sistema ENS ALTA** | Sí, si el servicio está certificado para ALTA | Solo con servicio certificado ENS ALTA | No |
+| **Sistema ENS BÁSICA** | Sí | Con contrato y servicio con certificación ENS adecuada | Solo consultas abstraídas, sin código ni datos del sistema |
+| **Sistema ENS MEDIA** | Sí | Con contrato y servicio certificado ENS MEDIA o superior | Solo consultas abstraídas, sin código ni datos del sistema |
+| **Sistema ENS ALTA** | Sí, si el servicio está certificado para ALTA | Solo con servicio certificado ENS ALTA | Solo consultas abstraídas, sin código ni datos del sistema |
 | **Información clasificada** | Fuera del alcance de este perfil | No | No |
 
 Cuando el detector de la pasarela o el propio modelo es un servicio en la nube, el dato llega a ese proveedor: también ese servicio debe tener la certificación ENS que corresponda.
 
 ---
 
-## 4. Cuentas personales
+## 4. Modelos públicos y cuentas personales
 
-En la AGE no hay contrato con el proveedor ni encargo de tratamiento cuando se usa una cuenta personal, y el servicio no está certificado en el ENS para el organismo. Por eso:
+**No hay una norma general que prohíba usar modelos públicos o cuentas personales.** Las restricciones proceden de:
 
-- No se usan para código, documentación ni datos de sistemas de la Administración.
-- Excepción posible: código ya publicado como abierto, si el organismo lo admite.
+- **Protección de datos:** con una cuenta personal no hay contrato de encargo de tratamiento ni garantías para transferencias fuera de la UE.
+- **ENS:** el servicio que trata información de un sistema debe cumplirlo; una cuenta personal no es un servicio conforme.
+- **Deber de sigilo** del personal público e **información clasificada:** protegen información que no es personal, y la seudonimización no la convierte en publicable.
+- **Contratación:** la Administración no usa oficialmente servicios sin contrato.
+- **Instrucciones internas** de cada organismo, que sí pueden prohibirlos expresamente. *[Volátil]* Ejemplos: la Instrucción 2/2026 del Consejo General del Poder Judicial limita la actividad jurisdiccional a los sistemas facilitados por las administraciones competentes o el propio Consejo, prohíbe introducir datos judiciales en sistemas no autorizados y permite usar otros sistemas para preparación o estudio con información de fuentes abiertas; la Diputación de Cádiz (noviembre de 2026) limita su uso a dos herramientas con cuentas corporativas y prohíbe introducir datos personales o sensibles en herramientas públicas.
+
+Criterio del perfil:
+
+| Uso | Modelos públicos o cuentas personales |
+|---|---|
+| **Consultas generales con suficiente nivel de abstracción** (cómo funciona algo, qué dice una norma, cómo resolver un tipo de problema, con ejemplos inventados) | **Sí. Es una buena práctica**, siempre que la instrucción del organismo no lo prohíba. Ver "Antes de anonimizar: abstraer" en la guía |
+| Código ya publicado como abierto | Si el organismo lo admite |
+| Casos con datos personales | Solo seudonimizados y si la política del organismo lo autoriza |
+| Código, documentación o información no pública de sistemas de la Administración | No, aunque se seudonimice |
+| Información clasificada | No, en ningún caso |
 - Hipótesis: en la guía de uso, las situaciones más probables en la AGE son **A** (equipo gestionado) o **D** (sin modelos aptos todavía). Para la D, el marco sigue aportando las piezas que no dependen del modelo.
 
 ---
@@ -158,6 +171,9 @@ En la AGE, especificar antes de generar código no es solo una buena práctica: 
 ---
 
 ### Fuentes (consultadas en diciembre de 2026)
+
+- Instrucción 2/2026 del CGPJ sobre sistemas de IA en la actividad jurisdiccional: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-2205 y comentario: https://www.ospia.org/o-lab/comentario-a-la-instruccion-2-2026
+- Instrucción de la Diputación de Cádiz sobre uso de IA: https://cadiznoticias.es/la-diputacion-limita-el-uso-de-inteligencia-artificial-a-dos-herramientas-y-obliga-a-revisar-cada-resultado/
 
 - Desarrollo guiado por especificaciones en 2026, grados y críticas: https://dev.to/krlz/spec-driven-development-in-2026-what-it-is-the-tooling-and-how-teams-actually-use-it-2fk2
 - Medición independiente del desarrollo guiado por especificaciones: https://uvik.net/blog/spec-driven-development-benchmark/
