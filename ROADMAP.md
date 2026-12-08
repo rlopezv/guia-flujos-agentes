@@ -11,6 +11,7 @@ Trabajo pendiente, por prioridad. Al cerrar un punto, se marca aquí y se anota 
 La guía es plausible pero no está demostrada. Plan completo en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
 
 - [ ] **V2 en este mismo repositorio.** Mantener la guía con OpenCode siguiendo el flujo A9 y el contrato mínimo (`AGENTS.md`, comando de comprobación, `opencode.jsonc`). Registrar qué funciona y qué no: es el primer caso real.
+  - [x] Comprobación de navegación: pasa con enlaces correctos y detecta uno anterior/siguiente incorrecto.
 - [ ] **V1 · Banco de pruebas.** Preparar los repositorios de referencia R1–R4 y ejecutar las tareas T01–T14 con al menos dos modelos de capacidad distinta. Requiere un entorno de modelos (ver 2.4).
 - [ ] **V5 · Guía de uso.** Pedir a personas en situaciones distintas que preparen su entorno solo con la [guía de uso](docs/ejemplos/opencode/guia-uso.md) y recoger los puntos de bloqueo.
 - [ ] **V3 · Desde cero.** Un proyecto nuevo pequeño con la variante de arranque, junto con el piloto de las plantillas de documentación (ver 2.1).

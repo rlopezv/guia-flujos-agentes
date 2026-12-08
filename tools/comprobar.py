@@ -7,6 +7,7 @@
 3. Los enlaces relativos entre ficheros Markdown apuntan a ficheros existentes.
 4. No quedan marcadores de contenido privado (enlaces a páginas privadas, "documento interno").
 5. No quedan avisos con sintaxis de MkDocs ("!!! note"), que GitHub no muestra.
+6. La navegación al final de las páginas de la guía sigue el orden numérico.
 
 Uso: python tools/comprobar.py   (código de salida 1 si hay errores)
 """
@@ -76,6 +77,29 @@ def comprobar_formato(ruta, texto):
         errores.append(f"{ruta}: aviso con sintaxis de MkDocs; usar > [!NOTE]")
 
 
+def comprobar_navegacion():
+    paginas = sorted(
+        (RAIZ / "docs/guia").glob("*.md"),
+        key=lambda ruta: int(re.match(r"(\d+)-", ruta.name).group(1)),
+    )
+    for i, ruta in enumerate(paginas):
+        lineas = [linea for linea in ruta.read_text(encoding="utf-8").splitlines() if linea.strip()]
+        enlaces = re.findall(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)", lineas[-1]) if lineas else []
+        esperados = []
+        if i > 0:
+            esperados.append(paginas[i - 1].name)
+        if i < len(paginas) - 1:
+            esperados.append(paginas[i + 1].name)
+        encontrados = [pathlib.Path(enlace).name for enlace in enlaces if pathlib.Path(enlace).name != "index.md"]
+        if encontrados != esperados:
+            rel = ruta.relative_to(RAIZ)
+            errores.append(
+                f"{rel}: navegación incorrecta al final "
+                f"(esperada: {', '.join(esperados) or 'sin anterior ni siguiente'}; "
+                f"encontrada: {', '.join(encontrados) or 'ninguna'})"
+            )
+
+
 for ruta in ficheros_md():
     texto = ruta.read_text(encoding="utf-8")
     rel = ruta.relative_to(RAIZ)
@@ -85,6 +109,8 @@ for ruta in ficheros_md():
     comprobar_enlaces(ruta, texto)
     comprobar_privado(rel, texto)
     comprobar_formato(rel, texto)
+
+comprobar_navegacion()
 
 if errores:
     print("\n".join(errores))

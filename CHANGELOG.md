@@ -12,6 +12,7 @@
 - Avisos convertidos a la sintaxis de GitHub (`> [!NOTE]`, `> [!WARNING]`).
 - Navegación anterior / índice / siguiente al final de cada página de la guía.
 - Las comprobaciones solo necesitan Python 3 y detectan avisos con sintaxis de MkDocs.
+- `tools/comprobar.py`: verifica que los enlaces de navegación de la guía siguen la numeración; prueba positiva y detección de un enlace incorrecto.
 
 ## 0.1.2 · 8 de diciembre de 2026
 
