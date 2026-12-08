@@ -2,7 +2,7 @@
 
 Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos, patrones de arquitectura, arquetipos reutilizables, método de diseño y plantillas. Incluye su aplicación al desarrollo de software (desarrollo agéntico), a migraciones a gran escala y a la protección de datos, y perfiles de ejemplo para uso personal, empresa privada y Administración General del Estado.
 
-> **Trabajo personal.** No representa la posición de ningún organismo ni empresa. Elaborado con asistencia de IA y revisado por el autor. No es asesoramiento jurídico.
+> **Trabajo personal.** Elaborado a título personal, fuera del ejercicio de cualquier función pública y sin medios de ninguna organización. Se basa solo en información pública. No representa la posición de ningún organismo ni empresa. Elaborado con asistencia de IA y revisado por el autor. No es asesoramiento jurídico.
 
 ## Estado
 

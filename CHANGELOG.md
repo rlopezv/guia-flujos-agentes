@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.2 · 8 de diciembre de 2026
+
+- Aviso de trabajo personal ampliado: elaborado a título personal, fuera del ejercicio de cualquier función pública, sin medios de ninguna organización y solo con información pública.
+- Hoja de ruta: los repositorios antiguos se citan por su nombre, sin enlace, hasta recrearlos.
+
 ## 0.2.1 · 8 de diciembre de 2026
 
 - Ficha de anonimización: «Encaja bien / encaja peor» en lista y tabla, que antes se leía como un solo párrafo.
