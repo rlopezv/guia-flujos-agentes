@@ -1,0 +1,52 @@
+# Hoja de ruta
+
+| Revisado | Próxima revisión | Estado |
+|---|---|---|
+| 8 de diciembre de 2026 | marzo de 2027 | Versión 0.1.x: contenido completo en borrador, sin validar en un caso real |
+
+Trabajo pendiente, por prioridad. Al cerrar un punto, se marca aquí y se anota en `CHANGELOG.md`.
+
+## 1. Validar la guía
+
+La guía es plausible pero no está demostrada. Plan completo en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
+
+- [ ] **V2 en este mismo repositorio.** Mantener la guía con OpenCode siguiendo el flujo A9 y el contrato mínimo (`AGENTS.md`, comando de comprobación, `opencode.jsonc`). Registrar qué funciona y qué no: es el primer caso real.
+- [ ] **V1 · Banco de pruebas.** Preparar los repositorios de referencia R1–R4 y ejecutar las tareas T01–T14 con al menos dos modelos de capacidad distinta. Requiere un entorno de modelos (ver 2.4).
+- [ ] **V5 · Guía de uso.** Pedir a personas en situaciones distintas que preparen su entorno solo con la [guía de uso](docs/ejemplos/opencode/guia-uso.md) y recoger los puntos de bloqueo.
+- [ ] **V3 · Desde cero.** Un proyecto nuevo pequeño con la variante de arranque, junto con el piloto de las plantillas de documentación (ver 2.1).
+- [ ] **V4 · Migración asistida.** Piloto de campaña en modo simulación.
+
+## 2. Integrar repositorios relacionados
+
+Solo se enlazan desde la guía los repositorios de madurez 2 o superior y con licencia. Propuesta: recrearlos con historial limpio, autor con dirección `noreply` y contenido curado.
+
+| Orden | Repositorio | Madurez | Qué falta |
+|---|---|---|---|
+| 2.1 | [ai-assisted-docs-spec](https://github.com/rlopezv/ai-assisted-docs-spec): plantillas de documentación por capas | 3 · completo, sin validar | Licencia. Alinear sus plantillas de requisitos y decisiones con la [especificación](docs/plantillas/especificacion.md) y con `docs/decisiones/`. Piloto real junto con V3 |
+| 2.2 | [llm-interaction-spec](https://github.com/rlopezv/llm-interaction-spec): protocolo de interacción conversacional con LLM | 2 · borrador | El contenido está en la rama `draft`. Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
+| 2.3 | Mesa de anonimización (repositorio nuevo) | 1 · prototipo | Publicar el código del prototipo, revisarlo y enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) |
+| 2.4 | [ollama-environment](https://github.com/rlopezv/ollama-environment): entorno de modelos locales con observabilidad | 1 · prototipo | Fijar versiones de imágenes, probarlo, documentar la conexión con herramientas de agentes y su uso para el banco de pruebas |
+| 2.5 | [prompt-engieneering-tutorial](https://github.com/rlopezv/prompt-engieneering-tutorial): itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre. Decidir si el manual de la rama `notes` (`.work/`) se integra en la guía o se publica aparte |
+
+## 3. Contenido
+
+- [ ] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md).
+- [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
+- [ ] A8 · Pasarela de control: buscar dos instancias más para aplicar la regla de tres (filtro de inyección de instrucciones, control de acciones irreversibles).
+- [ ] Página de costes: coste por ejecución según el patrón y cuándo compensa una skill, un flujo o un agente.
+- [ ] Plantilla de registro de decisiones de arquitectura, alineada con `ai-assisted-docs-spec`.
+- [ ] Posibles perfiles adicionales: sector regulado (banca, sanidad).
+
+## 4. Publicación
+
+- [ ] Revisar el repositorio completo y hacerlo público.
+- [ ] Publicar el sitio en GitHub Pages (workflow manual "Publicar sitio").
+- [ ] Añadir el mapa común de repositorios y el aviso de trabajo personal a los README de los repositorios relacionados.
+
+## Cómo trabajar
+
+Instrucciones para agentes en [`AGENTS.md`](AGENTS.md). Comprobar cada cambio con:
+
+```bash
+python tools/comprobar.py && mkdocs build --strict
+```

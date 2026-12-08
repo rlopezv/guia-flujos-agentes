@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.1.2 · 8 de diciembre de 2026
+
+- Casos de uso: diagrama de cuadrantes según autonomía y repetición.
+- `opencode.jsonc`: configuración de OpenCode 2 para trabajar en el repositorio (comandos permitidos, acceso fuera del proyecto y contenido externo con aprobación, lectura de secretos y `push --force` denegados).
+- `ROADMAP.md`: trabajo pendiente (validación, repositorios relacionados, contenido, publicación).
+
 ## 0.1.1 · 8 de diciembre de 2026
 
 - Anonimización: nueva sección "Antes de anonimizar: abstraer". Las consultas generales con suficiente nivel de abstracción se pueden hacer con modelos públicos y cuentas personales; niveles de caso completo, seudonimizado, generalizado y abstraído, y preguntas para comprobarlo.

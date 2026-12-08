@@ -11,6 +11,8 @@ Guía para diseñar flujos de trabajo con agentes de IA. Está escrita en españ
 - Comprobar un cambio: `python tools/comprobar.py && mkdocs build --strict`. Un cambio no está terminado si alguna de las dos falla.
 - Ver el sitio en local: `mkdocs serve`.
 - Dependencias: `pip install -r requirements.txt`.
+- Trabajo pendiente y prioridades: `ROADMAP.md`. Al cerrar un punto, marcarlo allí y anotarlo en `CHANGELOG.md`.
+- Configuración de OpenCode para este repositorio: `opencode.jsonc`.
 
 ## Estructura
 

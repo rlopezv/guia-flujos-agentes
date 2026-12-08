@@ -2,10 +2,35 @@
 
 Cada caso se describe con la fórmula de elementos que lo compone. Usa la tabla como punto de partida: busca el caso más parecido al tuyo y adapta la fórmula.
 
+El diagrama sitúa los casos según dos ejes: cuánta autonomía necesita el agente (de un flujo de pasos fijos a un agente que decide el recorrido) y cuánto se repite la tarea (de puntual a alto volumen). Ayuda a decidir por dónde empezar: los casos de arriba a la izquierda son los más fáciles de automatizar y los que más se amortizan.
+
+```mermaid
+quadrantChart
+    title Casos de uso según autonomía y repetición
+    x-axis Flujo fijo --> Agente autónomo
+    y-axis Tarea puntual --> Alto volumen
+    quadrant-1 Agentes en volumen: vigilar coste y control
+    quadrant-2 Automatizar primero
+    quadrant-3 Asistencia puntual
+    quadrant-4 Agentes para tareas abiertas
+    Triaje de incidencias: [0.18, 0.93]
+    Atencion al cliente: [0.32, 0.85]
+    Facturas de proveedores: [0.24, 0.74]
+    Informe semanal: [0.14, 0.68]
+    Asistente de RR. HH.: [0.08, 0.58]
+    Contenido de marketing: [0.34, 0.52]
+    Revision de contratos: [0.42, 0.42]
+    Migracion o refactor de codigo: [0.78, 0.55]
+    Informe de investigacion: [0.72, 0.22]
+    Analisis de datos ad hoc: [0.9, 0.28]
+```
+
+La posición es orientativa: el mismo caso se mueve en el diagrama según cómo se diseñe. Una migración de código, por ejemplo, pasa a la derecha y arriba cuando se lanza como campaña sobre muchos repositorios.
+
 | Caso de uso | Patrón | Elementos clave | Por qué esta combinación |
 |---|---|---|---|
 | **Atención al cliente de primer nivel** | `P3` | `H2` `S2` `S3` `O4` `G2` | Consultas de tipos distintos; cada ruta con su base de conocimiento. Escalado a humano para casos sensibles. |
-| **Triaje de incidencias** | `P3` `P2` | `O3` `H2` `M1` pequeño`G3` | Alto volumen y decisiones simples: clasificar, priorizar, asignar. Prima el coste por unidad. |
+| **Triaje de incidencias** | `P3` `P2` | `O3` `H2` `M1` pequeño `G3` | Alto volumen y decisiones simples: clasificar, priorizar, asignar. Prima el coste por unidad. |
 | **Informe de investigación** | `P5` | `O1` `H1` búsqueda web`C2` `P6` | No se sabe cuántas fuentes hacen falta; subagentes en paralelo y verificación final de datos. |
 | **Revisión de contratos** | `P4` `P6` | `S1` política legal`S2` `O4` | Revisiones independientes por área, contrastadas con la política interna; firma humana. |
 | **Contenido de marketing** | `P2` `P6` | `S1` guía de marca`S3` `O4` | Etapas conocidas (brief, borrador, revisión) y criterios de marca evaluables. |

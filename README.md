@@ -21,6 +21,8 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |
 | [`docs/validacion/`](docs/validacion/) | Banco de pruebas y plan de validación |
 | [`docs/plantillas/`](docs/plantillas/) | Plantillas reutilizables |
+| [`ROADMAP.md`](ROADMAP.md) | Trabajo pendiente y prioridades |
+| [`opencode.jsonc`](opencode.jsonc) | Configuración de OpenCode para trabajar en el repositorio |
 | [`tools/comprobar.py`](tools/comprobar.py) | Comprobaciones de coherencia (fechas de revisión, códigos, enlaces internos) |
 
 ## Leer como sitio web
