@@ -6,7 +6,7 @@
 
 > Ficha según la plantilla de la *Guía de flujos con agentes* (taxonomía M/H/S/C/P/O/G, arquetipos A1–A9). Los nombres, documentos y datos de los ejemplos son ficticios.
 > Es la implementación concreta del componente compartido **«hook de envío externo»**: todo lo que sale hacia un modelo público pasa por aquí.
-> Lo específico del sector público español está en el perfil AGE ([age](../perfiles/age.md)).
+> Cómo se adapta a cada contexto está en los perfiles: [personal](../perfiles/personal.md), [empresa](../perfiles/empresa.md) y [AGE](../perfiles/age.md).
 
 **Fórmula resumen:** A5 + A4 en línea / P2 + O2[pasarela] + H3[detectores] + S1[política de datos] + S3[casos etiquetados] + C2[tabla de correspondencia] + G1[salida solo por pasarela] + O4[bloqueos] + G2[recall por categoría] + G3[trazas sin datos en claro]
 
@@ -316,13 +316,13 @@ Reglas comunes:
 6. Trazas sin valores en claro (OpenTelemetry / Langfuse).
 7. Alternativa que reduce el problema: modelo bajo control propio (modelos abiertos en GPU del clúster, o modelos gestionados en región UE con contrato) → la anonimización deja de ser la única barrera.
 
-Nota: si el detector es un servicio del mismo proveedor de nube, el dato ya ha llegado a ese proveedor; la pasarela protege frente al proveedor del modelo y los registros, no frente a la nube. En el sector público, ver los requisitos del ENS en el perfil AGE.
+Nota: si el detector es un servicio del mismo proveedor de nube, el dato ya ha llegado a ese proveedor; la pasarela protege frente al proveedor del modelo y los registros, no frente a la nube. Los requisitos adicionales de cada contexto (seguridad, ubicación de los datos, contratación) están en los perfiles.
 
-### Sector público español
+### Pasarela o aplicación
 
-Movido al **perfil AGE** ([age](../perfiles/age.md)), que reúne en un solo sitio los servicios comunes (ADIA, plataforma de IA de la AEAD, ALIA) y el marco aplicable (ENS y guía CCN-STIC 863, AEPD, guía del Ministerio, Reglamento de IA, contratación, reutilización, accesibilidad).
-
-**Gateway o aplicación:** la pasarela centraliza cumplimiento y auditoría; la capa de aplicación es mejor cuando la decisión necesita contexto del negocio o hay que rehidratar para usuarios autorizados. En la práctica: pasarela como red de seguridad obligatoria + reglas de aplicación donde haga falta.
+- **Pasarela:** centraliza el cumplimiento y la auditoría.
+- **Capa de aplicación:** mejor cuando la decisión necesita contexto del negocio o hay que restaurar los datos para usuarios autorizados.
+- **En la práctica:** la pasarela como red de seguridad obligatoria, y reglas en la aplicación donde hagan falta.
 
 ## Ocho preguntas de arranque
 
@@ -337,8 +337,19 @@ Movido al **perfil AGE** ([age](../perfiles/age.md)), que reúne en un solo siti
 
 ## Encaja bien / encaja peor
 
-**Encaja bien:** asistentes internos sobre modelos públicos, agentes que leen sistemas internos, soporte, legal y RR. HH. con texto libre, desarrolladores que pegan logs y configuración.
-**Encaja peor:** tareas cuyo valor está en el dato identificativo (verificar si una persona concreta aparece en una lista) → usar un modelo local o privado; documentos cuyo sentido depende de cuasi-identificadores imposibles de generalizar → modelo privado o revisión humana.
+**Encaja bien:**
+
+- Asistentes internos que usan modelos públicos.
+- Agentes que leen sistemas internos.
+- Soporte, área legal y recursos humanos, con mucho texto libre.
+- Desarrolladores que pegan logs y configuración.
+
+**Encaja peor:**
+
+| Situación | Alternativa |
+|---|---|
+| El valor de la tarea está en el dato identificativo (comprobar si una persona concreta aparece en una lista) | Modelo local o privado |
+| El sentido del documento depende de cuasi-identificadores que no se pueden generalizar | Modelo privado o revisión humana |
 
 ---
 

@@ -43,7 +43,7 @@ Reglas de precedencia que conviene conocer:
 - Las **`policies` invierten el orden**: la más amplia gana y solo restringen, nunca conceden. Un repositorio puede restringir proveedores; no puede habilitar uno que la organización deniega.
 - En `permissions` gana la **última regla que coincide**: primero las generales, después las excepciones.
 
-Ejemplo de perfil de organización: el **perfil AGE** ([age](../../perfiles/age.md)), con la matriz de accesos derivada del ENS y los requisitos del sector público.
+Ejemplos de perfil de organización, con su matriz de accesos: [personal](../../perfiles/personal.md), [empresa privada](../../perfiles/empresa.md) y [AGE](../../perfiles/age.md).
 
 Sin capa 2, las políticas del repositorio siguen aplicándose en OpenCode, pero la persona puede editar su copia: son un **acuerdo verificable** (están versionadas y se revisan en las PR), no un bloqueo.
 

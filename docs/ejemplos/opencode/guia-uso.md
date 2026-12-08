@@ -26,7 +26,7 @@ Antes de seguir, averigua también:
 
 Si trabajas con una cuenta personal en un repositorio cuya clasificación no la admite, no conectes ese acceso para ese repositorio.
 
-En la **Administración General del Estado**, consulta el perfil AGE ([age](../../perfiles/age.md)): la clasificación sale de la categoría ENS del sistema y las cuentas personales no se admiten para trabajo de la Administración.
+Los perfiles de ejemplo muestran cómo cambia esto según el contexto: [personal](../../perfiles/personal.md), [empresa privada](../../perfiles/empresa.md) y [AGE](../../perfiles/age.md). Por ejemplo, en el perfil AGE la clasificación sale de la categoría ENS del sistema y las cuentas personales solo se admiten para consultas abstraídas, sin código ni datos del sistema.
 
 ---
 

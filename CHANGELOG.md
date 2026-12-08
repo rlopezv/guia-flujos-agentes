@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.2.1 · 8 de diciembre de 2026
+
+- Ficha de anonimización: «Encaja bien / encaja peor» en lista y tabla, que antes se leía como un solo párrafo.
+- Se retira la sección «Sector público español» de la ficha; su contenido útil pasa a «Pasarela o aplicación». La ficha y los ejemplos de OpenCode remiten ahora a los tres perfiles por igual, no solo al de la AGE.
+- Guía de uso de OpenCode: se alinea con el perfil AGE (cuentas personales solo para consultas abstraídas).
+
 ## 0.2.0 · 8 de diciembre de 2026
 
 - La guía se lee directamente en GitHub: se retira MkDocs (configuración, dependencias y workflow de publicación).
