@@ -1,12 +1,12 @@
 # Guía de flujos de trabajo con agentes
 
-Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos, patrones de arquitectura, arquetipos reutilizables, método de diseño y plantillas. Incluye su aplicación al desarrollo de software (desarrollo agéntico), a migraciones a gran escala y a la protección de datos, y perfiles de ejemplo para uso personal, empresa privada y Administración General del Estado.
+Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos, patrones de arquitectura, arquetipos reutilizables, método de diseño y plantillas. Incluye aplicaciones a distintos arquetipos, una ficha de seudonimización y perfiles de ejemplo para varios contextos.
 
 > **Trabajo personal.** Elaborado a título personal, fuera del ejercicio de cualquier función pública y sin medios de ninguna organización. Se basa solo en información pública. No representa la posición de ningún organismo ni empresa. Elaborado con asistencia de IA y revisado por el autor. No es asesoramiento jurídico.
 
 ## Estado
 
-- **Revisado:** 8 de diciembre de 2026. Próxima revisión: marzo de 2027.
+- **Revisado:** 11 de diciembre de 2026. Próxima revisión: marzo de 2027.
 - **Validación:** los arquetipos y el método aún no se han validado en un caso real completo. El plan está en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
 - **Contenido volátil** (normas, servicios, productos, versiones): marcado con *[Volátil]*.
 
@@ -15,7 +15,8 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | Ruta | Qué es |
 |---|---|
 | [`docs/index.md`](docs/index.md) | Portada: mapa de la documentación y códigos |
-| [`docs/guia/`](docs/guia/) | La guía, en 15 páginas |
+| [`docs/guia/`](docs/guia/) | Recorrido principal de la guía |
+| [`docs/aplicaciones/`](docs/aplicaciones/) | Aplicaciones desarrolladas de los arquetipos y casos |
 | [`docs/perfiles/`](docs/perfiles/) | Perfiles de organización de ejemplo: personal, empresa privada, AGE |
 | [`docs/fichas/`](docs/fichas/) | Fichas de flujo resueltas (anonimización de consultas a modelos públicos) |
 | [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |

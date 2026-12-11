@@ -1,6 +1,6 @@
 # Plantilla: especificación de una funcionalidad
 
-Para el desarrollo guiado por especificaciones (ver [Desarrollo agéntico](../guia/08-desarrollo-agentico.md)). Corta: de una a tres páginas. La revisa una persona antes de planificar.
+Para el desarrollo guiado por especificaciones (ver [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md)). Corta: de una a tres páginas. La revisa una persona antes de planificar.
 
 ```markdown
 # Especificación: <nombre de la funcionalidad>

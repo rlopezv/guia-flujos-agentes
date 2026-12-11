@@ -25,7 +25,7 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 ## 3. Arquetipo y patrón
 - Arquetipo (A1–A9 o ninguno):
 - Parámetros que lo configuran:
-- Patrón principal (P1–P7):
+- Patrón principal (P1–P8):
 - Patrones complementarios:
 - Por qué este y no uno más simple:
 
@@ -62,4 +62,4 @@ Fórmula resumen: A_ / P_ + [H_, S_, O_, G_]
 ---
 
 <!-- navegación -->
-[← A7 · Migración asistida](09-migracion-asistida.md) · [Índice](../index.md) · [Triaje de solicitudes de soporte →](11-ejemplo-triaje.md)
+[← Arquetipos de flujo](07-arquetipos.md) · [Índice](../index.md) · [Retos técnicos, operativos y de seguridad →](09-retos-llm.md)

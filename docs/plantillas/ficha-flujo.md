@@ -1,6 +1,6 @@
 # Plantilla: ficha de flujo
 
-Copia este bloque para cada flujo nuevo. Se explica en la [guía](../guia/10-plantilla.md).
+Copia este bloque para cada flujo nuevo. Se explica en la [guía](../guia/08-plantilla.md).
 
 ```markdown
 # Flujo: [nombre]
@@ -23,7 +23,7 @@ Copia este bloque para cada flujo nuevo. Se explica en la [guía](../guia/10-pla
 ## 3. Arquetipo y patrón
 - Arquetipo (A1–A9 o ninguno):
 - Parámetros que lo configuran:
-- Patrón principal (P1–P7):
+- Patrón principal (P1–P8):
 - Patrones complementarios:
 - Por qué este y no uno más simple:
 

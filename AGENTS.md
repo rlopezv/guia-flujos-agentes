@@ -17,7 +17,8 @@ Guía para diseñar flujos de trabajo con agentes de IA. Está escrita en españ
 ## Estructura
 
 - `docs/index.md`: portada, mapa y códigos. Si se añade un código, arquetipo o documento, se actualiza aquí.
-- `docs/guia/`: la guía, una página por tema, numeradas en orden de lectura.
+- `docs/guia/`: recorrido principal de la guía, una página por tema, numeradas en orden de lectura.
+- `docs/aplicaciones/`: desarrollos de arquetipos y casos aplicados; el índice explica su organización.
 - `docs/perfiles/`: perfiles de organización. Los tres tienen la **misma estructura de diez secciones**; un cambio de estructura se aplica a los tres.
 - `docs/fichas/`: fichas de flujo resueltas, con la plantilla de `docs/plantillas/ficha-flujo.md`.
 - `docs/ejemplos/`: aplicaciones a herramientas concretas.

@@ -9,18 +9,18 @@ quadrantChart
     title Casos de uso según autonomía y repetición
     x-axis Flujo fijo --> Agente autónomo
     y-axis Tarea puntual --> Alto volumen
-    quadrant-1 Agentes en volumen: vigilar coste y control
+    quadrant-1 Agentes en volumen - vigilar coste y control
     quadrant-2 Automatizar primero
     quadrant-3 Asistencia puntual
     quadrant-4 Agentes para tareas abiertas
     Triaje de incidencias: [0.18, 0.93]
-    Atencion al cliente: [0.32, 0.85]
+    Atención al cliente: [0.32, 0.85]
     Facturas de proveedores: [0.24, 0.74]
     Informe semanal: [0.14, 0.68]
     Asistente de RR. HH.: [0.08, 0.58]
     Contenido de marketing: [0.34, 0.52]
-    Revision de contratos: [0.42, 0.42]
-    Migracion o refactor de codigo: [0.78, 0.55]
+    Revisión de contratos: [0.42, 0.42]
+    Migración o refactor de código: [0.78, 0.55]
     Informe de investigacion: [0.72, 0.22]
     Analisis de datos ad hoc: [0.9, 0.28]
 ```
@@ -30,15 +30,19 @@ La posición es orientativa: el mismo caso se mueve en el diagrama según cómo 
 | Caso de uso | Patrón | Elementos clave | Por qué esta combinación |
 |---|---|---|---|
 | **Atención al cliente de primer nivel** | `P3` | `H2` `S2` `S3` `O4` `G2` | Consultas de tipos distintos; cada ruta con su base de conocimiento. Escalado a humano para casos sensibles. |
-| **Triaje de incidencias** | `P3` `P2` | `O3` `H2` `M1` pequeño `G3` | Alto volumen y decisiones simples: clasificar, priorizar, asignar. Prima el coste por unidad. |
-| **Informe de investigación** | `P5` | `O1` `H1` búsqueda web`C2` `P6` | No se sabe cuántas fuentes hacen falta; subagentes en paralelo y verificación final de datos. |
-| **Revisión de contratos** | `P4` `P6` | `S1` política legal`S2` `O4` | Revisiones independientes por área, contrastadas con la política interna; firma humana. |
-| **Contenido de marketing** | `P2` `P6` | `S1` guía de marca`S3` `O4` | Etapas conocidas (brief, borrador, revisión) y criterios de marca evaluables. |
+| **Triaje de incidencias** | `P3` `P2` | `O3` `H2` `M1` pequeño `G3` | Alto volumen y decisiones simples: clasificar, priorizar, asignar. Ver el [ejemplo aplicado](../aplicaciones/triaje-soporte.md). |
+| **Informe de investigación** | `P5` | `O1` `H1` búsqueda web `C2` `P6` | No se sabe cuántas fuentes hacen falta; subagentes en paralelo y verificación final de datos. |
+| **Revisión de contratos** | `P4` `P6` | `S1` política legal `S2` `O4` | Revisiones independientes por área, contrastadas con la política interna; firma humana. |
+| **Contenido de marketing** | `P2` `P6` | `S1` guía de marca `S3` `O4` | Etapas conocidas (brief, borrador, revisión) y criterios de marca evaluables. |
 | **Análisis de datos ad hoc** | `P7` | `H3` `H2` `G1` solo lectura | Preguntas abiertas que requieren explorar; el código garantiza cálculos exactos. |
 | **Informe semanal recurrente** | `P2` | `O3` `S1` `H3` `G3` | Mismo procedimiento cada semana: ideal para una skill disparada por calendario. |
 | **Asistente interno de RR. HH.** | `P1` | `S2` `C3` `G1` | Preguntas acotadas sobre políticas; una llamada con buena recuperación basta. |
 | **Migración o refactor de código** | `P5` `P7` | `O1` `O2` `G2` tests | Muchos ficheros independientes; los tests dan el feedback que permite autonomía. Ver arquetipos A9 y A7. |
 | **Gestión de facturas de proveedores** | `P2` | `H4` `H3` `O4` | Portales sin API, extracción de datos y aprobación antes del pago. |
+| **Diagnóstico técnico con transferencia entre especialidades** | `P8` | `C2` `G2` `O4` | Cada especialista pasa contexto y control al siguiente según los hallazgos; no hay un supervisor que planifique todas las subtareas. |
+
+Los desarrollos de arquetipos y los ejemplos completos están reunidos en
+[Aplicaciones y casos](../aplicaciones/README.md).
 
 ---
 

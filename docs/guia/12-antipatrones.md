@@ -10,4 +10,4 @@
 ---
 
 <!-- navegación -->
-[← Marco legal y propiedad intelectual](14-marco-legal.md) · [Índice](../index.md)
+[← Marco legal y propiedad intelectual](11-marco-legal.md) · [Índice](../index.md)

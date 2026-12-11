@@ -1,12 +1,12 @@
 # Arquetipos de flujo
 
-La mayoría de los procesos de una organización encajan en seis arquetipos básicos, que a su vez se combinan en arquetipos compuestos como A7 ([migración asistida](09-migracion-asistida.md)). Un arquetipo fija la **estructura** (pasos y patrón) y deja **huecos** que se rellenan con parámetros para cada caso. Así se generaliza sin perder calidad: el esqueleto se reutiliza y el conocimiento específico entra por configuración y skills.
+La mayoría de los procesos de una organización encajan en seis arquetipos básicos, que a su vez se combinan en arquetipos compuestos como A7 ([migración asistida](../aplicaciones/migracion-asistida.md)). Un arquetipo fija la **estructura** (pasos y patrón) y deja **huecos** que se rellenan con parámetros para cada caso. Así se generaliza sin perder calidad: el esqueleto se reutiliza y el conocimiento específico entra por configuración y skills.
 
 Notación: `S1[política]` significa "el elemento S1, rellenado con la política del caso concreto".
 
 | Nivel | Qué se generaliza | Qué cambia en cada caso |
 |---|---|---|
-| **Patrón** | La forma del flujo (P1–P7) | Todo lo demás |
+| **Patrón** | La forma del flujo (P1–P8) | Todo lo demás |
 | **Arquetipo** | Secuencia de pasos, patrón y tipos de elementos | Parámetros, skills, fuentes, umbrales |
 | **Componente** | Piezas concretas: un conector, una skill, un evaluador, un hook | Nada; se reutilizan tal cual |
 | **Instancia** | Nada | Es el flujo concreto en producción: arquetipo + configuración |
@@ -72,11 +72,11 @@ Notación: `S1[política]` significa "el elemento S1, rellenado con la política
 - **Fórmula:** P2 + O2[pasarela] + H3[detectores] + S1[política] + C2[estado de sesión] + G1[salida solo por la pasarela] + G3
 - **Parámetros:** `destinos``puntos de inserción``categorías y acción``umbral de bloqueo``retención`
 - **Métrica:** Recall por categoría · utilidad de la respuesta · latencia añadida
-- **Instancias:** Anonimización de consultas a modelos públicos ([anonimización](12-anonimizacion.md)). Pendiente de la regla de tres: filtro de inyección de instrucciones, control de acciones irreversibles
+- **Instancias:** Seudonimización de consultas a modelos públicos ([ficha de anonimización](../fichas/anonimizacion.md)). Pendiente de la regla de tres: filtro de inyección de instrucciones, control de acciones irreversibles
 
 ### A9 · Desarrollo agéntico
 
-Desarrollado en [Desarrollo agéntico](08-desarrollo-agentico.md).
+Desarrollado en [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md).
 
 - **Qué es:** Un agente modifica código y comprueba su propio trabajo ejecutando tests, compilación, linter o comprobación de tipos.
 - **Señal:** Hay que cambiar código que tiene una verificación ejecutable.
@@ -158,7 +158,7 @@ Estas piezas se construyen una vez y se reutilizan entre arquetipos. Son la inve
 | Skill de estilo corporativo | `S1` | A1, A2, A3 | Tono, terminología y formato de la organización en todo lo que se redacta. |
 | Conectores de sistemas | `H2` | Todos | Acceso a correo, CRM, ERP, documentos, con permisos ya definidos. |
 | Verificador de fuentes | `P6` `H1` | A3, A4 | Comprobar que cada afirmación tiene respaldo en una fuente citada. |
-| Hook de envío externo | `O2` | A1, A2, A6, A8 | Bloquear cualquier envío fuera de la organización sin aprobación y seudonimizar lo que sale hacia modelos públicos ([anonimización](12-anonimizacion.md)). |
+| Hook de envío externo | `O2` | A1, A2, A6, A8 | Bloquear cualquier envío fuera de la organización sin aprobación y seudonimizar lo que sale hacia modelos públicos ([ficha de anonimización](../fichas/anonimizacion.md)). |
 | Paso de aprobación | `O4` | Todos | Presentar propuesta, motivo y opciones a una persona, y registrar la decisión. |
 | Registro de trazas | `G3` | Todos | Formato común de logs para comparar flujos y detectar fallos. |
 
@@ -182,4 +182,4 @@ Los procesos reales suelen encadenar arquetipos. La salida de uno es la entrada 
 ---
 
 <!-- navegación -->
-[← Elegir el patrón](06-elegir-patron.md) · [Índice](../index.md) · [Desarrollo agéntico →](08-desarrollo-agentico.md)
+[← Elegir el patrón](06-elegir-patron.md) · [Índice](../index.md) · [Plantilla de diseño de flujo →](08-plantilla.md)

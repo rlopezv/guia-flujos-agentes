@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | Productos, versiones, servicios y condiciones de proveedores: secciones marcadas con *[Volátil]*. Las secciones 0–7 (diseño del flujo) son estables | Sin validar en un caso real |
+| 11 de diciembre de 2026 | marzo de 2027 | Productos, versiones, servicios y condiciones de proveedores: secciones marcadas con *[Volátil]*. Las secciones 0–7 (diseño del flujo) son estables | Sin validar en un caso real |
 
 > Ficha según la plantilla de la *Guía de flujos con agentes* (taxonomía M/H/S/C/P/O/G, arquetipos A1–A9). Los nombres, documentos y datos de los ejemplos son ficticios.
 > Es la implementación concreta del componente compartido **«hook de envío externo»**: todo lo que sale hacia un modelo público pasa por aquí.
@@ -23,6 +23,28 @@
 La mayoría de los casos «de anonimización» de consultas son en realidad **seudonimización reversible**. Conviene llamarla así: no exime de base jurídica ni del contrato de encargo con el proveedor, pero es una medida de seguridad y de privacidad desde el diseño (Directrices 01/2025 del CEPD sobre seudonimización). Esta ficha no es asesoramiento jurídico: la política de datos (S1) la firma el DPO.
 
 **El texto libre nunca queda anonimizado al 100 %.** La pasarela reduce la exposición; los controles contractuales del proveedor (sin entrenamiento, retención cero o mínima, región) siguen siendo necesarios.
+
+### Abstraer antes de seudonimizar
+
+Antes de transformar un caso, comprueba si hace falta enviarlo. Muchas consultas
+requieren una respuesta general, no el expediente concreto. Cuanto menos contexto
+identificativo sale, menor es la exposición.
+
+| Nivel | Qué sale | Ejemplo | Uso |
+|---|---|---|---|
+| **Caso completo** | El texto tal cual | «Redacta una respuesta a una clienta que reclama 412,50 € por un vuelo cancelado» | Solo en servicios autorizados para esos datos |
+| **Seudonimizado** | El caso con marcadores reversibles | «Redacta una respuesta a `<PERSONA_1>` que reclama `<IMPORTE_1>`» | Cuando el caso concreto es necesario y la pasarela puede restaurar los datos |
+| **Generalizado** | El caso sin detalles identificativos precisos | «Una clienta reclama el reembolso de un vuelo cancelado en marzo» | Cuando se necesita el tipo de caso, pero no sus datos exactos |
+| **Abstraído** | La pregunta general, sin el caso | «¿Qué debe incluir una respuesta a una reclamación por cancelación de vuelo?» | Consultas de aprendizaje o diseño que no requieren el expediente |
+
+Antes de enviarlo, pregunta:
+
+- ¿Se podría identificar a una persona, organización, expediente o sistema con el texto o al combinarlo con consultas anteriores?
+- ¿Incluye información no pública que no sea necesaria para responder?
+- ¿Se puede sustituir por un ejemplo mínimo inventado?
+
+Si el caso no es imprescindible, abstrae la consulta. Si sí lo es, aplica la
+política de seudonimización de esta ficha; la abstracción no la sustituye.
 
 ---
 

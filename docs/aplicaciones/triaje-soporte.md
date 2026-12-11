@@ -27,5 +27,4 @@ flowchart LR
 
 ---
 
-<!-- navegación -->
-[← Plantilla de diseño de flujo](10-plantilla.md) · [Índice](../index.md) · [Anonimización de consultas a modelos públicos →](12-anonimizacion.md)
+[← Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md) · [Ficha de anonimización](../fichas/anonimizacion.md)

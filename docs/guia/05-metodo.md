@@ -1,6 +1,6 @@
 # Método en siete pasos
 
-El orden importa: cada paso depende del anterior. Documenta cada respuesta en la [plantilla](10-plantilla.md). Si el proceso encaja en un [arquetipo](07-arquetipos.md), parte de él.
+El orden importa: cada paso depende del anterior. Documenta cada respuesta en la [plantilla](08-plantilla.md). Si el proceso encaja en un [arquetipo](07-arquetipos.md), parte de él.
 
 1. **Define el resultado y quién lo usa.** Qué se entrega, a quién, con qué frecuencia y qué significa "bien hecho". Si no puedes describir un buen resultado, el agente tampoco podrá.
 2. **Mapea el proceso actual.** Cómo lo hace hoy una persona, paso a paso. Marca qué pasos son mecánicos, cuáles requieren criterio y cuáles son decisiones de riesgo.

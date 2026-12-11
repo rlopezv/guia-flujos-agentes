@@ -1,6 +1,6 @@
 # Plantilla: entrada de catálogo de migración
 
-Una entrada por patrón del catálogo de una migración asistida (arquetipo A7). Se explica en [Migración asistida](../guia/09-migracion-asistida.md).
+Una entrada por patrón del catálogo de una migración asistida (arquetipo A7). Se explica en [Migración asistida](../aplicaciones/migracion-asistida.md).
 
 ```yaml
 id: CAP-XXX-00

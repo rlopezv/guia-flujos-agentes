@@ -1,6 +1,6 @@
 # Plantilla: instrucciones del proyecto (`AGENTS.md`)
 
-Contrato mínimo de un repositorio para el desarrollo agéntico (A9). Se explica en [Desarrollo agéntico](../guia/08-desarrollo-agentico.md) y en el [ejemplo con OpenCode](../ejemplos/opencode/marco.md).
+Contrato mínimo de un repositorio para el desarrollo agéntico (A9). Se explica en [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md) y en el [ejemplo con OpenCode](../ejemplos/opencode/marco.md).
 
 ```markdown
 # <nombre del servicio>

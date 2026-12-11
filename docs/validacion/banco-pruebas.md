@@ -1,13 +1,15 @@
-# Banco de pruebas del desarrollo agéntico y plan de validación de la guía
+# Banco de pruebas de modelos y plan de validación de la guía
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía |
+| 11 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía |
 
-> Tiene dos usos:
-> 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo (marco de desarrollo, sección 7.2).
+> Este documento define un banco de pruebas propuesto; no es una prueba ya ejecutada. Tiene dos usos:
+> 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo. El marco con OpenCode explica la tabla de aptitud en [«Banco de pruebas del marco» (apartado 7.2)](../ejemplos/opencode/marco.md#72-banco-de-pruebas-del-marco).
 > 2. **Validar la guía**: comprobar, con casos reales, que los arquetipos y el método funcionan.
 > Es independiente de la herramienta de agentes. El anexo indica cómo ejecutarlo con OpenCode.
+>
+> `pasarela-llm.git` es una plataforma de laboratorio que puede proporcionar los modelos locales para las ejecuciones. No sustituye a este banco: los repositorios R1–R4, las tareas T01–T14, los criterios de aceptación y las métricas se definen aquí. El proyecto está en madurez 1; por la política del repositorio se cita por nombre, sin enlace, hasta que alcance madurez 2.
 
 ---
 

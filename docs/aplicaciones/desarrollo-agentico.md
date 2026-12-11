@@ -1,6 +1,6 @@
 # Desarrollo agéntico
 
-Desarrollo agéntico (arquetipo **A9**): un agente modifica código y comprueba su propio trabajo ejecutando tests, compilación, linter o comprobación de tipos. La ficha del arquetipo está en [Arquetipos de flujo](07-arquetipos.md). Esta página reúne lo necesario para aplicarlo: el arranque de proyectos desde cero, la preparación del entorno de trabajo, los enfoques del mercado, el mapa del ciclo de desarrollo y el marco común con sus perfiles de organización.
+Desarrollo agéntico (arquetipo **A9**): un agente modifica código y comprueba su propio trabajo ejecutando tests, compilación, linter o comprobación de tipos. La ficha del arquetipo está en [Arquetipos de flujo](../guia/07-arquetipos.md). Esta página reúne lo necesario para aplicarlo: el arranque de proyectos desde cero, la preparación del entorno de trabajo, los enfoques del mercado, el mapa del ciclo de desarrollo y el marco común con sus perfiles de organización.
 
 Un ejemplo completo de aplicación con una herramienta concreta está en [Ejemplo con OpenCode](../ejemplos/opencode/marco.md).
 
@@ -86,5 +86,4 @@ Cada perfil completo: [personal](../perfiles/personal.md), [empresa privada](../
 
 ---
 
-<!-- navegación -->
-[← Arquetipos de flujo](07-arquetipos.md) · [Índice](../index.md) · [A7 · Migración asistida →](09-migracion-asistida.md)
+[← Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md) · [Ejemplo con OpenCode](../ejemplos/opencode/marco.md)

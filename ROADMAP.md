@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Estado |
 |---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | Versión 0.1.x: contenido completo en borrador, sin validar en un caso real |
+| 11 de diciembre de 2026 | marzo de 2027 | Versión 0.1.x: contenido completo en borrador, sin validar en un caso real |
 
 Trabajo pendiente, por prioridad. Al cerrar un punto, se marca aquí y se anota en `CHANGELOG.md`.
 
@@ -26,7 +26,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 | 2.1 | `ai-assisted-docs-spec`: plantillas de documentación por capas | 3 · completo, sin validar | Licencia. Alinear sus plantillas de requisitos y decisiones con la [especificación](docs/plantillas/especificacion.md) y con `docs/decisiones/`. Piloto real junto con V3 |
 | 2.2 | `llm-interaction-spec`: protocolo de interacción conversacional con LLM | 2 · borrador | El contenido está en la rama `draft`. Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
 | 2.3 | `mesa-anonimizacion` (repositorio nuevo, privado): prototipo con especificación y hoja de ruta | 1 · prototipo | Tests, librerías incluidas en el repositorio, sin conexiones salientes. Es el caso V3. Enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) al llegar a madurez 2 |
-| 2.4 | `ollama-environment`: entorno de modelos locales con observabilidad | 1 · prototipo | Fijar versiones de imágenes, probarlo, documentar la conexión con herramientas de agentes y su uso para el banco de pruebas |
+| 2.4 | `pasarela-llm.git`: plataforma de laboratorio para desplegar y evaluar pasarelas LLM | 1 · prototipo | Validar las combinaciones de runtime pendientes, documentar la conexión desde agentes y usarla para proporcionar modelos locales al banco de pruebas; enlazar al alcanzar madurez 2 |
 | 2.5 | `prompt-engieneering-tutorial`: itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre. Decidir si el manual de la rama `notes` (`.work/`) se integra en la guía o se publica aparte |
 
 ## 3. Contenido

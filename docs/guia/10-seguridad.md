@@ -33,9 +33,9 @@ Referencia de partida: el *OWASP Top 10 for Agentic Applications* (diciembre de 
 | **Revisión del resultado, no del relato** | La persona revisa el diff y las pruebas, no la explicación del agente. Una explicación convincente no prueba nada | `O4` |
 | **Límites y trazas** | Límite de pasos y de presupuesto; registro de qué herramientas se llamaron y con qué argumentos | `G3` `G4` |
 
-Estos controles se combinan con la higiene del entorno descrita en [anonimización](12-anonimizacion.md): lo que no está en el espacio de trabajo no se puede filtrar, aunque el agente obedezca una instrucción maliciosa.
+Estos controles se combinan con la higiene del entorno y las medidas de seudonimización descritas en la [ficha de anonimización](../fichas/anonimizacion.md): lo que no está en el espacio de trabajo no se puede filtrar, aunque el agente obedezca una instrucción maliciosa.
 
 ---
 
 <!-- navegación -->
-[← Anonimización de consultas a modelos públicos](12-anonimizacion.md) · [Índice](../index.md) · [Marco legal y propiedad intelectual →](14-marco-legal.md)
+[← Retos técnicos, operativos y de seguridad](09-retos-llm.md) · [Índice](../index.md) · [Marco legal y propiedad intelectual →](11-marco-legal.md)

@@ -118,7 +118,7 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 
 ## Patrones de arquitectura (P)
 
-*Ordenados de menor a mayor autonomía. Empieza por el primero que resuelva tu caso.*
+*Empieza por el patrón más sencillo que resuelva tu caso. Se pueden combinar.*
 
 ### P1 · Llamada aumentada
 
@@ -127,12 +127,26 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 - **Evitar:** Saltar a multiagentes sin haber probado esto antes.
 - **Ejemplo:** Responder una consulta de cliente con acceso a su pedido.
 
+```mermaid
+flowchart LR
+  U["Petición"] --> X["Contexto y herramientas"]
+  X --> M["Una llamada al modelo"]
+  M --> R["Respuesta"]
+```
+
 ### P2 · Encadenamiento (prompt chaining)
 
 - **Qué es:** Secuencia fija de pasos; la salida de uno es la entrada del siguiente, con validaciones intermedias.
 - **Cuándo:** La tarea se descompone limpiamente en etapas conocidas.
 - **Evitar:** Cadenas largas sin controles: un error temprano se arrastra hasta el final.
 - **Ejemplo:** Esquema → borrador → revisión de estilo → traducción.
+
+```mermaid
+flowchart LR
+  A["Paso 1"] --> B["Paso 2"]
+  B --> C["Paso 3"]
+  C --> R["Resultado"]
+```
 
 ### P3 · Enrutamiento (routing)
 
@@ -141,12 +155,30 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 - **Evitar:** Categorías solapadas; incluye siempre una ruta "otros / humano".
 - **Ejemplo:** Soporte: facturación, incidencia técnica, baja, otros.
 
+```mermaid
+flowchart LR
+  U["Entrada"] --> C{"Clasificador"}
+  C -->|Tipo A| A["Flujo especialista A"]
+  C -->|Tipo B| B["Flujo especialista B"]
+  C -->|Otros| H["Persona"]
+```
+
 ### P4 · Paralelización
 
 - **Qué es:** Varias llamadas a la vez. *Sectioning*: cada una hace una parte. *Voting*: varias hacen lo mismo y se compara.
 - **Cuándo:** Subtareas independientes, o decisiones donde conviene una segunda opinión.
 - **Evitar:** Paralelizar pasos que dependen unos de otros.
 - **Ejemplo:** Revisar un contrato en paralelo: cláusulas legales, financieras y de datos.
+
+```mermaid
+flowchart LR
+  I["Tarea"] --> A["Agente A"]
+  I --> B["Agente B"]
+  I --> C["Agente C"]
+  A --> R["Consolidar resultados"]
+  B --> R
+  C --> R
+```
 
 ### P5 · Orquestador–trabajadores
 
@@ -155,6 +187,17 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 - **Evitar:** Encargos vagos a los trabajadores: dales objetivo, formato de salida y límites.
 - **Ejemplo:** Investigación de mercado: el orquestador decide qué competidores analizar y lanza uno por cada uno.
 
+```mermaid
+flowchart LR
+  U["Objetivo"] --> O["Orquestador"]
+  O --> A["Trabajador A"]
+  O --> B["Trabajador B"]
+  A --> O
+  B --> O
+  O -->|Más tareas| O
+  O --> R["Síntesis"]
+```
+
 ### P6 · Evaluador–optimizador
 
 - **Qué es:** Un modelo genera, otro evalúa con criterios explícitos y devuelve correcciones, en bucle.
@@ -162,12 +205,43 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 - **Evitar:** Evaluadores sin rúbrica concreta, o sin límite de iteraciones.
 - **Ejemplo:** Redactar una propuesta comercial y revisarla contra una lista de requisitos del cliente.
 
+```mermaid
+flowchart LR
+  G["Generar"] --> E["Evaluar con criterios"]
+  E -->|Corregir| G
+  E -->|Aprobado| R["Resultado"]
+```
+
 ### P7 · Agente autónomo
 
 - **Qué es:** Bucle abierto (M3) con herramientas, donde el modelo decide todo el recorrido hasta cumplir el objetivo.
 - **Cuándo:** Tareas abiertas, largas o impredecibles, en entornos con buen feedback (tests, validadores).
 - **Evitar:** Acciones irreversibles sin supervisión, o entornos sin forma de comprobar el progreso.
 - **Ejemplo:** Resolver una incidencia de código hasta que pasen los tests.
+
+```mermaid
+flowchart LR
+  A["Agente"] -->|Acción| H["Herramientas"]
+  H -->|Observación| A
+  A -->|Terminado| R["Resultado"]
+```
+
+### P8 · Handoff entre pares
+
+- **Qué es:** Agentes especialistas se transfieren directamente el control y un paquete explícito de contexto cuando el resultado de uno requiere la intervención de otro. No hay un supervisor central que planifique todas las subtareas.
+- **Contrato de traspaso:** objetivo y estado actual, decisiones y evidencias, restricciones, asuntos pendientes, siguiente acción y agente destinatario. Debe quedar en un contexto compartido o artefacto portable, no solo en el historial de una sesión.
+- **Cuándo:** La siguiente especialidad depende de lo que se descubre durante el trabajo y cada agente puede decidir a quién pasar el caso dentro de unas rutas permitidas.
+- **Evitar:** Transferencias sin motivo, ciclos entre agentes o pérdida de decisiones y evidencias. Define destinos permitidos, responsable actual y condición de parada.
+- **Ejemplo:** Un agente de diagnóstico detecta que un fallo requiere revisar permisos y pasa el caso, con las pruebas y decisiones ya tomadas, a un agente especialista en seguridad.
+- **Métrica:** Transferencias útiles · trabajo repetido · traspasos fallidos por falta de contexto · tiempo y coste hasta resolver.
+
+```mermaid
+flowchart LR
+  A["Especialista A"] -->|Traspaso con contexto| B["Especialista B"]
+  B -->|Nuevo hallazgo| C["Especialista C"]
+  B -->|Resuelto| R["Resultado"]
+  C -->|Resuelto| R
+```
 
 ## Orquestación y ejecución (O)
 

@@ -1,6 +1,6 @@
 # Guía de flujos de trabajo con agentes
 
-Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de los elementos que los componen, patrones de arquitectura, arquetipos reutilizables, un método de diseño y plantillas. Incluye su aplicación al desarrollo de software (desarrollo agéntico), a migraciones a gran escala y a la protección de datos, además de perfiles de ejemplo para distintos contextos.
+Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de los elementos que los componen, patrones de arquitectura, arquetipos reutilizables, un método de diseño y plantillas. Incluye aplicaciones a distintos arquetipos y una ficha completa de anonimización, además de perfiles de ejemplo para distintos contextos.
 
 > [!WARNING]
 > **Trabajo personal.** Este repositorio se ha elaborado a título personal, fuera del ejercicio de cualquier función pública y sin medios de ninguna organización. Se basa solo en información pública. No representa la posición de ningún organismo ni empresa. Se ha elaborado con asistencia de IA y lo ha revisado el autor. Nada de lo que contiene es asesoramiento jurídico.
@@ -9,7 +9,7 @@ Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de l
 
 | | |
 |---|---|
-| **Revisado** | 8 de diciembre de 2026 |
+| **Revisado** | 11 de diciembre de 2026 |
 | **Próxima revisión** | marzo de 2027 |
 | **Validación** | Los arquetipos y el método **no se han validado todavía en un caso real completo**. El plan está en el [banco de pruebas](validacion/banco-pruebas.md) |
 | **Contenido volátil** | Normas, servicios, productos y versiones, marcados con *[Volátil]*. Se revisan cada trimestre |
@@ -18,7 +18,8 @@ Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de l
 
 | Parte | Para quién | Qué contiene |
 |---|---|---|
-| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A9, método, plantilla, migración asistida, desarrollo agéntico, anonimización, seguridad, marco legal, antipatrones |
+| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A9, método, plantilla, retos transversales, seguridad, marco legal y antipatrones |
+| [Aplicaciones y casos](aplicaciones/README.md) | Quien busca una aplicación concreta | Desarrollo agéntico (A9), migración asistida (A7) y triaje (A1) |
 | [Perfiles de organización](perfiles/personal.md) | Quien adapta el marco a un contexto | Tres perfiles de ejemplo con la misma estructura: [personal](perfiles/personal.md), [empresa privada](perfiles/empresa.md) y [Administración General del Estado](perfiles/age.md) |
 | [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos |
 | [Ejemplo con OpenCode](ejemplos/opencode/marco.md) | Quien implanta | Marco común de desarrollo agéntico con una herramienta concreta, y su [guía de uso](ejemplos/opencode/guia-uso.md) |
@@ -27,7 +28,7 @@ Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de l
 
 ## Códigos
 
-**Taxonomía (28 elementos, 7 familias)**
+**Taxonomía (30 elementos, 7 familias)**
 
 | Código | Familia | Elementos |
 |---|---|---|
@@ -35,7 +36,7 @@ Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de l
 | H | Capacidades | H1 Herramientas · H2 Conectores MCP · H3 Ejecución de código · H4 Navegador / uso del ordenador |
 | S | Conocimiento | S1 Skills · S2 Recuperación documental · S3 Ejemplos y plantillas |
 | C | Contexto y memoria | C1 Ventana de contexto · C2 Memoria de trabajo · C3 Memoria persistente · C4 Compactación |
-| P | Patrones | P1 Llamada aumentada · P2 Encadenamiento · P3 Enrutamiento · P4 Paralelización · P5 Orquestador–trabajadores · P6 Evaluador–optimizador · P7 Agente autónomo |
+| P | Patrones | P1 Llamada aumentada · P2 Encadenamiento · P3 Enrutamiento · P4 Paralelización · P5 Orquestador–trabajadores · P6 Evaluador–optimizador · P7 Agente autónomo · P8 Handoff entre pares |
 | O | Orquestación | O1 Subagentes · O2 Hooks · O3 Disparadores · O4 Intervención humana |
 | G | Gobernanza | G1 Permisos · G2 Evaluaciones · G3 Observabilidad · G4 Coste y latencia |
 
