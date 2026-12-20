@@ -17,6 +17,8 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-37:** página 15, «Arquitectura de un agente implementado»: definición, ejecución y sesión; componentes y quién los activa; dónde vive la lógica (modelo, script o *hook*) y cómo desarrollar los scripts; identidad, contrato y permisos; composición; alternativas de implementación y organización neutral de ficheros. Anexo fechado con las correspondencias en OpenCode, Claude Code y Codex. La página 12 añade la práctica sobre los scripts y amplía la de permisos con la credencial de cada agente.
 - Registro de RC-41 a RC-43 (cuarta revisión: casos de la práctica diaria).
 - Registro de RC-44: verificación del trabajo de los agentes y cuándo compensa una especificación previa, como opción y no como requisito.
+- **RC-41:** la ficha de anonimización explica dónde sirve un prompt (detector local que devuelve fragmentos, prompt de aviso en chatbots web como detector a posteriori) y dónde es un antipatrón (pedir al modelo externo que anonimice); amplía las categorías de secretos (rotar si han salido) e infraestructura, y recoge los ajustes mínimos en modelos no corporativos. El anexo añade una tabla fechada de Claude, ChatGPT y Gemini con entrenamiento, retención, chat temporal, memoria y qué hace el usuario.
+- **RC-42:** la página de seguridad añade «Cuando al agente le falta un dato»: «no consta» como resultado válido, citas comprobadas por un script, fuentes por orden y búsqueda sin contexto interno. Control nuevo, variante de P6 con evaluador determinista, casos «no consta» en G2, riesgos en A3 y A11 y tres prácticas en la página 12.
 
 ### Cambiado
 

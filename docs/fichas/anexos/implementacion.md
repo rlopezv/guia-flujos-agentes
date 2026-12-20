@@ -56,6 +56,21 @@ Limitaciones específicas:
 - **Prototipo:** «Mesa de anonimización» (repositorio propio, en preparación): página que funciona entera en el navegador. Detecta DNI/NIE, CIF, IBAN, tarjetas, correos, teléfonos, referencias, secretos, nombres (heurística) y diccionario corporativo; usa marcadores consistentes en toda la conversación; restaura la respuesta; extrae texto de PDF, DOCX y PPTX; y permite tapar zonas de capturas y páginas escaneadas.
 - **Combinación recomendada:** DLP del navegador (bloqueo obligatorio) + mesa de preparación o extensión aprobada (seudonimización) + formación breve sobre cuasi-identificadores.
 
+### Ajustes de privacidad por proveedor
+
+*[Volátil · consultado en diciembre de 2026]* Planes personales (de consumo). Los planes de empresa se rigen por sus condiciones comerciales y quedan fuera de esta tabla. Los principios están en la [ficha](../anonimizacion.md#ajustes-mínimos-en-modelos-no-corporativos).
+
+| | Claude (Free, Pro, Max) | ChatGPT (Free, Plus, Pro) | Gemini (cuenta personal) |
+|---|---|---|---|
+| **Entrenamiento** | Lo elige el usuario al registrarse o en un aviso; se cambia en los ajustes de privacidad | Activado por defecto; se desactiva en *Settings › Data controls › Improve the model for everyone* | Ligado a *Keep Activity* (antes *Gemini Apps Activity*), activada por defecto para mayores de 18 años |
+| **Retención** | 30 días sin entrenamiento; hasta 5 años si se permite. Chats borrados: fuera de los sistemas en 30 días. Chats señalados por infringir la política de uso: hasta 2 años | Los chats normales quedan en el historial hasta que se borran; desactivar el entrenamiento no los borra | Borrado automático a los 18 meses por defecto (3, 36 o indefinido). Con la actividad desactivada, hasta 72 horas. Los chats revisados por personas se conservan hasta 3 años y no se borran al borrar la actividad |
+| **Chat temporal** | Incógnito: no se usa para entrenar aunque el entrenamiento esté activado | Temporal: fuera del historial, no crea memorias, no entrena; se conserva hasta 30 días | Temporal: no personaliza ni entrena; se conserva hasta 72 horas |
+| **Memoria** | Activada por defecto en Free, Pro y Max; la búsqueda en chats anteriores tiene su propio interruptor | Memorias guardadas y referencia al historial, en *Settings › Personalization*. Al desactivar la referencia al historial, lo recordado se borra en 30 días; borrar un chat no borra la memoria creada a partir de él | Contexto personal a partir de chats anteriores, en *Settings › Personal context* |
+| **Excepciones conocidas** | — | En sesiones de programas de acceso de confianza (como Daybreak) puede usar el contenido para mejorar sus modelos aunque el entrenamiento esté desactivado | Con cuentas de trabajo o educación, el usuario no puede gestionar la actividad |
+| **Qué hace el usuario** | Desactivar la mejora del modelo; desactivar o pausar la memoria y la búsqueda en chats; usar incógnito; borrar | Desactivar *Improve the model for everyone*; desactivar la memoria; chat temporal sin personalización; borrar chats y memorias | Desactivar y borrar *Keep Activity*; desactivar el contexto personal; chat temporal |
+
+Ninguno de estos ajustes impide que el proveedor reciba y procese el texto. Por eso la declaración del usuario del endurecimiento para cuentas personales (punto 6) se trata como no verificable.
+
 ### Herramientas existentes *[Volátil · revisado en diciembre de 2026]*
 
 | Familia | Ejemplos | Qué aportan | Qué vigilar |
@@ -146,7 +161,7 @@ Reglas comunes:
 3. Generalizar los cuasi-identificadores de forma agresiva; revisión humana obligatoria antes de enviar.
 4. La tabla de correspondencia nunca sale de la plataforma; restaurar solo dentro de ella.
 5. Solo texto extraído: sin subir archivos originales.
-6. Declaración del usuario al vincular la cuenta (entrenamiento desactivado, memoria desactivada, chats temporales) + formación; tratarla como no verificable.
+6. Declaración del usuario al vincular la cuenta (entrenamiento desactivado, memoria desactivada, chats temporales; ver [ajustes por proveedor](#ajustes-de-privacidad-por-proveedor)) + formación; tratarla como no verificable.
 7. Registro de lo que salió (categorías, recuentos, huella del texto) para rendir cuentas.
 8. Prueba periódica de reidentificación sobre muestras reales.
 
@@ -189,3 +204,6 @@ Nota: si el detector es un servicio del mismo proveedor de nube, el dato ya ha l
 - prompt-anonymizer (librería y servidor MCP): https://pypi.org/project/prompt-anonymizer/
 - Evaluación de anonimizadores NER frente a LLM: https://arxiv.org/pdf/2602.12806
 - Plugins de servidor de OpenCode (ganchos `context` y `tool.execute`): https://opencode.ai/docs/build/plugins/server/
+- Anthropic, [*Updates to Consumer Terms and Privacy Policy*](https://www.anthropic.com/news/updates-to-our-consumer-terms), 28 de agosto de 2025; [*How long do you store my data?*](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data) y [chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context), consultados en diciembre de 2026.
+- OpenAI, [*Data controls in ChatGPT*](https://help.openai.com/en/articles/7730893-data-controls-faq) y [*Memory in ChatGPT*](https://help.openai.com/en/articles/8590148-memory-faq), consultados en diciembre de 2026.
+- Google, [*Gemini Apps Privacy Hub*](https://support.google.com/gemini/answer/13594961), [gestionar la actividad de Gemini](https://support.google.com/gemini/answer/13278892) y [*Gemini adds Temporary Chats and new personalization features*](https://blog.google/products/gemini/temporary-chats-privacy-controls/), 13 de agosto de 2025; consultados en diciembre de 2026.

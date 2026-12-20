@@ -129,6 +129,7 @@ Caso de uso de referencia: [informe semanal recurrente](04-casos-de-uso.md); aú
 - **Autonomía máxima:** N2 para recopilar y ordenar fuentes; N1 para las conclusiones.
 - **Métrica:** Afirmaciones con fuente verificada · cobertura frente a revisión experta
 - **Cuándo no:** La respuesta está en una fuente conocida (basta P1 con S2). La pregunta es sobre datos propios (A10). La misma pregunta se repite de forma continua sobre las mismas fuentes (A8). El contenido que se lee es hostil y el flujo tiene acceso a datos valiosos: ver [seguridad](10-seguridad.md).
+- **Riesgos propios:** Afirmaciones sin fuente para rellenar huecos; consultas de búsqueda que llevan el contexto interno de la pregunta. Verificación de citas con un script y búsqueda sin contexto interno ([cuando falta un dato](10-seguridad.md#cuando-al-agente-le-falta-un-dato)).
 - **Instancias:** Análisis de competidores, impacto de una norma ya publicada, due diligence, estado del arte
 
 Caso de uso de referencia: [informe de investigación](04-casos-de-uso.md); aún no tiene desarrollo aplicado.
@@ -201,7 +202,7 @@ Caso de uso de referencia: [gestión de facturas de proveedores](04-casos-de-uso
 - **Autonomía máxima:** N2 para informar desde fuentes aprobadas. Las acciones en sistemas, como en A6. La persona sabe desde el principio que habla con un sistema de IA.
 - **Métrica:** Consultas resueltas sin escalar · escalados correctos · respuestas con la fuente correcta · satisfacción
 - **Cuándo no:** Las entradas llegan por un canal asíncrono y solo hay que repartirlas (A1). La respuesta exige criterio profesional con responsabilidad (jurídico, médico): el asistente ayuda a quien responde, no responde por él.
-- **Riesgos propios:** Memoria persistente con datos personales (C3), suplantación de la persona usuaria, instrucciones ocultas en los documentos de la base de conocimiento. Obligación de informar de que se interactúa con una IA ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
+- **Riesgos propios:** Memoria persistente con datos personales (C3), suplantación de la persona usuaria, instrucciones ocultas en los documentos de la base de conocimiento, respuestas inventadas cuando la base no tiene el dato (la respuesta correcta es «no consta» o escalar). Obligación de informar de que se interactúa con una IA ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 - **Instancias:** Atención al cliente de primer nivel, asistente interno de RR. HH., mesa de ayuda de TI, asistente de formación
 
 Desarrollado con un caso ficticio en [Asistente conversacional](../aplicaciones/asistente-conversacional.md).

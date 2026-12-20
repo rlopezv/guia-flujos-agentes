@@ -46,6 +46,7 @@
 ## 4. Cuentas personales
 
 - Son la vía normal. Desactiva el uso para entrenamiento y la memoria de la cuenta si no los quieres.
+- Revisa los [ajustes mínimos](../fichas/anonimizacion.md#ajustes-mínimos-en-modelos-no-corporativos) y dónde está cada uno en Claude, ChatGPT y Gemini ([anexo](../fichas/anexos/implementacion.md#ajustes-de-privacidad-por-proveedor)). Si trabajas con chatbots web, el [prompt de aviso](../fichas/anonimizacion.md#prompts-detectar-en-local-y-avisar-no-proteger) te avisa cuando ya has pegado algo sensible: úsalo para reaccionar (rotar una clave, borrar la conversación), no como protección.
 - Una **clave de API** tiene normalmente condiciones más favorables que una suscripción de consumo (sin entrenamiento por defecto en muchos proveedores) y permite poner un proxy local delante.
 - Si mezclas proyectos personales y de trabajo en el mismo equipo, separa cuentas y carpetas: una cuenta personal no debe tocar nunca código del trabajo.
 

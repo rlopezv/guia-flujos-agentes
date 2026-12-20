@@ -215,6 +215,8 @@ flowchart LR
 - **Cuándo:** Hay criterios de calidad claros y la iteración mejora el resultado.
 - **Evitar:** Evaluadores sin rúbrica concreta, o sin límite de iteraciones.
 - **Ejemplo:** Redactar una propuesta comercial y revisarla contra una lista de requisitos del cliente.
+- **Variantes:**
+  - *Con evaluador determinista:* el evaluador es un script, para lo que se puede comprobar sin criterio: que cada cita exista y diga lo citado, que el formato valide, que las cifras cuadren. Más barato y fiable que un modelo; el modelo evalúa solo lo que exige criterio ([cuando falta un dato](10-seguridad.md#cuando-al-agente-le-falta-un-dato)).
 
 ```mermaid
 flowchart LR
@@ -322,7 +324,7 @@ flowchart LR
 
 - **Qué es:** Conjunto de casos reales con resultado esperado para medir la calidad de forma repetible.
 - **Cuándo:** Antes de cambiar prompts, modelos o herramientas, y para decidir si algo está listo.
-- **Evitar:** Evaluar "a ojo" con dos ejemplos. Empieza con 20–50 casos representativos.
+- **Evitar:** Evaluar "a ojo" con dos ejemplos. Empieza con 20–50 casos representativos. Incluye casos cuya respuesta correcta es «no consta»: sin ellos, inventar puntúa.
 - **Ejemplo:** 40 tickets históricos etiquetados para medir el acierto del enrutador.
 
 ### G3 · Observabilidad

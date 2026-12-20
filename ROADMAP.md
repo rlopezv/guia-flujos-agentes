@@ -36,8 +36,8 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 - [x] Verificar que `policies` bloquea lecturas de `.env` y `git push --force`; ampliar los patrones para cubrir la opción después de otros argumentos (RC-22).
 - [x] Ejemplo completo del método de principio a fin, con la ficha de flujo rellenada; ampliación de la visión general (RC-19).
-- [ ] Consultas a modelos no gobernados: prompts de anonimización y de aviso, credenciales e infraestructura además de datos personales, y ajustes mínimos por proveedor con tabla fechada (RC-41).
-- [ ] Bucles que evitan inventar o buscar fuera con contexto interno: «no consta» como resultado válido, verificación de citas y búsqueda sin contexto privilegiado (RC-42).
+- [x] Consultas a modelos no gobernados: prompts de anonimización y de aviso, credenciales e infraestructura además de datos personales, y ajustes mínimos por proveedor con tabla fechada (RC-41).
+- [x] Bucles que evitan inventar o buscar fuera con contexto interno: «no consta» como resultado válido, verificación de citas y búsqueda sin contexto privilegiado (RC-42).
 
 **Prioridad media**
 
