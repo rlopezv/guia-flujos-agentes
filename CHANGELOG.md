@@ -4,7 +4,9 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 
 ## Sin publicar
 
-Nada por ahora.
+### Corregido
+
+- `.gitignore` excluye los archivos `.zip` y los ficheros `:Zone.Identifier` que puede crear una copia desde Windows a WSL.
 
 ## 0.4.0 · 20 de diciembre de 2026
 
