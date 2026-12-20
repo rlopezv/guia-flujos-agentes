@@ -18,10 +18,12 @@ Contenido (siempre):
 10. CHANGELOG.md tiene «Sin publicar» y versiones ordenadas, y ninguna fecha de
     revisión es posterior a la última versión salvo que haya cambios sin publicar.
     Ni ROADMAP.md ni README.md repiten el número de versión.
+11. El resumen de las carencias de calidad coincide con sus filas; los puntos
+    abiertos aparecen en ROADMAP.md y los puntos cerrados citan carencias resueltas.
 
 Cambios (solo con --base REF, en las pull requests):
-11. Si cambia el contenido, cambia CHANGELOG.md.
-12. Cada documento modificado actualiza su fecha de revisión.
+12. Si cambia el contenido, cambia CHANGELOG.md.
+13. Cada documento modificado actualiza su fecha de revisión.
 
 Uso:
   python tools/comprobar.py               (código de salida 1 si hay errores)
@@ -316,7 +318,110 @@ class Comprobador:
             if otro.exists() and re.search(r"[Vv]ersi[oó]n \d+\.\d+", otro.read_text(encoding="utf-8")):
                 self.error(otro, "no repitas el número de versión: vive solo en CHANGELOG.md")
 
-    # --- 11 y 12. cambios respecto a una rama base -------------------------------
+    # --- 11. registro de carencias y hoja de ruta -------------------------------
+    def registro_calidad(self):
+        ruta = self.raiz / "docs/validacion/revision-calidad-2026-12.md"
+        roadmap = self.raiz / "ROADMAP.md"
+        texto = sin_codigo(ruta.read_text(encoding="utf-8"))
+        prioridades = {"alta": 0, "media": 1, "baja": 2}
+        estados = ("Resuelta en 0.3.0", "Resuelta después de 0.3.0", "Parcial", "Pendiente")
+        recuentos = {estado: [0, 0, 0] for estado in estados}
+        registros = {}
+
+        for linea in texto.splitlines():
+            m = re.match(r"^\|\s*RC-(\d+)\s*\|", linea)
+            if not m:
+                continue
+            celdas = [celda.strip() for celda in linea.strip().strip("|").split("|")]
+            codigo = f"RC-{int(m.group(1)):02d}"
+            if len(celdas) != 5:
+                self.error(ruta, f"{codigo}: fila de carencia con {len(celdas)} campos, se esperaban 5")
+                continue
+            if codigo in registros:
+                self.error(ruta, f"{codigo}: aparece más de una vez")
+                continue
+            prioridad = celdas[2].lower()
+            if prioridad not in prioridades:
+                self.error(ruta, f"{codigo}: prioridad desconocida «{celdas[2]}»")
+                continue
+            estado_texto = celdas[4].lower()
+            if estado_texto.startswith("resuelta en 0.3.0"):
+                estado = estados[0]
+            elif estado_texto.startswith("resuelta después de 0.3.0"):
+                estado = estados[1]
+            elif estado_texto.startswith("parcial"):
+                estado = estados[2]
+            elif estado_texto.startswith("pendiente"):
+                estado = estados[3]
+            else:
+                self.error(ruta, f"{codigo}: estado desconocido «{celdas[4]}»")
+                continue
+            registros[codigo] = estado
+            recuentos[estado][prioridades[prioridad]] += 1
+
+        totales_prioridad = [
+            sum(recuentos[estado][i] for estado in estados)
+            for i in range(len(prioridades))
+        ]
+        esperado = {
+            estado: (*recuentos[estado], sum(recuentos[estado]))
+            for estado in estados
+        }
+        esperado["Total"] = (*totales_prioridad, sum(totales_prioridad))
+        resumen = re.search(r"^## Resumen\s*$([\s\S]*?)(?=^## |\Z)", texto, re.M)
+        if not resumen:
+            self.error(ruta, "falta la sección «## Resumen»")
+        else:
+            filas = {}
+            for linea in resumen.group(1).splitlines():
+                if not linea.startswith("|") or re.match(r"^\|[-:| ]+\|$", linea):
+                    continue
+                celdas = [celda.strip() for celda in linea.strip().strip("|").split("|")]
+                if len(celdas) != 5 or celdas[0] == "Estado":
+                    continue
+                etiqueta = celdas[0].strip("*")
+                if etiqueta in filas:
+                    self.error(ruta, f"el resumen repite la fila «{etiqueta}»")
+                    continue
+                try:
+                    filas[etiqueta] = tuple(int(celda.strip("*")) for celda in celdas[1:])
+                except ValueError:
+                    self.error(ruta, f"la fila «{etiqueta}» del resumen contiene un recuento no numérico")
+            for etiqueta in filas.keys() - esperado.keys():
+                self.error(ruta, f"el resumen contiene una fila inesperada «{etiqueta}»")
+            for estado, cifras in esperado.items():
+                if filas.get(estado) != cifras:
+                    self.error(ruta, f"el resumen de «{estado}» no coincide: "
+                                     f"esperado {cifras}, encontrado {filas.get(estado)}")
+
+        roadmap_texto = roadmap.read_text(encoding="utf-8")
+        referencias_roadmap = {
+            f"RC-{int(numero):02d}" for numero in re.findall(r"\bRC-(\d+)\b", roadmap_texto)
+        }
+        tareas = {}
+        for linea in roadmap_texto.splitlines():
+            m = re.match(r"^\s*-\s+\[([ xX])\](.*)$", linea)
+            if not m:
+                continue
+            cerrado = m.group(1).lower() == "x"
+            for numero in re.findall(r"\bRC-(\d+)\b", m.group(2)):
+                codigo = f"RC-{int(numero):02d}"
+                tareas.setdefault(codigo, set()).add(cerrado)
+
+        for codigo, estado in registros.items():
+            if estado in (estados[2], estados[3]) and codigo not in referencias_roadmap:
+                self.error(ruta, f"{codigo}: está {estado.lower()} pero no figura en ROADMAP.md")
+        for codigo, cierres in tareas.items():
+            if codigo not in registros:
+                self.error(roadmap, f"{codigo}: la tarea cita una carencia que no está en la revisión de calidad")
+                continue
+            estado = registros[codigo]
+            if True in cierres and estado not in estados[:2]:
+                self.error(roadmap, f"{codigo}: la tarea está marcada [x], pero su estado es {estado.lower()}")
+            if False in cierres and estado in estados[:2]:
+                self.error(roadmap, f"{codigo}: la tarea sigue [ ], pero su estado es {estado.lower()}")
+
+    # --- 12 y 13. cambios respecto a una rama base -------------------------------
     def cambios(self, base):
         def git(*args):
             return subprocess.run(["git", *args], cwd=self.raiz, capture_output=True,
@@ -370,6 +475,7 @@ class Comprobador:
         self.perfiles()
         self.buenas_practicas()
         self.changelog()
+        self.registro_calidad()
         if base:
             self.cambios(base)
         return self.errores

@@ -10,7 +10,7 @@ Trabajo pendiente, por prioridad. Al cerrar un punto, se marca aquí y se anota 
 
 La guía es plausible pero no está demostrada. Plan completo en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
 
-- [ ] **V2 en este mismo repositorio.** Mantener la guía con OpenCode siguiendo el flujo A9 y el contrato mínimo (`AGENTS.md`, comando de comprobación, `opencode.jsonc`). Registrar qué funciona y qué no: es el primer caso real.
+- [ ] **V2 en este mismo repositorio.** Mantener la guía con OpenCode siguiendo el flujo A9 y el contrato mínimo (`AGENTS.md`, comando de comprobación, `opencode.jsonc`). Registrar qué funciona y qué no: es el primer caso real (RC-04).
   - [x] Comprobación de navegación: pasa con enlaces correctos y detecta uno anterior/siguiente incorrecto.
 - [ ] **V1 · Banco de pruebas.** Preparar los repositorios de referencia R1–R4 y ejecutar las tareas T01–T14 con al menos dos modelos de capacidad distinta. Requiere un entorno de modelos (ver 2.4).
 - [ ] **V5 · Guía de uso.** Pedir a personas en situaciones distintas que preparen su entorno solo con la [guía de uso](docs/ejemplos/opencode/guia-uso.md) y recoger los puntos de bloqueo.
@@ -28,7 +28,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 | 2.2 | `llm-interaction-spec`: protocolo de interacción conversacional con LLM | 2 · borrador | Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
 | 2.3 | `mesa-anonimizacion`: prototipo con especificación y hoja de ruta | 1 · prototipo | Tests, librerías incluidas en el repositorio, sin conexiones salientes. Es el caso V3. Enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) al llegar a madurez 2 |
 | 2.4 | `pasarela-llm.git`: plataforma de laboratorio para desplegar y evaluar pasarelas LLM | 1 · prototipo | Validar las combinaciones de runtime pendientes, documentar la conexión desde agentes y usarla para proporcionar modelos locales al banco de pruebas; enlazar al alcanzar madurez 2 |
-| 2.5 | `prompt-engieneering-tutorial`: itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre. Decidir si las notas del manual se integran en la guía o se publican aparte |
+| 2.5 | `prompt-engieneering-tutorial`: itinerario formativo | 1 · niveles vacíos | Contenido de los 15 niveles, licencia, corregir el nombre (RC-27). Decidir si las notas del manual se integran en la guía o se publican aparte |
 
 ## 3. Contenido
 
@@ -43,7 +43,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 - [x] Documentos desarrollados de A10 y A11, cada uno con un caso aplicado (RC-07).
 - [x] Separar el contenido volátil de la ficha de anonimización y del marco con OpenCode en anexos con fecha de consulta, para que la revisión trimestral sea abarcable (RC-24).
-- [x] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md): queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos. No se abre una búsqueda general de soluciones equivalentes en la AGE: no se puede demostrar que no existan soluciones internas.
+- [x] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md): queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos. No se abre una búsqueda general de soluciones equivalentes en la AGE: no se puede demostrar que no existan soluciones internas (RC-38).
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
 - [ ] Delimitar qué es y qué no es la guía y aclarar el papel de sus repositorios de apoyo. Revisar las referencias a `docs/decisiones/`; adoptar una convención ADR/MADR existente si basta, y crear material propio solo si se justifica (RC-26).
@@ -56,7 +56,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [ ] Pasarela de control (componente): construir dos instancias más, filtro de inyección de instrucciones y control de acciones irreversibles.
 - [x] Revisar los anglicismos con la norma y el glosario de [`CONTRIBUTING.md`](CONTRIBUTING.md#estilo) (RC-25).
 - [ ] Posibles perfiles adicionales: sector regulado (banca, sanidad).
-- [ ] Recontar automáticamente la tabla resumen del registro de carencias y comprobar su coherencia con esta hoja de ruta (RC-40).
+- [x] Recontar automáticamente la tabla resumen del registro de carencias y comprobar su coherencia con esta hoja de ruta (RC-40).
 
 ## 4. Publicación
 

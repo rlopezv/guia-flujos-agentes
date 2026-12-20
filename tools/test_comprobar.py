@@ -169,6 +169,36 @@ class Changelog(Copia):
         self.detecta("vive solo en CHANGELOG.md")
 
 
+class RegistroCalidad(Copia):
+    def estado_rc(self, codigo, estado):
+        fichero = self.raiz / "docs/validacion/revision-calidad-2026-12.md"
+        lineas = fichero.read_text(encoding="utf-8").splitlines()
+        for i, linea in enumerate(lineas):
+            if linea.startswith(f"| {codigo} |"):
+                celdas = linea.rsplit("|", 2)
+                lineas[i] = celdas[0] + f"| {estado} |" + celdas[2]
+                fichero.write_text("\n".join(lineas) + "\n", encoding="utf-8")
+                return
+        self.fail(f"no se encuentra {codigo}")
+
+    def test_resumen_debe_coincidir_con_las_carencias(self):
+        self.cambiar("docs/validacion/revision-calidad-2026-12.md",
+                     "| Pendiente | 1 | 2 | 2 | 5 |", "| Pendiente | 1 | 2 | 3 | 6 |")
+        self.detecta("el resumen de «Pendiente» no coincide")
+
+    def test_carencia_abierta_debe_figurar_en_roadmap(self):
+        self.cambiar("ROADMAP.md", "herramientas (RC-43).", "herramientas.")
+        self.detecta("RC-43: está pendiente pero no figura en ROADMAP.md")
+
+    def test_tarea_cerrada_exige_carencia_resuelta(self):
+        self.estado_rc("RC-22", "Pendiente")
+        self.detecta("RC-22: la tarea está marcada [x], pero su estado es pendiente")
+
+    def test_tarea_abierta_no_puede_citar_carencia_resuelta(self):
+        self.estado_rc("RC-44", "Resuelta después de 0.3.0")
+        self.detecta("RC-44: la tarea sigue [ ], pero su estado es resuelta después de 0.3.0")
+
+
 class CambiosConBase(Copia):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.raiz, check=True, capture_output=True)

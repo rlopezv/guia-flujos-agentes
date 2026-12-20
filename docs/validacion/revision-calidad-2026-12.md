@@ -13,9 +13,9 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 3 | 12 | 4 | 19 |
+| Resuelta después de 0.3.0 | 3 | 12 | 5 | 20 |
 | Parcial | 1 | 0 | 0 | 1 |
-| Pendiente | 1 | 2 | 3 | 6 |
+| Pendiente | 1 | 2 | 2 | 5 |
 | **Total** | **10** | **24** | **10** | **44** |
 
 ## Rigor y fuentes
@@ -88,7 +88,7 @@ Revisión del estado del repositorio tras la versión 0.3.1, con los cambios pos
 |---|---|---|---|---|
 | RC-38 | El marco legal solo trataba el desarrollo de código. No cubría los flujos que tratan datos de personas o deciden sobre ellas, aunque A1 proponía el cribado de CVs con N2, A4 remitía al marco legal para las decisiones con efectos jurídicos y A11 no mencionaba la obligación de informar de que se conversa con una IA | Alta | Bloque nuevo en el marco legal (arts. 22 y 35 del RGPD; anexo III y arts. 27 y 50 del Reglamento de IA) con cuatro preguntas previas y el criterio de la guía (N1 para decisiones sobre personas, registro de la decisión humana, evaluación por grupos). Advertencias en A1, A4, A8 y A11, campo en la plantilla de ficha de flujo, transparencia en el caso de A11 y obligaciones del sector público en el perfil AGE | Resuelta después de 0.3.0 |
 | RC-39 | La guía tenía antipatrones pero no buenas prácticas, y las prácticas estaban dispersas por varias páginas | Media | La página 12 pasa a «Buenas prácticas y antipatrones»: cada práctica, con el error que evita, cómo se comprueba y dónde se explica, ordenadas por fase. Recoge los 16 antipatrones anteriores. `comprobar.py` verifica los cuatro campos y el enlace | Resuelta después de 0.3.0 |
-| RC-40 | La tabla resumen de este registro y la coherencia entre el estado de cada RC y la hoja de ruta se mantienen a mano | Baja | Que `comprobar.py` recuente la tabla resumen y compruebe que cada RC abierto figura en la hoja de ruta y cada punto cerrado de la hoja de ruta tiene su RC resuelto | Pendiente |
+| RC-40 | La tabla resumen de este registro y la coherencia entre el estado de cada RC y la hoja de ruta se mantienen a mano | Baja | `tools/comprobar.py` recuenta las carencias por estado y prioridad, compara el resultado con la tabla resumen, exige que cada RC pendiente o parcial aparezca en la hoja de ruta y que los puntos cerrados citen RC resueltas | Resuelta después de 0.3.0 |
 
 ## Cuarta revisión: casos de la práctica diaria
 
