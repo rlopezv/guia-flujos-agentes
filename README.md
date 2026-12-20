@@ -6,7 +6,7 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 
 ## Estado
 
-- **Revisado:** 11 de diciembre de 2026. Próxima revisión: marzo de 2027.
+- **Revisado:** 20 de diciembre de 2026. Próxima revisión: marzo de 2027. Versión vigente y cambios en [`CHANGELOG.md`](CHANGELOG.md).
 - **Validación:** los arquetipos y el método aún no se han validado en un caso real completo. El plan está en [`docs/validacion/banco-pruebas.md`](docs/validacion/banco-pruebas.md).
 - **Contenido volátil** (normas, servicios, productos, versiones): marcado con *[Volátil]*.
 
@@ -20,11 +20,13 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | [`docs/perfiles/`](docs/perfiles/) | Perfiles de organización de ejemplo: personal, empresa privada, AGE |
 | [`docs/fichas/`](docs/fichas/) | Fichas de flujo resueltas (anonimización de consultas a modelos públicos) |
 | [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |
-| [`docs/validacion/`](docs/validacion/) | Banco de pruebas y plan de validación |
+| [`docs/validacion/`](docs/validacion/) | Banco de pruebas, plan de validación y [revisión de calidad](docs/validacion/revision-calidad-2026-12.md) |
 | [`docs/plantillas/`](docs/plantillas/) | Plantillas reutilizables |
 | [`ROADMAP.md`](ROADMAP.md) | Trabajo pendiente y prioridades |
+| [`CHANGELOG.md`](CHANGELOG.md) | Versión vigente y cambios |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Normas de contenido y procedimiento de cambios |
 | [`opencode.jsonc`](opencode.jsonc) | Configuración de OpenCode para trabajar en el repositorio |
-| [`tools/comprobar.py`](tools/comprobar.py) | Comprobaciones de coherencia (fechas de revisión, códigos, enlaces internos) |
+| [`tools/comprobar.py`](tools/comprobar.py) | Comprobaciones de coherencia: estructura, códigos, enlaces, fuentes y CHANGELOG |
 
 ## Cómo leerla
 
@@ -32,10 +34,10 @@ Directamente en GitHub: empieza por [`docs/index.md`](docs/index.md), que tiene 
 
 ## Contribuir
 
-Las propuestas de cambio son bienvenidas mediante *issues* o *pull requests*. Antes de enviar una:
+Las propuestas de cambio son bienvenidas mediante *issues* o *pull requests*. Las normas de contenido y el procedimiento están en [`CONTRIBUTING.md`](CONTRIBUTING.md). Antes de enviar una:
 
 ```bash
-python tools/comprobar.py
+python tools/comprobar.py --base origin/main
 ```
 
 Las instrucciones para agentes que trabajen en este repositorio están en [`AGENTS.md`](AGENTS.md).

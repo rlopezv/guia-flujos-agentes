@@ -1,5 +1,9 @@
 # Triaje de solicitudes de soporte
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Ejemplo ilustrativo |
+
 **Resultado:** cada solicitud que llega al buzón de soporte queda clasificada, priorizada y con un borrador de respuesta en menos de cinco minutos. Bien hecho significa categoría correcta en el 95 % de los casos y ninguna urgencia sin escalar.
 
 **Fórmula:** `P3` + `P2` por ruta + `O3` `H2` `S2` `S3` `O4` `G2` `G3`

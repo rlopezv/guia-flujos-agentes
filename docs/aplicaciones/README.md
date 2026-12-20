@@ -1,5 +1,9 @@
 # Aplicaciones y casos
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Estos documentos muestran cómo se aplican los elementos, patrones y arquetipos
 de la guía. No forman parte de su recorrido principal: cada uno tiene el nivel
 de detalle que necesita su tema.
@@ -10,6 +14,8 @@ de detalle que necesita su tema.
 |---|---|---|
 | [Desarrollo agéntico](desarrollo-agentico.md) | A9 | Preparación del entorno, flujo de desarrollo y marco común |
 | [Migración asistida](migracion-asistida.md) | A7 | Modelo para transformar muchas unidades con un destino conocido |
+
+A10 (análisis exploratorio de datos) y A11 (asistente conversacional) están definidos en la [página de arquetipos](../guia/07-arquetipos.md), pero aún no tienen un documento desarrollado ni un caso aplicado.
 
 ## Casos aplicados
 

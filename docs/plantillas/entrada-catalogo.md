@@ -1,5 +1,9 @@
 # Plantilla: entrada de catálogo de migración
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Una entrada por patrón del catálogo de una migración asistida (arquetipo A7). Se explica en [Migración asistida](../aplicaciones/migracion-asistida.md).
 
 ```yaml

@@ -1,6 +1,10 @@
 # Fichas de elementos
 
-Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un ejemplo concreto.
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
+Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un ejemplo concreto. Algunas añaden variantes, un contrato o una métrica cuando hace falta.
 
 ## Núcleo (M)
 
@@ -8,7 +12,7 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 
 ### M1 · Modelo
 
-- **Qué es:** El LLM que razona y decide. Los modelos se ordenan por capacidad, velocidad y coste (por ejemplo, en Claude: Haiku, Sonnet, Opus).
+- **Qué es:** El LLM que razona y decide. Los modelos se ordenan por capacidad, velocidad y coste; cada proveedor ofrece familias con modelos de distinto tamaño.
 - **Cuándo:** Modelos grandes para planificar, razonar o escribir con criterio; modelos pequeños para clasificar, extraer o resumir en volumen.
 - **Evitar:** Usar el modelo más caro en todos los pasos. Mezcla tamaños según la dificultad de cada paso.
 - **Ejemplo:** Un modelo pequeño clasifica 2.000 correos al día; uno grande redacta solo las respuestas complejas.
@@ -40,10 +44,10 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 
 ### H2 · Conectores MCP
 
-- **Qué es:** Model Context Protocol: estándar abierto que empaqueta herramientas y datos de un sistema (Slack, Drive, Jira, CRM) para cualquier agente compatible.
+- **Qué es:** Model Context Protocol: estándar abierto que empaqueta herramientas y datos de un sistema (mensajería, documentos, gestor de incidencias, CRM) para cualquier agente compatible.
 - **Cuándo:** Para acceder a aplicaciones de la organización sin programar integraciones a medida.
 - **Evitar:** Conectar decenas de servidores "por si acaso": cada uno ocupa contexto y amplía la superficie de riesgo.
-- **Ejemplo:** Un agente lee incidencias de Jira y publica el resumen en un canal de Slack.
+- **Ejemplo:** Un agente lee las incidencias del gestor de tickets y publica un resumen en el canal de mensajería del equipo.
 
 ### H3 · Ejecución de código
 
@@ -120,6 +124,9 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 
 *Empieza por el patrón más sencillo que resuelva tu caso. Se pueden combinar.*
 
+> [!NOTE]
+> **Origen.** P1–P7 siguen la clasificación de Anthropic en *Building effective agents* (diciembre de 2024). P8 y P9 proceden de los catálogos de orquestación multiagente de OpenAI, Microsoft, Google y LangGraph. La [correspondencia con otros catálogos](13-otros-catalogos.md) relaciona cada código con sus nombres en cada marco.
+
 ### P1 · Llamada aumentada
 
 - **Qué es:** Una sola llamada al modelo con buenas instrucciones, herramientas y contexto recuperado.
@@ -186,6 +193,10 @@ flowchart LR
 - **Cuándo:** No sabes de antemano cuántas subtareas habrá ni cuáles.
 - **Evitar:** Encargos vagos a los trabajadores: dales objetivo, formato de salida y límites.
 - **Ejemplo:** Investigación de mercado: el orquestador decide qué competidores analizar y lanza uno por cada uno.
+- **Variantes:**
+  - *Jerárquica:* los trabajadores también orquestan; hay supervisores de supervisores. Para tareas que no caben en un solo contexto. Cada nivel añade coste y latencia.
+  - *Con libro de tareas:* el orquestador mantiene un plan explícito (objetivos, subtareas, estado) que corrige a medida que aprende. El plan es un artefacto revisable antes de actuar (O4) y queda como registro (G3). Para problemas abiertos en los que los trabajadores cambian sistemas.
+  - *Trabajadores como herramientas o traspaso:* si el orquestador llama a los trabajadores como herramientas, conserva la respuesta final. Si quien debe responder es el especialista, el patrón es P8.
 
 ```mermaid
 flowchart LR
@@ -226,7 +237,7 @@ flowchart LR
   A -->|Terminado| R["Resultado"]
 ```
 
-### P8 · Handoff entre pares
+### P8 · Traspaso entre pares (*handoff*)
 
 - **Qué es:** Agentes especialistas se transfieren directamente el control y un paquete explícito de contexto cuando el resultado de uno requiere la intervención de otro. No hay un supervisor central que planifique todas las subtareas.
 - **Contrato de traspaso:** objetivo y estado actual, decisiones y evidencias, restricciones, asuntos pendientes, siguiente acción y agente destinatario. Debe quedar en un contexto compartido o artefacto portable, no solo en el historial de una sesión.
@@ -241,6 +252,26 @@ flowchart LR
   B -->|Nuevo hallazgo| C["Especialista C"]
   B -->|Resuelto| R["Resultado"]
   C -->|Resuelto| R
+```
+
+### P9 · Deliberación en grupo
+
+- **Qué es:** Varios agentes, y si hace falta personas, trabajan sobre la misma pieza en un hilo compartido. Un moderador decide quién interviene en cada turno y cuándo se ha llegado a un resultado. A diferencia de P4, las aportaciones no son independientes: cada agente responde a lo que han dicho los demás.
+- **Cuándo:** Varias especialidades deben acordar un criterio común, o conviene contrastar argumentos antes de decidir: revisión multidisciplinar, evaluación de propuestas, análisis de riesgos.
+- **Evitar:** Usarlo cuando basta una votación independiente (P4) o un evaluador (P6). Grupos grandes: con más de tres agentes crecen el coste y el ruido. Moderadores sin criterio objetivo de terminación.
+- **Ejemplo:** Un agente jurídico, uno de seguridad y uno de negocio revisan un contrato con un proveedor y deben acordar qué cláusulas bloquean la firma; una persona valida el acuerdo.
+- **Métrica:** Hallazgos que ningún agente detectaba solo · turnos hasta el acuerdo · coste frente a P4.
+
+```mermaid
+flowchart LR
+  M{"Moderador"} -->|Turno| A["Agente A"]
+  M -->|Turno| B["Agente B"]
+  M -->|Turno| C["Agente C"]
+  A --> T[("Hilo compartido")]
+  B --> T
+  C --> T
+  T --> M
+  M -->|Acuerdo| R["Resultado"]
 ```
 
 ## Orquestación y ejecución (O)
@@ -274,6 +305,7 @@ flowchart LR
 - **Cuándo:** Acciones irreversibles, de alto impacto, con clientes o con dinero.
 - **Evitar:** Pedir aprobación para todo: la gente acaba aprobando sin leer.
 - **Ejemplo:** El agente prepara el reembolso; un supervisor lo aprueba si supera 200 €.
+- **Modos:** *Notificar* (avisa de algo importante sin actuar), *preguntar* (pide un dato o una aclaración para seguir) y *revisar* (presenta una acción para que se apruebe, corrija o rechace). Son especialmente útiles en flujos que se lanzan por eventos (O3) y trabajan sin nadie delante.
 
 ## Gobernanza (G)
 
@@ -306,6 +338,14 @@ flowchart LR
 - **Cuándo:** Al elegir patrón y modelo, y al escalar volumen.
 - **Evitar:** Ignorar que los sistemas multiagente multiplican el consumo de tokens.
 - **Ejemplo:** Caché de instrucciones repetidas y modelo pequeño para pasos sencillos.
+
+## Fuentes
+
+- Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024. Origen de P1–P7.
+- OpenAI, [*A practical guide to building agents*](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), abril de 2025. Patrón gestor (agentes como herramientas) y traspaso descentralizado.
+- Microsoft, [*AI agent orchestration patterns*](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns). Traspaso, chat de grupo y orquestación con libro de tareas (*magentic*).
+- Google Cloud, [*Choose a design pattern for your agentic AI system*](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system). Descomposición jerárquica y enjambre.
+- LangChain, [*Introducing ambient agents*](https://blog.langchain.com/introducing-ambient-agents), enero de 2025. Modos de intervención humana en agentes por eventos.
 
 ---
 

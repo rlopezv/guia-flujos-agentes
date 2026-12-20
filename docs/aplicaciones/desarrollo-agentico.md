@@ -1,5 +1,9 @@
 # Desarrollo agéntico
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Enfoques del mercado, evidencia y herramientas de ejemplo, marcados con *[Volátil]* | Sin validar en un caso real |
+
 Desarrollo agéntico (arquetipo **A9**): un agente modifica código y comprueba su propio trabajo ejecutando tests, compilación, linter o comprobación de tipos. La ficha del arquetipo está en [Arquetipos de flujo](../guia/07-arquetipos.md). Esta página reúne lo necesario para aplicarlo: el arranque de proyectos desde cero, la preparación del entorno de trabajo, los enfoques del mercado, el mapa del ciclo de desarrollo y el marco común con sus perfiles de organización.
 
 Un ejemplo completo de aplicación con una herramienta concreta está en [Ejemplo con OpenCode](../ejemplos/opencode/marco.md).
@@ -42,11 +46,11 @@ Tres términos dominan hoy la conversación sobre desarrollo con agentes. No son
 
 **Tres grados de especificación.** *Especificación primero*: guía la generación y luego puede quedar desfasada. *Especificación anclada*: se mantiene junto al código y los tests vigilan que coincidan. *Especificación como fuente*: las personas solo editan la especificación y el código se regenera. La guía recomienda el grado intermedio: el código y los tests siguen siendo la verdad ejecutable, y la especificación explica por qué.
 
-**Lo que dice la evidencia (volátil).** Las primeras mediciones independientes indican que especificar mejora el resultado en funcionalidades y en cambios de tres o más ficheros, y reduce defectos, pero no aporta en correcciones pequeñas, refactors ni tests, donde solo añade coste. Son estudios pequeños, con un solo equipo y un solo modelo. Algunos análisis sectoriales lo mantienen en fase de evaluación, no de adopción general. Criterio práctico: especificar cuando el cambio es una funcionalidad, cruza módulos o tiene varios criterios de aceptación.
+**Lo que dice la evidencia** *[Volátil]*. Es escasa y no apunta en una sola dirección. Un estudio de 2026 sobre cómo se practica encuentra que los equipos especifican sobre todo funcionalidades nuevas y perciben un agente más fiable, a cambio de más trabajo de planificación y revisión. Otro, sobre pull requests de proyectos abiertos, no encuentra menos defectos cuando hay especificación una vez se descuenta la complejidad de la tarea. Los fabricantes de herramientas no publican datos propios. Criterio práctico: especificar cuando el cambio es una funcionalidad, cruza módulos o tiene varios criterios de aceptación, y medir el efecto en la propia organización (tasa de aceptación y retrabajo) antes de generalizarlo.
 
 **Riesgos.** Convertirse en una cascada con otro nombre; especificaciones tan detalladas que son pseudocódigo; y la falsa confianza de una especificación equivocada que el código cumple al pie de la letra. Por eso la persona revisa la especificación, no solo el código.
 
-**Herramientas de ejemplo** (volátil): GitHub Spec Kit (abierta, independiente del modelo), Kiro de AWS (entorno de desarrollo propio), OpenSpec, Tessl, BMAD. Ninguna es necesaria: una carpeta de especificaciones en el repositorio y un comando que pida al agente especificar antes de implementar cubren lo esencial.
+**Herramientas de ejemplo** *[Volátil]*: GitHub Spec Kit (abierta, independiente del modelo), Kiro de AWS (entorno de desarrollo propio), OpenSpec, Tessl, BMAD. Ninguna es necesaria: una carpeta de especificaciones en el repositorio y un comando que pida al agente especificar antes de implementar cubren lo esencial.
 
 ## Mapa del ciclo de desarrollo de software
 
@@ -64,7 +68,7 @@ Cada etapa del desarrollo con el arquetipo que le corresponde. Es la entrada a l
 | **Entrega** | Notas de versión, documentación técnica | `A2` | Alta |
 | **Plataforma** | Adaptar repositorios a una plataforma nueva | `A7` | Por oleadas |
 | **Operación** | Triaje de alertas, diagnóstico de incidentes, runbooks | `A1` + `A6` | Baja en acciones: diagnostica; actúa una persona |
-| **Transversal** | Que no salgan secretos ni datos hacia los modelos | `A8` | Siempre activo |
+| **Transversal** | Que no salgan secretos ni datos hacia los modelos | Pasarela de control (componente) | Siempre activo |
 
 **Para fijar un marco común de desarrollo en una organización**, defina con la herramienta de agentes elegida: (1) la configuración en capas (organización, plataforma común, repositorio, persona) y qué capa puede imponer qué; (2) el contrato mínimo de cada repositorio: instrucciones del proyecto, comando de verificación único y permisos de sus comandos; (3) los agentes y comandos estándar del flujo A9; (4) los roles de modelo por capacidad, sin fijar proveedores, y un banco de pruebas común que decide qué modelo es apto para cada rol; (5) los controles según el tipo de acceso al modelo (propio, corporativo, clave o suscripción personal) y la clasificación del repositorio; (6) cómo se degrada el flujo cuando solo hay modelos menos capaces; (7) las políticas que no se pueden saltar donde se puedan imponer; (8) la distribución desde un repositorio central; (9) los niveles de autonomía y cuándo se sube de nivel; y (10) las métricas.
 
@@ -83,6 +87,13 @@ Lo que cambia de un contexto a otro se recoge en un **perfil de organización**:
 | **Vibe coding** | Aceptable en prototipos y herramientas personales | Solo prototipos internos | Solo prototipos fuera de los sistemas de la Administración |
 
 Cada perfil completo: [personal](../perfiles/personal.md), [empresa privada](../perfiles/empresa.md) y [Administración General del Estado](../perfiles/age.md).
+
+## Fuentes
+
+- The New Stack, [*Vibe coding is passé. Karpathy has a new name for the future of software*](https://thenewstack.io/vibe-coding-is-passe/), febrero de 2026.
+- Agarwal, Singhal, Macvean, Vasilescu y Breaux, [*Spec-Driven Development as Prescribed and as Practiced*](https://arxiv.org/abs/2608.25202), 2026.
+- [*Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects: An Empirical Test of Spec-Driven Development Claims*](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84), ESEM 2026.
+- GitHub, [Spec Kit](https://github.com/github/spec-kit).
 
 ---
 

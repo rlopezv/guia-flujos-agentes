@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | Condiciones de los proveedores y referencias normativas (secciones 2, 4 y 6) | Propuesta sin validar. No es asesoramiento jurídico |
+| 20 de diciembre de 2026 | marzo de 2027 | Condiciones de los proveedores y referencias normativas (secciones 2, 4 y 6) | Propuesta sin validar. No es asesoramiento jurídico |
 
 > **Perfil de organización** en el sentido del [marco común de desarrollo](../ejemplos/opencode/marco.md) (sección 2): aquí la "organización" es una persona que trabaja en proyectos propios, personales o de código abierto. Es el perfil con menos restricciones externas, pero no sin controles: el riesgo principal pasa de la normativa a **tu propio equipo**, donde están tus credenciales, tu correo y tus datos.
 > Si trabajas con código o datos de un cliente o de tu empleador, **este perfil no aplica**: usa el del cliente o el de empresa.
@@ -77,7 +77,7 @@ Sin contratación formal. Antes de elegir, revisa: uso para entrenamiento, reten
 
 ---
 
-## 8. Seguridad: el riesgo está en tu equipo
+## 8. Código generado y seguridad: el riesgo está en tu equipo
 
 En un equipo personal, un agente con acceso amplio puede llegar a tus claves SSH, tokens de GitHub, correo, gestor de contraseñas o cookies del navegador. La inyección de instrucciones no distingue entre equipos personales y corporativos.
 

@@ -1,12 +1,16 @@
 # Método en siete pasos
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Sin validar en un caso real |
+
 El orden importa: cada paso depende del anterior. Documenta cada respuesta en la [plantilla](08-plantilla.md). Si el proceso encaja en un [arquetipo](07-arquetipos.md), parte de él.
 
 1. **Define el resultado y quién lo usa.** Qué se entrega, a quién, con qué frecuencia y qué significa "bien hecho". Si no puedes describir un buen resultado, el agente tampoco podrá.
 2. **Mapea el proceso actual.** Cómo lo hace hoy una persona, paso a paso. Marca qué pasos son mecánicos, cuáles requieren criterio y cuáles son decisiones de riesgo.
-3. **Identifica el arquetipo y elige el patrón.** Comprueba primero si encaja en un [arquetipo](07-arquetipos.md); si no, usa el [árbol de decisión](06-elegir-patron.md). Si dudas entre dos, empieza por el más simple y sube solo si las evaluaciones lo justifican.
+3. **Identifica el arquetipo y elige el patrón.** Pregúntate qué produce el flujo y comprueba si encaja en un [arquetipo](07-arquetipos.md#elegir-un-arquetipo); si no, usa el [árbol de decisión](06-elegir-patron.md). Si dudas entre dos, empieza por el más simple y sube solo si las evaluaciones lo justifican.
 4. **Asigna capacidades y conocimiento.** Para cada paso: qué herramientas (H) necesita, qué skills o documentos (S) y qué modelo (M1). Mínimo privilegio desde el inicio.
-5. **Diseña contexto y puntos de control.** Qué información entra en cada paso (C), dónde para a validar una persona (O4) y qué reglas fijas aplican los hooks (O2).
+5. **Diseña contexto y puntos de control.** Qué información entra en cada paso (C), dónde para a validar una persona (O4) y qué reglas fijas aplican los hooks (O2). Fija el nivel de autonomía a partir del [tipo de comprobación](07-arquetipos.md#comprobación-y-autonomía) disponible y del riesgo de cada acción.
 6. **Construye un conjunto de evaluación.** 20–50 casos reales, incluidos los difíciles y los que deben escalarse. Define cómo se puntúa cada uno.
 7. **Prototipa, mide e itera.** Ejecuta, revisa trazas (G3), corrige instrucciones y herramientas antes que añadir complejidad. Pasa a producción con disparador (O3) y monitorización.
 

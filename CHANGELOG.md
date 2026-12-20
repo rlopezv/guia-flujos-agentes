@@ -1,5 +1,60 @@
 # Cambios
 
+Cada cambio de contenido se anota en «Sin publicar» en la misma pull request que lo introduce. Al publicar una versión, esa sección pasa a llevar número y fecha. El procedimiento está en [`CONTRIBUTING.md`](CONTRIBUTING.md#cambios-y-versiones) y `tools/comprobar.py` lo hace cumplir.
+
+## Sin publicar
+
+Nada por ahora.
+
+## 0.3.0 · 20 de diciembre de 2026
+
+Revisión de calidad de diciembre de 2026. Detalle de cada carencia, su prioridad y su estado en [`docs/validacion/revision-calidad-2026-12.md`](docs/validacion/revision-calidad-2026-12.md).
+
+### Añadido
+
+- Patrón **P9 · Deliberación en grupo** (chat de grupo o debate con moderador). La taxonomía pasa a 31 elementos.
+- Variantes de P5: jerárquica, con libro de tareas y trabajadores como herramientas frente a traspaso.
+- Arquetipos **A10 · Análisis exploratorio de datos** y **A11 · Asistente conversacional**.
+- Campos nuevos en cada arquetipo: tipo de comprobación, autonomía máxima y cuándo no usarlo. Regla general entre comprobación y autonomía, con los niveles N0–N3 definidos para cualquier flujo.
+- Ayuda para elegir arquetipo («¿qué produce el flujo?») y ficha propia de A7 en la página de arquetipos.
+- Página 13, **correspondencia con otros catálogos** (Anthropic, OpenAI, Microsoft, Google, LangGraph, Andrew Ng, Liu et al.), con fuentes.
+- Secciones de fuentes en los elementos, la seguridad, el marco legal, el desarrollo agéntico y el banco de pruebas. Atribución de P1–P7 a Anthropic y de la combinación peligrosa a Simon Willison.
+- Seguridad: comunicación entre agentes (ASI07 de OWASP) y control de permisos en los traspasos.
+- Antipatrones de diseño, seguridad, coste y operación.
+- Modos de intervención humana (notificar, preguntar, revisar) en O4.
+- Validación **V6**: cobertura de los arquetipos con una muestra de casos publicados.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): normas mínimas de contenido y método de cambios y versiones. Plantillas de autoría en `tools/plantillas/` y plantilla de pull request.
+- `tools/comprobar.py`: tabla de revisión en todos los documentos, campos de las fichas, estructura de los perfiles, anclas de los enlaces, fuentes en el contenido volátil, rangos de todos los códigos, coherencia de `CHANGELOG.md` y, con `--base`, entrada obligatoria en «Sin publicar» y fecha de revisión actualizada en cada documento modificado. Pruebas en `tools/test_comprobar.py`.
+
+### Cambiado
+
+- Arquetipos agrupados en básicos y compuestos de dominio. Los parámetros se separan con « · » (antes se mostraban como un único bloque de código).
+- A6 ya no propone P7 cuando no hay API: sin API se usa H4.
+- P8 pasa a llamarse **Traspaso entre pares** (*handoff*); el código no cambia.
+- Los tres perfiles comparten exactamente las diez secciones comunes. En el de la AGE, «Reutilización entre organismos» pasa a ser un apartado de «Proveedores y contratación».
+- Tabla de revisión al principio de todos los documentos, incluida la portada.
+- Elementos M1 y H2 sin nombres de productos.
+- Desarrollo agéntico: la evidencia sobre el desarrollo guiado por especificaciones se resume con fuentes y ya no afirma que reduzca defectos.
+- La hoja de ruta y el README ya no repiten el número de versión.
+
+### Retirado
+
+- **A8 · Pasarela de control** deja de ser arquetipo candidato y pasa a ser un componente de la biblioteca. El código A8 queda reservado.
+
+### Corregido
+
+- Tildes en el diagrama de casos de uso y signo sobrante en la migración asistida.
+
+## 0.2.3 · 11 de diciembre de 2026
+
+Entrada añadida en la revisión del 20 de diciembre de 2026: el cambio se publicó sin anotarlo.
+
+- La guía pasa de 15 a 12 páginas. Los desarrollos de arquetipos y casos se trasladan a `docs/aplicaciones/`, con su propio índice. La página de anonimización de la guía se integra en la ficha.
+- Patrón **P8 · Handoff entre pares**, con contrato de traspaso y métrica, y caso de uso de diagnóstico con transferencia entre especialidades.
+- Página nueva de retos técnicos, operativos y de seguridad (09).
+- Banco de pruebas: pasa a llamarse «de modelos» y cita `pasarela-llm.git` como laboratorio para proporcionar modelos locales.
+- Hoja de ruta: `pasarela-llm.git` sustituye a `ollama-environment`.
+
 ## 0.2.2 · 8 de diciembre de 2026
 
 - Aviso de trabajo personal ampliado: elaborado a título personal, fuera del ejercicio de cualquier función pública, sin medios de ninguna organización y solo con información pública.

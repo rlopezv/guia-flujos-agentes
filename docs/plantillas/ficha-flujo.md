@@ -1,5 +1,9 @@
 # Plantilla: ficha de flujo
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Copia este bloque para cada flujo nuevo. Se explica en la [guía](../guia/08-plantilla.md).
 
 ```markdown
@@ -21,11 +25,13 @@ Copia este bloque para cada flujo nuevo. Se explica en la [guía](../guia/08-pla
 |      |                   |                                      |
 
 ## 3. Arquetipo y patrón
-- Arquetipo (A1–A9 o ninguno):
+- Arquetipo (A1–A11 o ninguno):
 - Parámetros que lo configuran:
-- Patrón principal (P1–P8):
+- Patrón principal (P1–P9):
 - Patrones complementarios:
 - Por qué este y no uno más simple:
+- Tipo de comprobación (ejecutable / rúbrica / humana):
+- Autonomía máxima (N0–N3):
 
 ## 4. Composición por paso
 | Paso | Modelo (M1) | Herramientas (H) | Conocimiento (S) | Salida |

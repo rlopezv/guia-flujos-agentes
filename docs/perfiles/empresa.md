@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | Referencias normativas y condiciones de proveedores (secciones 2, 6 y 7) | Propuesta sin validar con una empresa. No es asesoramiento jurídico |
+| 20 de diciembre de 2026 | marzo de 2027 | Referencias normativas y condiciones de proveedores (secciones 2, 6 y 7) | Propuesta sin validar con una empresa. No es asesoramiento jurídico |
 
 > **Perfil de organización** en el sentido del [marco común de desarrollo](../ejemplos/opencode/marco.md) (sección 2) para una empresa privada de la UE que desarrolla software (producto propio o para clientes) fuera de sectores con regulación específica (banca, seguros, sanidad, energía…). Marco regulatorio menos exigente que el de la AGE: sin ENS ni contratación pública, pero con protección de datos, secretos empresariales, obligaciones con clientes y, si vende productos con software, ciberresiliencia.
 > Para sectores regulados, este perfil es solo un punto de partida.
@@ -97,7 +97,7 @@ Sin contratación pública, pero con la misma revisión:
 
 ---
 
-## 8. Requisitos del código generado
+## 8. Código generado y seguridad
 
 | Requisito | Qué comprobar |
 |---|---|

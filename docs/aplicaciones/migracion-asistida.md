@@ -1,5 +1,9 @@
 # A7 · Migración asistida
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Sin validar en un caso real |
+
 Un modelo para llevar **muchas unidades** (repositorios, servicios, esquemas, documentos) de un **origen** a un **destino conocido** aplicando transformaciones que se repiten. Es independiente de la tecnología: lo que se describe aquí es el modelo, no una implementación concreta.
 
 Combina cuatro arquetipos con una memoria persistente: `A5` extraer el contrato del destino, `A4` revisar cada unidad contra un catálogo, `A2` generar su plan y `A6` aplicar los cambios. Cuando las unidades son repositorios de código, cada cambio se aplica con `A9` (Desarrollo agéntico): A7 es A9 repetido sobre muchas unidades, con catálogo, estado y campaña encima.
@@ -30,7 +34,7 @@ flowchart LR
 | **Evidencia y evaluación** | Métricas reales y unidades ya migradas como referencia | Priorizar por impacto y medir la calidad del asistente |
 
 > [!NOTE]
-> **La pregunta que más condiciona el diseño:.** ¿cómo se comprueba que origen y destino son equivalentes? Cuanto más mecánica es esa comprobación, más trabajo pasa a los scripts, más fiable es el resultado y antes se puede automatizar y bloquear.
+> **La pregunta que más condiciona el diseño.** ¿cómo se comprueba que origen y destino son equivalentes? Cuanto más mecánica es esa comprobación, más trabajo pasa a los scripts, más fiable es el resultado y antes se puede automatizar y bloquear.
 
 ## Cuándo encaja
 

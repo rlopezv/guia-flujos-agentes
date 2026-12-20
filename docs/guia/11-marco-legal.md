@@ -1,5 +1,9 @@
 # Marco legal y propiedad intelectual
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Todo el contenido normativo: se revisa cada trimestre | Orientativo; no es asesoramiento jurídico |
+
 > [!NOTE]
 > **No es asesoramiento jurídico.** Resume el marco español y europeo aplicable a diciembre de 2026 para orientar las preguntas que hay que hacer a los servicios jurídicos. Contenido volátil: revisar cada trimestre.
 
@@ -17,6 +21,15 @@
 | **Sector público** | Requisitos adicionales: seguridad, contratación, reutilización, accesibilidad | Ver los [perfiles de organización](../perfiles/age.md) |
 
 **Regla práctica:** el código generado es código de la organización, con la misma responsabilidad, revisión y pruebas que el escrito por personas. La PR indica que hubo asistencia de un agente.
+
+## Fuentes
+
+- [Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930), artículos 5 y 97.
+- [Reglamento (UE) 2016/679, Reglamento General de Protección de Datos](http://data.europa.eu/eli/reg/2016/679/oj) y [Ley Orgánica 3/2018 (LOPDGDD)](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
+- [Reglamento (UE) 2024/1689, de Inteligencia Artificial](http://data.europa.eu/eli/reg/2024/1689/oj).
+- [Reglamento (UE) 2026/1744, Ómnibus digital sobre IA](http://data.europa.eu/eli/reg/2026/1744/oj), publicado el 24 de julio de 2026: nuevo calendario de las obligaciones de alto riesgo.
+- [Directiva (UE) 2024/2853, sobre responsabilidad por productos defectuosos](http://data.europa.eu/eli/dir/2024/2853/oj).
+- [Reglamento (UE) 2024/2847, de Ciberresiliencia](http://data.europa.eu/eli/reg/2024/2847/oj).
 
 ---
 

@@ -1,5 +1,9 @@
 # Retos técnicos, operativos y de seguridad
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Los sistemas con modelos de lenguaje pueden fallar de formas distintas a un
 programa convencional. El riesgo y el control adecuado dependen del caso de
 uso; esta página sirve de mapa, no de lista exhaustiva ni de garantía.

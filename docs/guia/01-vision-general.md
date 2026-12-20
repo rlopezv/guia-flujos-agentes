@@ -1,5 +1,9 @@
 # Mapa por capas
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Todo flujo con agentes se puede describir con siete familias de elementos. Cada elemento tiene un código (por ejemplo `P5`) que usarás en las fichas de diseño para describir un flujo en una línea.
 
 - **M · Núcleo.** El modelo, sus instrucciones y el bucle que le permite actuar. Es el "cerebro" que decide.

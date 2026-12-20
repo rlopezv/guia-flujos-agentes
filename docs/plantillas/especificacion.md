@@ -1,5 +1,9 @@
 # Plantilla: especificación de una funcionalidad
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Para el desarrollo guiado por especificaciones (ver [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md)). Corta: de una a tres páginas. La revisa una persona antes de planificar.
 
 ```markdown

@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: EUPL-1.2
+"""Pruebas de tools/comprobar.py.
+
+Cada prueba copia el repositorio a una carpeta temporal, siembra un error y
+comprueba que se detecta. La primera comprueba que el repositorio, tal como está,
+no da errores con la fecha de la última versión.
+
+Uso: python tools/test_comprobar.py
+"""
+import datetime
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERRAMIENTAS = pathlib.Path(__file__).resolve().parent
+RAIZ = HERRAMIENTAS.parent
+sys.path.insert(0, str(HERRAMIENTAS))
+import comprobar  # noqa: E402
+
+
+def ultima_version():
+    texto = (RAIZ / "CHANGELOG.md").read_text(encoding="utf-8")
+    m = re.search(r"^## \d+\.\d+\.\d+ · (.+)$", texto, re.M)
+    return comprobar.fecha(m.group(1))
+
+
+HOY = max(ultima_version(), max(
+    comprobar.fecha(c[1][0]) for c in (
+        comprobar.tabla_revision(r.read_text(encoding="utf-8")) for r in (RAIZ / "docs").rglob("*.md"))
+    if c[1]))
+
+
+class Copia(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.raiz = self.tmp / "repo"
+        shutil.copytree(RAIZ, self.raiz, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def errores(self, hoy=HOY, base=None):
+        return comprobar.Comprobador(self.raiz, hoy).ejecutar(base)
+
+    def cambiar(self, ruta, viejo, nuevo):
+        fichero = self.raiz / ruta
+        texto = fichero.read_text(encoding="utf-8")
+        self.assertIn(viejo, texto, f"la prueba no encuentra «{viejo}» en {ruta}")
+        fichero.write_text(texto.replace(viejo, nuevo, 1), encoding="utf-8")
+
+    def anadir(self, ruta, texto):
+        fichero = self.raiz / ruta
+        fichero.write_text(fichero.read_text(encoding="utf-8") + texto, encoding="utf-8")
+
+    def detecta(self, fragmento, **kwargs):
+        errores = self.errores(**kwargs)
+        self.assertTrue(any(fragmento in e for e in errores),
+                        f"no se detectó «{fragmento}». Errores: {errores}")
+
+
+class Contenido(Copia):
+    def test_repositorio_actual_sin_errores(self):
+        self.assertEqual(self.errores(), [])
+
+    def test_falta_tabla_de_revision(self):
+        self.cambiar("docs/guia/02-taxonomia.md", "| Revisado | Próxima revisión |", "| Revisión | Próxima |")
+        self.detecta("falta la tabla de revisión")
+
+    def test_fecha_futura(self):
+        futura = HOY + datetime.timedelta(days=40)
+        meses = list(comprobar.MESES)
+        self.cambiar("docs/guia/02-taxonomia.md", "| 20 de diciembre de 2026 |",
+                     f"| {futura.day} de {meses[futura.month - 1]} de {futura.year} |")
+        self.detecta("fecha de revisión futura")
+
+    def test_revision_vencida(self):
+        self.detecta("revisión vencida", hoy=datetime.date(2027, 4, 2))
+
+    def test_codigo_fuera_de_rango(self):
+        self.anadir("docs/guia/12-antipatrones.md", "\nVer P10.\n")
+        self.detecta("código inexistente P10")
+
+    def test_ancla_rota(self):
+        self.anadir("docs/guia/05-metodo.md", "\n[x](03-elementos.md#no-existe)\n")
+        self.detecta("ancla inexistente 03-elementos.md#no-existe")
+
+    def test_ancla_valida_con_tildes(self):
+        self.anadir("docs/guia/05-metodo.md", "\n[x](07-arquetipos.md#a2--producción-documental)\n")
+        self.assertFalse(any("ancla" in e for e in self.errores()))
+
+    def test_campo_de_arquetipo(self):
+        self.cambiar("docs/guia/07-arquetipos.md", "- **Cuándo no:** Categorías", "- **Límites:** Categorías")
+        self.detecta("«A1 · Triaje» no tiene el campo «Cuándo no»")
+
+    def test_campo_de_elemento(self):
+        self.cambiar("docs/guia/03-elementos.md", "- **Evitar:** Usar el modelo más caro", "- Usar el modelo más caro")
+        self.detecta("«M1 · Modelo» no tiene el campo «Evitar»")
+
+    def test_seccion_de_perfil(self):
+        self.cambiar("docs/perfiles/empresa.md", "## 7. Proveedores y contratos", "## 7. Contratos")
+        self.detecta("la sección 7 debe empezar por «Proveedores»")
+
+    def test_volatil_sin_fuentes(self):
+        self.anadir("docs/guia/12-antipatrones.md", "\n## Extra\n\nDato *[Volátil]*.\n")
+        self.detecta("no sección «Fuentes»")
+
+    def test_codigo_en_linea_pegado(self):
+        self.anadir("docs/guia/12-antipatrones.md", "\n- **Parámetros:** `a``b`\n")
+        self.detecta("código en línea pegado")
+
+    def test_navegacion(self):
+        self.cambiar("docs/guia/06-elegir-patron.md", "[Arquetipos de flujo →](07-arquetipos.md)",
+                     "[Plantilla →](08-plantilla.md)")
+        self.detecta("navegación incorrecta")
+
+    def test_arquetipo_ausente_de_la_portada(self):
+        self.cambiar("docs/index.md", "| A10 |", "| X10 |")
+        self.detecta("el arquetipo A10 no figura")
+
+
+class Changelog(Copia):
+    def test_revision_posterior_a_la_version(self):
+        self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
+        self.detecta("después de la última versión")
+
+    def test_revision_posterior_con_cambios_pendientes(self):
+        self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
+        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Cambio pendiente.")
+        self.assertFalse(any("última versión" in e for e in self.errores()))
+
+    def test_sin_publicar_obligatorio(self):
+        self.cambiar("CHANGELOG.md", "## Sin publicar", "## Pendiente")
+        self.detecta("«## Sin publicar»")
+
+    def test_versiones_desordenadas(self):
+        self.cambiar("CHANGELOG.md", "## 0.2.2 ·", "## 0.4.0 ·")
+        self.detecta("versiones fuera de orden")
+
+    def test_version_repetida_fuera_del_changelog(self):
+        self.anadir("ROADMAP.md", "\nVersión 0.3.0 en curso.\n")
+        self.detecta("vive solo en CHANGELOG.md")
+
+
+class CambiosConBase(Copia):
+    def git(self, *args):
+        subprocess.run(["git", *args], cwd=self.raiz, check=True, capture_output=True)
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "-q")
+        self.git("-c", "user.name=prueba", "-c", "user.email=prueba@example.org", "add", "-A")
+        self.git("-c", "user.name=prueba", "-c", "user.email=prueba@example.org", "commit", "-qm", "base")
+        self.git("tag", "base")
+
+    def confirmar(self):
+        self.git("-c", "user.name=prueba", "-c", "user.email=prueba@example.org", "commit", "-qam", "cambio")
+
+    def test_cambio_sin_changelog(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.confirmar()
+        self.detecta("no añade nada en «Sin publicar»", base="base")
+
+    def test_cambio_sin_fecha_de_revision(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Texto nuevo.")
+        self.confirmar()
+        self.detecta("actualiza «Revisado»", base="base")
+
+    def test_cambio_completo(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("docs/guia/12-antipatrones.md", "| 20 de diciembre de 2026 |", "| 21 de diciembre de 2026 |")
+        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Texto nuevo.")
+        self.confirmar()
+        self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
+
+
+class Utilidades(unittest.TestCase):
+    def test_anclas_como_github(self):
+        self.assertEqual(comprobar.ancla("P5 · Orquestador–trabajadores"), "p5--orquestadortrabajadores")
+        self.assertEqual(comprobar.ancla("2. Marco aplicable *[Volátil]*"), "2-marco-aplicable-volátil")
+        self.assertEqual(comprobar.ancla("Fuentes (OpenCode, consultadas en diciembre de 2026)"),
+                         "fuentes-opencode-consultadas-en-diciembre-de-2026")
+
+    def test_bloques_de_codigo(self):
+        texto = "a\n````markdown\n```\n# dentro\n```\n````\nb"
+        self.assertNotIn("dentro", comprobar.sin_codigo(texto))
+
+    def test_plantillas_de_autoria_al_dia(self):
+        arquetipo = (HERRAMIENTAS / "plantillas/ficha-arquetipo.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^- \*\*(.+?):\*\*", arquetipo, re.M), comprobar.CAMPOS_ARQUETIPO)
+        perfil = (HERRAMIENTAS / "plantillas/perfil.md").read_text(encoding="utf-8")
+        titulos = re.findall(r"^## \d+\. (.+)$", perfil, re.M)
+        self.assertEqual(len(titulos), len(comprobar.SECCIONES_PERFIL))
+        for titulo, esperado in zip(titulos, comprobar.SECCIONES_PERFIL):
+            self.assertTrue(titulo.startswith(esperado), (titulo, esperado))
+        elemento = (HERRAMIENTAS / "plantillas/ficha-elemento.md").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^- \*\*(.+?):\*\*", elemento, re.M)[:4], comprobar.CAMPOS_ELEMENTO)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

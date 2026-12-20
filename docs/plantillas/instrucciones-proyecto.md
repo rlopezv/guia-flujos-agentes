@@ -1,5 +1,9 @@
 # Plantilla: instrucciones del proyecto (`AGENTS.md`)
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Contrato mínimo de un repositorio para el desarrollo agéntico (A9). Se explica en [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md) y en el [ejemplo con OpenCode](../ejemplos/opencode/marco.md).
 
 ```markdown

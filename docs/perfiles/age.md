@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | **Casi todo**: normas, guías y servicios cambian con frecuencia. Lo estable es la estructura (qué preguntar y dónde encaja en el marco) | Propuesta sin validar con un organismo. No es asesoramiento jurídico |
+| 20 de diciembre de 2026 | marzo de 2027 | **Casi todo**: normas, guías y servicios cambian con frecuencia. Lo estable es la estructura (qué preguntar y dónde encaja en el marco) | Propuesta sin validar con un organismo. No es asesoramiento jurídico |
 
 > Es un **perfil de organización** en el sentido del marco común de desarrollo ([marco](../ejemplos/opencode/marco.md), sección 2): fija qué accesos a modelos se admiten, qué controles aplican y qué requisitos debe cumplir el código. Cada ministerio u organismo lo concreta con su responsable de seguridad, su DPD y sus servicios jurídicos.
 > Es uno de tres perfiles de ejemplo, con la misma estructura: **personal** ([personal](personal.md)), **empresa privada** ([empresa](empresa.md)) y **AGE**.
@@ -17,10 +17,10 @@
 | Matriz clasificación × tipo de acceso (marco, 7.5) | La clasificación del repositorio se deriva de la **categoría ENS** del sistema al que pertenece el código (sección 3) |
 | Modelos públicos y cuentas personales (situación C de la guía de uso) | **Solo para consultas generales con suficiente nivel de abstracción** y para código ya publicado como abierto; nunca código, datos ni información del servicio (sección 4) |
 | Modelos on-premise y corporativos | Preferencia por **servicios comunes** y modelos bajo control público; los de proveedores, solo con contrato y servicio con certificación ENS adecuada (secciones 6 y 7) |
-| Requisitos del código (contrato mínimo del repositorio) | Se añaden ENS (desarrollo seguro), accesibilidad, interoperabilidad y lenguas cooficiales en `AGENTS.md` y en el agente revisor (sección 9) |
-| Distribución del marco común | Candidato a **reutilización entre organismos** a través del Centro de Transferencia de Tecnología (sección 8) |
-| Paso "Especificar" de A9 | **Desarrollo guiado por especificaciones** como práctica por defecto para funcionalidades y sistemas nuevos (sección 10) |
-| Vibe coding | Solo prototipos desechables con datos sintéticos; nunca en sistemas de la Administración (sección 10) |
+| Requisitos del código (contrato mínimo del repositorio) | Se añaden ENS (desarrollo seguro), accesibilidad, interoperabilidad y lenguas cooficiales en `AGENTS.md` y en el agente revisor (sección 8) |
+| Distribución del marco común | Candidato a **reutilización entre organismos** a través del Centro de Transferencia de Tecnología (sección 7) |
+| Paso "Especificar" de A9 | **Desarrollo guiado por especificaciones** como práctica por defecto para funcionalidades y sistemas nuevos (sección 9) |
+| Vibe coding | Solo prototipos desechables con datos sintéticos; nunca en sistemas de la Administración (sección 9) |
 | Banco de pruebas y tabla de aptitud | Compartible entre organismos: cada uno tiene modelos distintos y todos se benefician de las mediciones de los demás |
 
 ---
@@ -58,7 +58,7 @@ Cuando el detector de la pasarela o el propio modelo es un servicio en la nube, 
 
 ---
 
-## 4. Modelos públicos y cuentas personales
+## 4. Cuentas personales y modelos públicos
 
 **No hay una norma general que prohíba usar modelos públicos o cuentas personales.** Las restricciones proceden de:
 
@@ -81,7 +81,7 @@ Criterio del perfil:
 
 ---
 
-## 5. Protección de datos y anonimización
+## 5. Datos y anonimización
 
 - No consta un servicio común de la AGE para anonimizar las consultas a modelos públicos. *[Volátil]*
 - **ADIA** (Ministerio de Justicia): anonimización de documentos con IA (PDF, DOC, DOCX, RTF, también escaneados) para operadores jurídicos. Consultar su posible uso o reutilización. *[Volátil; pendiente de verificar su estado actual]*
@@ -90,7 +90,7 @@ Criterio del perfil:
 
 ---
 
-## 6. Servicios comunes y modelos públicos *[Volátil]*
+## 6. Modelos y servicios comunes *[Volátil]*
 
 | Servicio | Estado conocido | Uso en el marco |
 |---|---|---|
@@ -100,15 +100,13 @@ Criterio del perfil:
 
 ---
 
-## 7. Contratación
+## 7. Proveedores y contratación
 
 - El acceso a modelos de proveedores, pasarelas o herramientas de control requiere contrato. Revisar si existen acuerdos de contratación centralizada aplicables.
 - La guía del Ministerio da criterios para planificar, evaluar riesgos y redactar pliegos alineados con el Reglamento de IA.
 - Incluir en los pliegos: no uso de los datos para entrenamiento, retención, ubicación del tratamiento, certificación ENS del servicio, titularidad del resultado y obligaciones del proveedor sobre el uso de IA en desarrollos encargados.
 
----
-
-## 8. Reutilización entre organismos
+### Reutilización entre organismos
 
 - El marco común (agentes, comandos, skills, plantillas) y el banco de pruebas son buenos candidatos a publicarse en el **Centro de Transferencia de Tecnología** (Ley 40/2015, arts. 157 y 158).
 - La **tabla de aptitud** del banco de pruebas es especialmente valiosa compartida: cada organismo tiene acceso a modelos distintos, y las mediciones de unos sirven a los demás.
@@ -116,7 +114,7 @@ Criterio del perfil:
 
 ---
 
-## 9. Requisitos del código generado
+## 8. Código generado y seguridad
 
 Se añaden a la sección "Límites" o "Convenciones" de `AGENTS.md` y al prompt del agente revisor:
 
@@ -130,7 +128,7 @@ Se añaden a la sección "Límites" o "Convenciones" de `AGENTS.md` y al prompt 
 
 ---
 
-## 10. Desarrollo guiado por especificaciones y vibe coding
+## 9. Desarrollo guiado por especificaciones y vibe coding
 
 En la AGE, especificar antes de generar código no es solo una buena práctica: encaja con obligaciones que ya existen.
 
@@ -155,7 +153,7 @@ En la AGE, especificar antes de generar código no es solo una buena práctica: 
 
 ---
 
-## 11. Lista de comprobación para un organismo
+## 10. Lista de comprobación para un organismo
 
 - [ ] Responsable de seguridad, DPD y servicios jurídicos identificados para el marco
 - [ ] Matriz de accesos aprobada a partir de la propuesta de la sección 3
@@ -163,7 +161,7 @@ En la AGE, especificar antes de generar código no es solo una buena práctica: 
 - [ ] Modelos disponibles: servicios comunes, propios y contratados; resultado del banco de pruebas
 - [ ] Contratos revisados con las cláusulas de la sección 7
 - [ ] Plan de alfabetización en IA del personal que usará los agentes
-- [ ] Requisitos de la sección 9 incorporados a las plantillas de `AGENTS.md` y al agente revisor
+- [ ] Requisitos de la sección 8 incorporados a las plantillas de `AGENTS.md` y al agente revisor
 - [ ] Criterio para cuándo es obligatorio especificar antes de implementar, y plantilla de especificación con las reglas del organismo
 - [ ] Cláusula en los pliegos de desarrollo: entrega de especificación, plan y criterios de aceptación en el repositorio
 - [ ] Decisión sobre publicar el marco común en el Centro de Transferencia de Tecnología

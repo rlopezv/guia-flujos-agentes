@@ -2,9 +2,9 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 11 de diciembre de 2026 | marzo de 2027 | Productos, versiones, servicios y condiciones de proveedores: secciones marcadas con *[Volátil]*. Las secciones 0–7 (diseño del flujo) son estables | Sin validar en un caso real |
+| 20 de diciembre de 2026 | marzo de 2027 | Productos, versiones, servicios y condiciones de proveedores: secciones marcadas con *[Volátil]*. Las secciones 0–7 (diseño del flujo) son estables | Sin validar en un caso real |
 
-> Ficha según la plantilla de la *Guía de flujos con agentes* (taxonomía M/H/S/C/P/O/G, arquetipos A1–A9). Los nombres, documentos y datos de los ejemplos son ficticios.
+> Ficha según la plantilla de la *Guía de flujos con agentes* (taxonomía M/H/S/C/P/O/G, arquetipos A1–A11). Los nombres, documentos y datos de los ejemplos son ficticios.
 > Es la implementación concreta del componente compartido **«hook de envío externo»**: todo lo que sale hacia un modelo público pasa por aquí.
 > Cómo se adapta a cada contexto está en los perfiles: [personal](../perfiles/personal.md), [empresa](../perfiles/empresa.md) y [AGE](../perfiles/age.md).
 
@@ -69,7 +69,7 @@ En flujos con agentes el riesgo crece: el contexto se llena solo con **resultado
 ## 3. Arquetipo y patrón
 
 - **Arquetipo:** compuesto en línea **A5 (transformación)** + **A4 (conformidad con política)**, ejecutado como **O2 (hook)** en cada salida.
-- **Candidato a arquetipo propio — A8 «Pasarela de control»** (interceptar → inspeccionar → transformar o bloquear → dejar pasar → restaurar → registrar). Aplicando la regla de tres, no se promueve hasta tener otras dos instancias (p. ej. filtro de inyección de instrucciones en entradas, control de acciones irreversibles en salidas de herramientas).
+- **Componente «pasarela de control»** (interceptar → inspeccionar → transformar o bloquear → dejar pasar → restaurar → registrar), descrito en la [biblioteca de componentes](../guia/07-arquetipos.md#pasarela-de-control). Hasta la versión 0.2 figuraba como arquetipo candidato A8; se retiró porque es un control que se coloca en el camino de cualquier flujo, no un proceso con resultado propio.
 - **Patrón principal:** P2 encadenamiento determinista. Ningún paso lo decide el modelo público.
 - **Por qué no uno más simple:** solo expresiones regulares no detectan nombres, direcciones ni cuasi-identificadores. **Por qué no un agente:** hace falta determinismo, auditabilidad y latencia baja; un agente que decide qué ocultar es imposible de certificar.
 

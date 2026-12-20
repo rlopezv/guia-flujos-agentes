@@ -12,7 +12,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # historial completo para comparar con la rama base
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python tools/comprobar.py
+      - name: Pruebas del script de comprobación
+        run: python tools/test_comprobar.py
+      - name: Contenido
+        if: github.event_name == 'schedule'
+        run: python tools/comprobar.py
+      - name: Contenido y CHANGELOG (pull request)
+        if: github.event_name == 'pull_request'
+        run: python tools/comprobar.py --base "origin/${{ github.base_ref }}"
+      - name: Contenido y CHANGELOG (push)
+        if: github.event_name == 'push'
+        env:
+          ANTERIOR: ${{ github.event.before }}
+        run: |
+          # En main se exige CHANGELOG respecto al commit anterior (cubre los push directos).
+          # En otras ramas basta la comprobación de contenido: la pull request exige el resto.
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && git cat-file -e "${ANTERIOR}^{commit}" 2>/dev/null; then
+            python tools/comprobar.py --base "$ANTERIOR"
+          else
+            python tools/comprobar.py
+          fi

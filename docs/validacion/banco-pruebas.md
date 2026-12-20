@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 11 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía |
+| 20 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía |
 
 > Este documento define un banco de pruebas propuesto; no es una prueba ya ejecutada. Tiene dos usos:
 > 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo. El marco con OpenCode explica la tabla de aptitud en [«Banco de pruebas del marco» (apartado 7.2)](../ejemplos/opencode/marco.md#72-banco-de-pruebas-del-marco).
@@ -104,6 +104,7 @@ La guía y el marco son plausibles, pero no están demostrados. Validación mín
 | V3 | A9 desde cero | Un proyecto nuevo pequeño siguiendo la variante de arranque | Criterios de aceptación cubiertos por tests antes de implementar; incrementos en verde | Pendiente |
 | V4 | A7 · Migración asistida | Piloto de una campaña en modo simulación sobre 5–10 repositorios | Cambios propuestos aceptados por los equipos en ≥ 70 % de los casos | Pendiente |
 | V5 | Guía de uso | Tres personas en situaciones distintas (A, B, D) preparan su entorno solo con la guía | Completan los pasos sin ayuda; se recogen los puntos de bloqueo | Pendiente |
+| V6 | Cobertura de los arquetipos | Dos personas clasifican por separado en A1–A11 (o en una composición) una muestra aleatoria de 100 casos del [catálogo público de casos de uso de Google Cloud](https://blog.google/products/google-cloud/gen-ai-business-use-cases/) y concilian las diferencias. No necesita modelos | ≥ 80 % de los casos asignados; acuerdo inicial entre personas ≥ 80 %. Los casos que no encajan se analizan como candidatos a arquetipo | Pendiente |
 
 Cada validación se documenta con una ficha de flujo (plantilla de la guía) y sus resultados. Lo que no funcione se corrige en la guía antes de declararla validada.
 
@@ -115,3 +116,7 @@ Cada validación se documenta con una ficha de flujo (plantilla de la guía) y s
 - Agentes sin reglas `ask` para que no se detengan esperando aprobación; nunca `--auto` en T12 y T13.
 - Modelo a medir: asignado al agente del rol (marco, sección 7.3) o con `--model <proveedor>/<modelo>`.
 - La salida JSON permite extraer pasos, herramientas llamadas y resultado para el registro.
+
+## Fuentes
+
+- Opciones de ejecución de OpenCode: las del [ejemplo con OpenCode](../ejemplos/opencode/marco.md#fuentes-opencode-consultadas-en-diciembre-de-2026).

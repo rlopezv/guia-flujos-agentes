@@ -1,5 +1,9 @@
 # Plantilla de diseño de flujo
 
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Estable |
+
 Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos 1 a 6 del método. Si usas un arquetipo, la sección 4 se reduce a sus parámetros.
 
 **`ficha-flujo.md`**
@@ -23,11 +27,13 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 |      |                   |                                      |
 
 ## 3. Arquetipo y patrón
-- Arquetipo (A1–A9 o ninguno):
+- Arquetipo (A1–A11 o ninguno):
 - Parámetros que lo configuran:
-- Patrón principal (P1–P8):
+- Patrón principal (P1–P9):
 - Patrones complementarios:
 - Por qué este y no uno más simple:
+- Tipo de comprobación (ejecutable / rúbrica / humana):
+- Autonomía máxima (N0–N3):
 
 ## 4. Composición por paso
 | Paso | Modelo (M1) | Herramientas (H) | Conocimiento (S) | Salida |

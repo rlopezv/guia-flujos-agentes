@@ -1,0 +1,74 @@
+# Revisión de calidad: diciembre de 2026
+
+| Revisado | Próxima revisión | Contenido volátil | Estado |
+|---|---|---|---|
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Registro cerrado; los puntos pendientes se siguen en la hoja de ruta |
+
+Revisión completa de la guía en su versión 0.2.3: contenido, coherencia interna, fuentes, cobertura frente a otros catálogos y método de mantenimiento. Cada carencia tiene un código (RC), una prioridad, la solución aplicada o propuesta y su estado. Los cambios aplicados están en la versión 0.3.0 del fichero `CHANGELOG.md`. Lo pendiente está en la hoja de ruta (`ROADMAP.md`) con el mismo código.
+
+**Prioridad.** *Alta*: afecta a la credibilidad o a la corrección de la guía. *Media*: afecta al uso o a la coherencia. *Baja*: forma.
+
+## Resumen
+
+| Estado | Alta | Media | Baja | Total |
+|---|---|---|---|---|
+| Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
+| Parcial | 1 | 2 | 1 | 4 |
+| Pendiente | 1 | 3 | 2 | 6 |
+| **Total** | **7** | **15** | **6** | **28** |
+
+## Rigor y fuentes
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-01 | P1–P7 reproducen la clasificación de Anthropic (*Building effective agents*) y la «combinación peligrosa» es la *lethal trifecta* de Simon Willison, sin atribución | Alta | Nota de origen en las fichas de patrones, atribución en la página de seguridad y página de [correspondencias](../guia/13-otros-catalogos.md) | Resuelta en 0.3.0 |
+| RC-02 | Solo una de las doce páginas de la guía tenía fuentes. El marco legal citaba normas y fechas sin enlaces; OWASP, sin enlace | Alta | Sección «Fuentes» en elementos, seguridad, marco legal, correspondencias, desarrollo agéntico y banco de pruebas. Norma en `CONTRIBUTING.md` y comprobación: un documento con contenido volátil debe tener fuentes | Resuelta en 0.3.0 |
+| RC-03 | Desarrollo agéntico afirmaba, sin fuente, que especificar antes de programar reduce defectos. Un estudio de 2026 sobre pull requests de proyectos abiertos no encuentra esa reducción | Alta | Párrafo reescrito con los dos estudios disponibles y un criterio práctico: medir en la propia organización | Resuelta en 0.3.0 |
+
+## Cobertura del modelo
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-04 | Ni los arquetipos ni el método se han validado en un caso real | Alta | Plan V1–V6 del [banco de pruebas](banco-pruebas.md). Empezar por V6, que no necesita modelos, y por V2 en este mismo repositorio | Pendiente |
+| RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6: clasificar 100 casos publicados | Parcial: falta ejecutar V6 |
+| RC-06 | Faltaban patrones presentes en otros catálogos: deliberación en grupo o debate, orquestación jerárquica, plan explícito revisable (libro de tareas) y la diferencia entre agentes como herramientas y traspaso | Media | P9 · Deliberación en grupo; variantes de P5; tabla de correspondencias | Resuelta en 0.3.0 |
+| RC-07 | Faltaban arquetipos para dos usos frecuentes: asistente conversacional y análisis exploratorio de datos | Media | Fichas A11 y A10 | Parcial: faltan sus documentos desarrollados y un caso aplicado de cada uno |
+| RC-08 | La lista de arquetipos mezclaba funciones (A1–A6), dominios (A7, A9) y un control (A8) | Media | Grupos básicos y compuestos de dominio; A8 pasa a componente «pasarela de control» y su código queda reservado | Resuelta en 0.3.0 |
+| RC-09 | La relación entre comprobación disponible y autonomía, la idea más útil de los arquetipos, solo aparecía en una nota de A9 | Media | Sección «Comprobación y autonomía», niveles N0–N3 generales y campos «Comprobación» y «Autonomía máxima» en cada ficha | Resuelta en 0.3.0 |
+| RC-10 | Las fichas de arquetipo no decían cuándo no usarlos y no había ayuda para elegir uno | Media | Campo «Cuándo no» y tabla «¿qué produce el flujo?» | Resuelta en 0.3.0 |
+| RC-19 | La guía central era delgada frente a sus anexos: método de siete líneas, sin ejemplo de principio a fin, seis antipatrones | Media | Antipatrones de diseño, seguridad, coste y operación. El método enlaza con la elección de arquetipo y la autonomía | Parcial: falta el ejemplo completo del método |
+| RC-20 | La página de seguridad no trataba la comunicación entre agentes (ASI07), aunque P8 la introduce | Media | Control «Comunicación entre agentes» y antipatrón de permisos heredados | Resuelta en 0.3.0 |
+
+## Coherencia interna
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-11 | A7 no tenía ficha en la página de arquetipos y A8 aparecía entre A6 y A9 | Baja | Ficha de A7 y orden por grupos | Resuelta en 0.3.0 |
+| RC-12 | Los parámetros de todos los arquetipos se mostraban como un único bloque de código con comillas invertidas visibles | Media | Parámetros separados por « · » y comprobación que detecta código en línea pegado | Resuelta en 0.3.0 |
+| RC-13 | M1 y H2 nombraban productos sin marcarlos como volátiles, contra la norma del propio repositorio | Baja | Descripciones genéricas | Resuelta en 0.3.0 |
+| RC-14 | Casi ningún documento de la guía, las aplicaciones o las plantillas tenía tabla de revisión, y el script no lo detectaba | Media | Tabla en todos los documentos de `docs/` y en la hoja de ruta; comprobación en todo `docs/` | Resuelta en 0.3.0 |
+| RC-15 | Los perfiles no tenían la «misma estructura de diez secciones»: el de la AGE tenía once y los títulos variaban | Media | Diez secciones comunes con el mismo inicio de título; plantilla de perfil y comprobación | Resuelta en 0.3.0 |
+| RC-21 | Afirmaciones discutibles: A9 como «único» arquetipo con verificación (A5 también la tiene) y «P7 si no hay API» en A6 (sin API se usa H4) | Baja | Corregidas | Resuelta en 0.3.0 |
+| RC-28 | El script solo comprobaba los códigos A y N, no las anclas de los enlaces ni la estructura de las fichas, y no tenía pruebas | Media | Todas las familias de códigos, anclas, campos de fichas, perfiles, fuentes y pruebas automáticas en `tools/test_comprobar.py` | Resuelta en 0.3.0 |
+
+## Mantenimiento y método
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-16 | La reorganización del 11 de diciembre (P8, página 09, aplicaciones) se publicó sin entrada en el CHANGELOG, y la hoja de ruta decía «versión 0.1.x» cuando la última era la 0.2.2 | Alta | Entrada 0.2.3 reconstruida a partir del historial; la versión deja de figurar fuera del CHANGELOG | Resuelta en 0.3.0 |
+| RC-17 | No había ningún mecanismo que impidiera desalinear el CHANGELOG y el contenido | Alta | Sección «Sin publicar», anotación en la misma pull request y comprobaciones: con `--base`, cambio de contenido sin entrada o documento sin fecha actualizada hacen fallar el CI; sin `--base`, una fecha de revisión posterior a la última versión sin entradas pendientes también falla | Resuelta en 0.3.0 |
+| RC-18 | No había normas ni plantillas de autoría, y la estructura de los documentos variaba | Media | [`CONTRIBUTING.md`](../../CONTRIBUTING.md), plantillas en `tools/plantillas/` y plantilla de pull request | Resuelta en 0.3.0 |
+| RC-22 | El bloque `policies` de `opencode.jsonc` usa una forma (`tool.use`, `read:*.env`) que no aparece en la documentación pública consultada, que muestra políticas con permisos anidados o `experimental.policies` con `provider.use`. Si no carga, los «nunca» no se aplican | Media | Verificar con `opencode debug config` e intentar leer un `.env` en una sesión de prueba; corregir la forma si no bloquea. No se ha cambiado sin verificarlo | Pendiente |
+| RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Decisión del autor: retirar esas menciones o aceptarlas como públicas | Pendiente |
+| RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Separar lo volátil en anexos fechados y dejar estable el cuerpo | Pendiente |
+| RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Glosario mínimo en `CONTRIBUTING.md`; P8 pasa a «Traspaso entre pares» | Parcial: falta revisar el resto de documentos |
+| RC-26 | La hoja de ruta cita una carpeta `docs/decisiones/` que no existe | Baja | Crearla junto con la plantilla de registro de decisiones | Pendiente (en la hoja de ruta) |
+| RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |
+
+## Fuentes
+
+- Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024.
+- Simon Willison, [*The lethal trifecta for AI agents*](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), junio de 2025.
+- OpenCode, [documentación de permisos](https://opencode.ai/docs/permissions/) y [de políticas](https://opencode.ai/docs/policies/), consultadas en diciembre de 2026.
+- [*Specification Artifacts in Open-Source Pull Request Workflows Do Not Reduce Defects*](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.84), ESEM 2026.
+- Las fuentes de cada catálogo comparado están en la [página de correspondencias](../guia/13-otros-catalogos.md#fuentes).
