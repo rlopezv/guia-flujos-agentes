@@ -70,7 +70,7 @@ En flujos con agentes el riesgo crece: el contexto se llena solo con **resultado
 
 - **Arquetipo:** compuesto en línea **A5 (transformación)** + **A4 (conformidad con política)**, ejecutado como **O2 (hook)** en cada salida.
 - **Componente «pasarela de control»** (interceptar → inspeccionar → transformar o bloquear → dejar pasar → restaurar → registrar), descrito en la [biblioteca de componentes](../guia/07-arquetipos.md#pasarela-de-control). Hasta la versión 0.2 figuraba como arquetipo candidato A8; se retiró porque es un control que se coloca en el camino de cualquier flujo, no un proceso con resultado propio.
-- **Patrón principal:** P2 encadenamiento determinista. Ningún paso lo decide el modelo público.
+- **Patrón principal:** P2 fijo y determinista. Ningún paso lo decide el modelo público.
 - **Por qué no uno más simple:** solo expresiones regulares no detectan nombres, direcciones ni cuasi-identificadores. **Por qué no un agente:** hace falta determinismo, auditabilidad y latencia baja; un agente que decide qué ocultar es imposible de certificar.
 
 ### Parámetros (máx. ~10)
@@ -225,3 +225,7 @@ La matriz de herramientas y canales consultada en diciembre de 2026 está en el 
 - [Estudio sobre evaluación de anonimizadores NER frente a LLM](https://arxiv.org/pdf/2602.12806).
 
 Las fuentes de las opciones técnicas fechadas están en el [anexo de implementación](anexos/implementacion.md#fuentes).
+
+---
+
+[← Catálogo de casos de uso](../guia/04-casos-de-uso.md) · [Mapa de casos aplicados](../aplicaciones/README.md) · [A4 · Revisión y conformidad](../guia/07-arquetipos.md#a4--revisión-y-conformidad) · [A5 · Transformación de datos](../guia/07-arquetipos.md#a5--transformación-de-datos)

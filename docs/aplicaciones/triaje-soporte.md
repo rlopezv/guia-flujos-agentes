@@ -23,7 +23,7 @@ flowchart LR
 | Decisión | Diseño |
 |---|---|
 | Resultado | Solicitud clasificada, priorizada y asignada; borrador si procede |
-| Arquetipo y patrón | A1 · Triaje; P3 · Enrutamiento + P2 por ruta |
+| Arquetipo y patrón | A1 · Triaje; P3 · *Routing* + P2 por ruta |
 | Control | Escalado de urgencias y casos ambiguos; aprobación humana de toda respuesta |
 | Evaluación inicial | 30 solicitudes sintéticas; ≥ 90 % de clasificación correcta y 100 % de urgencias detectadas |
 | Autonomía | N1 en piloto; N2 para clasificar y asignar solo al superar umbrales |
@@ -32,7 +32,7 @@ flowchart LR
 
 1. **Define el resultado.** Cada mensaje debe quedar clasificado, priorizado y asignado a una ruta; las respuestas propuestas son borradores, no se envían automáticamente.
 2. **Mapea el proceso actual.** Una persona lee la solicitud, decide de qué tipo es, comprueba si urge, la asigna y redacta una respuesta.
-3. **Elige arquetipo y patrón.** El flujo produce una decisión por entrada: encaja con **A1 · Triaje**. Las categorías son conocidas, por lo que se usa **P3 · Enrutamiento**, seguido de una secuencia corta **P2** en cada ruta. No hace falta un agente autónomo.
+3. **Elige arquetipo y patrón.** El flujo produce una decisión por entrada: encaja con **A1 · Triaje**. Las categorías son conocidas, por lo que se usa **P3 · *Routing***, seguido de una secuencia corta **P2 · *Prompt chaining*** en cada ruta. No hace falta un agente autónomo.
 4. **Asigna capacidades.** Un modelo clasifica con una taxonomía y ejemplos; la ruta consulta solo la documentación necesaria y genera un borrador con plantilla.
 5. **Diseña controles.** La salida tiene un esquema fijo. Si la categoría no está clara o parece urgente, se escala. Una persona revisa cada borrador antes de enviarlo.
 6. **Prepara evaluación.** Se proponen 60 solicitudes sintéticas etiquetadas, con al menos 20 urgentes y casos ambiguos y fuera de categoría. Las urgencias se sobrerrepresentan a propósito: con pocos ejemplos, «ninguna urgencia sin escalar» no demuestra casi nada.
@@ -104,4 +104,4 @@ flowchart LR
 
 ---
 
-[← Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md) · [Ficha de anonimización](../fichas/anonimizacion.md)
+[← Catálogo de casos de uso](../guia/04-casos-de-uso.md) · [Mapa de casos aplicados](README.md) · [Ficha de anonimización](../fichas/anonimizacion.md)

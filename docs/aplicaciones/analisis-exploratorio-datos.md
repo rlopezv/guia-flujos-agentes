@@ -135,4 +135,4 @@ No se usan fuentes externas. El escenario, los datos y las cifras son sintético
 
 ---
 
-[← Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md) · [Asistente conversacional (A11) →](asistente-conversacional.md)
+[← Catálogo de casos de uso](../guia/04-casos-de-uso.md) · [Mapa de casos aplicados](README.md) · [Asistente conversacional (A11) →](asistente-conversacional.md)

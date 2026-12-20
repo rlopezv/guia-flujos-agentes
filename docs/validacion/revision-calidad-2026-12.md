@@ -13,8 +13,8 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 0 | 10 | 3 | 13 |
-| Parcial | 1 | 0 | 1 | 2 |
+| Resuelta después de 0.3.0 | 0 | 10 | 4 | 14 |
+| Parcial | 1 | 0 | 0 | 1 |
 | Pendiente | 1 | 0 | 2 | 3 |
 | **Total** | **7** | **20** | **9** | **36** |
 
@@ -62,7 +62,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-22 | El bloque `policies` de `opencode.jsonc` usa una forma (`tool.use`, `read:*.env`) que no aparece en la documentación pública consultada, que muestra políticas con permisos anidados o `experimental.policies` con `provider.use`. Si no carga, los «nunca» no se aplican | Media | Sintaxis confirmada en la documentación de OpenCode V2; `debug config` carga las políticas y las pruebas con `.env` ficticio y `git push --force` (también con la opción tras otros argumentos) quedan bloqueadas | Resuelta después de 0.3.0 |
 | RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Retiradas de la hoja de ruta las menciones al estado privado y los nombres de ramas internas; se conserva el trabajo técnico pendiente | Resuelta después de 0.3.0 |
 | RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Opciones de implementación y detalles de configuración trasladados a anexos con nombres estables y fecha de consulta interna; los documentos principales conservan el diseño y los criterios estables | Resuelta después de 0.3.0 |
-| RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Glosario mínimo en `CONTRIBUTING.md`; P8 pasa a «Traspaso entre pares» | Parcial: falta revisar el resto de documentos |
+| RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Norma y glosario revisados; los términos técnicos más asentados se mantienen en inglés, con equivalencia orientativa solo en el glosario. Usos coherentes en las fichas y la guía | Resuelta después de 0.3.0 |
 | RC-26 | La hoja de ruta cita una carpeta `docs/decisiones/` que no existe | Baja | Crearla junto con la plantilla de registro de decisiones | Pendiente (en la hoja de ruta) |
 | RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |
 

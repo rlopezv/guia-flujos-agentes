@@ -37,7 +37,7 @@ La posición es orientativa: el mismo caso se mueve en el diagrama según cómo 
 | **Triaje de incidencias** | `P3` `P2` | `O3` `H2` `M1` pequeño `G3` | Alto volumen y decisiones simples: clasificar, priorizar, asignar. Ver el [ejemplo aplicado](../aplicaciones/triaje-soporte.md). |
 | **Informe de investigación** | `P5` | `O1` `H1` búsqueda web `C2` `P6` | No se sabe cuántas fuentes hacen falta; subagentes en paralelo y verificación final de datos. |
 | **Revisión de contratos** | `P4` `P6` | `S1` política legal `S2` `O4` | Revisiones independientes por área, contrastadas con la política interna; firma humana. |
-| **Contenido de marketing** | `P2` `P6` | `S1` guía de marca `S3` `O4` | Etapas conocidas (brief, borrador, revisión) y criterios de marca evaluables. |
+| **Contenido de marketing** | `P2` `P6` | `S1` guía de marca `S3` `O4` | Etapas conocidas (*brief*, borrador, revisión) y criterios de marca evaluables. |
 | **Análisis de datos ad hoc** | `P7` | `H3` `H2` `G1` solo lectura | Preguntas abiertas que requieren explorar; el código garantiza cálculos exactos. Arquetipo A10. |
 | **Informe semanal recurrente** | `P2` | `O3` `S1` `H3` `G3` | Mismo procedimiento cada semana: ideal para una skill disparada por calendario. |
 | **Asistente interno de RR. HH.** | `P1` | `S2` `C3` `G1` | Preguntas acotadas sobre políticas; una llamada con buena recuperación basta. Arquetipo A11. |
@@ -47,7 +47,8 @@ La posición es orientativa: el mismo caso se mueve en el diagrama según cómo 
 | **Diagnóstico técnico con transferencia entre especialidades** | `P8` | `C2` `G2` `O4` | Cada especialista pasa contexto y control al siguiente según los hallazgos; no hay un supervisor que planifique todas las subtareas. |
 
 Los desarrollos de arquetipos y los ejemplos completos están reunidos en
-[Aplicaciones y casos](../aplicaciones/README.md).
+[Casos de uso aplicados](../aplicaciones/README.md), con un mapa que distingue
+los casos de referencia de los que ya tienen desarrollo.
 
 ---
 

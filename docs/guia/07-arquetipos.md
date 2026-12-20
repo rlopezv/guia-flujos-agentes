@@ -18,6 +18,9 @@ Los controles que se colocan en el camino de cualquier flujo, como la pasarela d
 
 Notación: `S1[política]` significa "el elemento S1, rellenado con la política del caso concreto".
 
+Consulta el [mapa de casos de uso aplicados](../aplicaciones/README.md) para
+pasar de cada arquetipo a un caso desarrollado o ver qué ejemplos faltan.
+
 | Nivel | Qué se generaliza | Qué cambia en cada caso |
 |---|---|---|
 | **Patrón** | La forma del flujo (P1–P9) | Todo lo demás |
@@ -94,6 +97,8 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Cuándo no:** Documentos únicos sin estructura que se repita. Textos cuyo valor es el criterio de quien los firma: ahí basta con asistencia puntual (P1).
 - **Instancias:** Informe mensual, propuesta comercial, acta de reunión, artículo de blog
 
+Caso de uso de referencia: [informe semanal recurrente](04-casos-de-uso.md); aún no tiene desarrollo aplicado.
+
 ### A3 · Investigación y síntesis
 
 - **Señal:** Una pregunta abierta que exige consultar fuentes que no se conocen de antemano.
@@ -105,6 +110,8 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Métrica:** Afirmaciones con fuente verificada · cobertura frente a revisión experta
 - **Cuándo no:** La respuesta está en una fuente conocida (basta P1 con S2). La pregunta es sobre datos propios (A10). El contenido que se lee es hostil y el flujo tiene acceso a datos valiosos: ver [seguridad](10-seguridad.md).
 - **Instancias:** Análisis de competidores, vigilancia normativa, due diligence, estado del arte
+
+Caso de uso de referencia: [informe de investigación](04-casos-de-uso.md); aún no tiene desarrollo aplicado.
 
 ### A10 · Análisis exploratorio de datos
 
@@ -128,11 +135,13 @@ Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplica
 - **Secuencia:** Recibir → Dividir por áreas → Revisar contra política → Informe de hallazgos → Decisión humana
 - **Fórmula:** P4[por área] + S1[política] + S2[normativa] + P6[consolidación] + O4[decisión]. Si las áreas deben acordar un criterio común, P9 en lugar de P4.
 - **Parámetros:** `tipo de documento` · `áreas` · `política aplicable` · `niveles de severidad` · `umbral de decisión`
-- **Comprobación:** Por rúbrica: hallazgos contra la norma, con una muestra revisada por una persona experta para medir el recall.
+- **Comprobación:** Por rúbrica: hallazgos contra la norma, con una muestra revisada por una persona experta para medir el *recall*.
 - **Autonomía máxima:** N2 para informar; la decisión es humana.
-- **Métrica:** Hallazgos detectados frente a experto (recall) · falsos positivos
+- **Métrica:** *Recall* frente a revisión experta · falsos positivos
 - **Cuándo no:** Normas ambiguas sin criterio que se pueda aplicar caso por caso. Decisiones con efectos jurídicos sobre personas: el flujo prepara, decide una persona (ver [marco legal](11-marco-legal.md)).
 - **Instancias:** Contratos, facturas, auditoría de gastos, revisión de código, accesibilidad
+
+Caso aplicado en composición con A5: [ficha de anonimización](../fichas/anonimizacion.md).
 
 ### A5 · Transformación de datos
 
@@ -146,6 +155,8 @@ Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplica
 - **Cuándo no:** Basta con reglas deterministas: un proceso ETL sin modelo es más barato y fiable. El modelo se reserva para lo no estructurado (texto libre, documentos escaneados).
 - **Instancias:** Conciliación bancaria, migración de CRM, cuadro de mando, consolidación de Excel
 
+Caso aplicado en composición con A4: [ficha de anonimización](../fichas/anonimizacion.md).
+
 ### A6 · Ejecución operativa
 
 - **Señal:** Un evento obliga a realizar acciones en varios sistemas.
@@ -157,6 +168,8 @@ Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplica
 - **Métrica:** Tareas completadas sin intervención · errores por acción
 - **Cuándo no:** Una integración determinista sin modelo ya resuelve el proceso. Acciones irreversibles sin forma de confirmar el resultado.
 - **Instancias:** Alta de empleado, gestión de pedidos, reservas, cierre de cuentas
+
+Caso de uso de referencia: [gestión de facturas de proveedores](04-casos-de-uso.md); aún no tiene desarrollo aplicado.
 
 ### A11 · Asistente conversacional
 
@@ -288,8 +301,8 @@ Hasta la versión 0.2 figuraba como arquetipo candidato **A8**. Se retiró como 
 - **Secuencia:** Interceptar → Inspeccionar → Transformar o bloquear → Dejar pasar → Restaurar → Registrar
 - **Fórmula:** P2 + O2[pasarela] + H3[detectores] + S1[política] + C2[estado de sesión] + G1[salida solo por la pasarela] + G3
 - **Parámetros:** `destinos` · `puntos de inserción` · `categorías y acción` · `umbral de bloqueo` · `retención`
-- **Métrica:** Recall por categoría · utilidad de la respuesta · latencia añadida
-- **Instancias:** Seudonimización de consultas a modelos públicos ([ficha de anonimización](../fichas/anonimizacion.md)). Candidatas: filtro de inyección de instrucciones en las entradas, control de acciones irreversibles en las salidas de herramientas.
+- **Métrica:** *Recall* por categoría · utilidad de la respuesta · latencia añadida
+- **Instancias:** Seudonimización de consultas a modelos públicos ([ficha de anonimización](../fichas/anonimizacion.md)). Candidatas: filtro de *prompt injection* en las entradas, control de acciones irreversibles en las salidas de herramientas.
 
 ## Composición de arquetipos
 

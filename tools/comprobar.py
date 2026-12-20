@@ -173,7 +173,7 @@ class Comprobador:
         ruta = self.raiz / "docs/index.md"
         texto = ruta.read_text(encoding="utf-8")
         for n in CODIGOS["P"]:
-            if not re.search(rf"\bP{n} [A-ZÁÉÍÓÚ]", texto):
+            if not re.search(rf"\bP{n} \*?[A-ZÁÉÍÓÚ]", texto):
                 self.error(ruta, f"el patrón P{n} no figura en la tabla de códigos")
         for n in CODIGOS["A"]:
             if n not in ARQUETIPOS_RESERVADOS and not re.search(rf"^\| A{n} \|", texto, re.M):

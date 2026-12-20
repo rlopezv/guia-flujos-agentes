@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 20 de diciembre de 2026 | marzo de 2027 | Clasificación de riesgos de OWASP (edición 2026) | Estable |
 
-Un agente no solo responde: lee contenido y actúa con herramientas. Si el contenido que lee contiene instrucciones, el agente puede seguirlas como si fueran del usuario. Es la **inyección de instrucciones**, y en el desarrollo agéntico es el riesgo principal, porque el agente lee constantemente contenido que no ha escrito nadie de confianza.
+Un agente no solo responde: lee contenido y actúa con herramientas. Si el contenido que lee contiene instrucciones, el agente puede seguirlas como si fueran del usuario. Es *prompt injection*, y en el desarrollo agéntico es el riesgo principal, porque el agente lee constantemente contenido que no ha escrito nadie de confianza.
 
 Referencia de partida: el [*OWASP Top 10 for Agentic Applications 2026*](https://genai.owasp.org/top-10-for-agentic-applications-2026/), publicado en diciembre de 2025. Sus riesgos más relevantes aquí son el secuestro del objetivo del agente (ASI01), el mal uso de herramientas (ASI02), el abuso de identidad y privilegios (ASI03), la cadena de suministro de agentes (ASI04), la ejecución inesperada de código (ASI05), el envenenamiento de memoria y contexto (ASI06), la comunicación insegura entre agentes (ASI07) y la confianza excesiva de las personas en el agente (ASI09).
 
@@ -36,7 +36,7 @@ Referencia de partida: el [*OWASP Top 10 for Agentic Applications 2026*](https:/
 | **Pipeline** | Nunca ejecutar un agente con secretos o permisos de escritura sobre contribuciones externas no revisadas | `O3` `G1` |
 | **Revisión del resultado, no del relato** | La persona revisa el diff y las pruebas, no la explicación del agente. Una explicación convincente no prueba nada | `O4` |
 | **Límites y trazas** | Límite de pasos y de presupuesto; registro de qué herramientas se llamaron y con qué argumentos | `G3` `G4` |
-| **Comunicación entre agentes** | En P5, P8 y P9, tratar lo que llega de otro agente como contenido no confiable si ese agente leyó algo no confiable. Paquetes de traspaso con estructura fija, destinos permitidos y sin permisos heredados: el agente que recibe el caso no gana los permisos del que lo envía | `G1` `O2` |
+| **Comunicación entre agentes** | En P5, P8 y P9, tratar lo que llega de otro agente como contenido no confiable si ese agente leyó algo no confiable. Paquetes de *handoff* con estructura fija, destinos permitidos y sin permisos heredados: el agente que recibe el caso no gana los permisos del que lo envía | `G1` `O2` |
 
 Estos controles se combinan con la higiene del entorno y las medidas de seudonimización descritas en la [ficha de anonimización](../fichas/anonimizacion.md): lo que no está en el espacio de trabajo no se puede filtrar, aunque el agente obedezca una instrucción maliciosa.
 

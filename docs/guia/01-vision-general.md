@@ -27,7 +27,7 @@ flowchart LR
   end
   A --> HU["Revisión humana(O4)"]
   HU --> R["Resultado"]
-  G["Gobernanza: permisos, evals, trazas(G1–G4)"] -.supervisa.-> A
+  G["Gobernanza: permisos, *evals*, trazas(G1–G4)"] -.supervisa.-> A
 ```
 
 ## Del proceso al flujo
@@ -50,7 +50,8 @@ El recorrido detallado está en el [método](05-metodo.md). El [ejemplo completo
 | Decidir qué tipo de flujo construir | [Casos de uso](04-casos-de-uso.md) y [arquetipos](07-arquetipos.md) |
 | Diseñar los pasos y documentar decisiones | [Método](05-metodo.md), [elección del patrón](06-elegir-patron.md) y [plantilla](08-plantilla.md) |
 | Evitar riesgos de seguridad, operación o coste | [Retos](09-retos-llm.md), [seguridad](10-seguridad.md), [marco legal](11-marco-legal.md), [antipatrones](12-antipatrones.md) y [costes](14-costes.md) |
-| Adaptar o implantar un flujo | [Aplicaciones](../aplicaciones/README.md), [perfiles](../perfiles/personal.md) y [ejemplo con OpenCode](../ejemplos/opencode/marco.md) |
+| Ver ejemplos desarrollados por arquetipo | [Mapa de casos de uso aplicados](../aplicaciones/README.md) |
+| Adaptar o implantar un flujo | [Perfiles](../perfiles/personal.md) y [ejemplo con OpenCode](../ejemplos/opencode/marco.md) |
 | Saber si el marco funciona | [Banco de pruebas y plan de validación](../validacion/banco-pruebas.md) |
 
 ## Tres niveles de decisión

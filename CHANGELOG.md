@@ -12,6 +12,9 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 
 ### Cambiado
 
+- «Casos de uso aplicados» sustituye el índice general de aplicaciones y ofrece un mapa A1–A11 con enlaces desde las fichas y los casos relacionados.
+- La portada añade un mapa navegable de arquetipos y casos aplicados.
+- **RC-25:** la norma de estilo prioriza el término técnico más asentado en la comunidad, aunque sea inglés; las traducciones orientativas quedan en el glosario. Se armonizan *handoff*, *workflow*, *evals*, *prompt chaining*, *routing* y *prompt injection*.
 - Recuperado el diagrama Mermaid y la tabla resumen del caso de triaje. Los anexos volátiles usan nombres estables; su fecha de consulta y el aviso de vigencia quedan dentro de cada documento.
 - **RC-31:** el marco con OpenCode recupera todo el diseño estable (agentes y comandos, flujo, roles de modelo, banco, degradación, tipos de acceso, distribución, pipeline, gobernanza, adopción e información para implantar). El anexo queda solo con lo que depende de la versión de OpenCode, en apartados con el mismo nombre que el marco.
 - **RC-32:** la evaluación del triaje pasa a 60 casos con al menos 20 urgentes, con lectura del resultado mediante intervalos. El método advierte del margen de error con pocos casos.

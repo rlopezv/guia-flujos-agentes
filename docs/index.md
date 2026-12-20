@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 20 de diciembre de 2026 | marzo de 2027 | Normas, servicios, productos y versiones, marcados con *[Volátil]* en cada documento. Se revisan cada trimestre | Los arquetipos y el método **no se han validado todavía en un caso real completo**. El plan está en el [banco de pruebas](validacion/banco-pruebas.md) |
 
-Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de los elementos que los componen, patrones de arquitectura, arquetipos reutilizables, un método de diseño y plantillas. Incluye aplicaciones a distintos arquetipos y una ficha completa de anonimización, además de perfiles de ejemplo para distintos contextos.
+Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de los elementos que los componen, patrones de arquitectura, arquetipos reutilizables, un método de diseño y plantillas. Incluye un mapa de casos de uso aplicados, una ficha completa de anonimización y perfiles de ejemplo para distintos contextos.
 
 > [!WARNING]
 > **Trabajo personal.** Este repositorio se ha elaborado a título personal, fuera del ejercicio de cualquier función pública y sin medios de ninguna organización. Se basa solo en información pública. No representa la posición de ningún organismo ni empresa. Se ha elaborado con asistencia de IA y lo ha revisado el autor. Nada de lo que contiene es asesoramiento jurídico.
@@ -16,7 +16,7 @@ La versión vigente y la lista de cambios están en el fichero `CHANGELOG.md` de
 | Parte | Para quién | Qué contiene |
 |---|---|---|
 | [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, antipatrones, correspondencia con otros catálogos y costes |
-| [Aplicaciones y casos](aplicaciones/README.md) | Quien busca una aplicación concreta | Desarrollo agéntico (A9), migración asistida (A7), análisis exploratorio de datos (A10), asistente conversacional (A11) y ejemplo completo del método con triaje (A1) |
+| [Casos de uso aplicados](aplicaciones/README.md) | Quien busca un ejemplo desarrollado | Mapa entre arquetipos A1–A11, casos de referencia y desarrollos disponibles |
 | [Perfiles de organización](perfiles/personal.md) | Quien adapta el marco a un contexto | Tres perfiles de ejemplo con la misma estructura: [personal](perfiles/personal.md), [empresa privada](perfiles/empresa.md) y [Administración General del Estado](perfiles/age.md) |
 | [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos y [anexo de implementación](fichas/anexos/implementacion.md) |
 | [Ejemplo con OpenCode](ejemplos/opencode/marco.md) | Quien implanta | Marco común de desarrollo agéntico y [anexo de configuración](ejemplos/opencode/anexos/marco-opencode.md), más su [guía de uso](ejemplos/opencode/guia-uso.md) |
@@ -34,25 +34,25 @@ La versión vigente y la lista de cambios están en el fichero `CHANGELOG.md` de
 | H | Capacidades | H1 Herramientas · H2 Conectores MCP · H3 Ejecución de código · H4 Navegador / uso del ordenador |
 | S | Conocimiento | S1 Skills · S2 Recuperación documental · S3 Ejemplos y plantillas |
 | C | Contexto y memoria | C1 Ventana de contexto · C2 Memoria de trabajo · C3 Memoria persistente · C4 Compactación |
-| P | Patrones | P1 Llamada aumentada · P2 Encadenamiento · P3 Enrutamiento · P4 Paralelización · P5 Orquestador–trabajadores · P6 Evaluador–optimizador · P7 Agente autónomo · P8 Traspaso entre pares · P9 Deliberación en grupo |
+| P | Patrones | P1 Llamada aumentada · P2 *Prompt chaining* · P3 *Routing* · P4 Paralelización · P5 Orquestador–trabajadores · P6 Evaluador–optimizador · P7 Agente autónomo · P8 *Handoff* entre pares · P9 Deliberación en grupo |
 | O | Orquestación | O1 Subagentes · O2 Hooks · O3 Disparadores · O4 Intervención humana |
-| G | Gobernanza | G1 Permisos · G2 Evaluaciones · G3 Observabilidad · G4 Coste y latencia |
+| G | Gobernanza | G1 Permisos · G2 *Evals* · G3 Observabilidad · G4 Coste y latencia |
 
-**Arquetipos**
+**Arquetipos y casos aplicados** · Los enlaces llevan al ejemplo disponible; los huecos están detallados en el [mapa de casos de uso aplicados](aplicaciones/README.md).
 
-| Código | Grupo | Nombre | Qué produce |
-|---|---|---|---|
-| A1 | Básico | Triaje | Una decisión sobre cada entrada: categoría, prioridad, destino |
-| A2 | Básico | Producción documental | Un documento de estructura conocida, revisado contra una rúbrica |
-| A3 | Básico | Investigación y síntesis | Una respuesta documentada a una pregunta abierta |
-| A4 | Básico | Revisión y conformidad | Un juicio sobre un entregable frente a una política o norma |
-| A5 | Básico | Transformación de datos | Datos limpios y validados en otro formato o destino |
-| A6 | Básico | Ejecución operativa | Acciones en varios sistemas ante un evento |
-| A7 | Compuesto de dominio | Migración asistida | Muchas unidades llevadas a un destino conocido con un catálogo de patrones |
-| (A8) | Reservado | — | Retirado como arquetipo en 0.3.0: ahora es el componente «pasarela de control». El código no se reutiliza |
-| A9 | Compuesto de dominio | Desarrollo agéntico | Cambios de código comprobados con tests, compilación y linter |
-| A10 | Básico | Análisis exploratorio de datos | Una respuesta calculada y reproducible a una pregunta sobre datos |
-| A11 | Básico | Asistente conversacional | Una conversación útil con una persona, con escalado cuando hace falta |
+| Código | Grupo | Arquetipo | Qué produce | Caso aplicado |
+|---|---|---|---|---|
+| A1 | Básico | [Triaje](guia/07-arquetipos.md#a1--triaje) | Una decisión sobre cada entrada: categoría, prioridad, destino | [Triaje de soporte](aplicaciones/triaje-soporte.md) |
+| A2 | Básico | [Producción documental](guia/07-arquetipos.md#a2--producción-documental) | Un documento de estructura conocida, revisado contra una rúbrica | Pendiente; consultar el [mapa](aplicaciones/README.md) |
+| A3 | Básico | [Investigación y síntesis](guia/07-arquetipos.md#a3--investigación-y-síntesis) | Una respuesta documentada a una pregunta abierta | Pendiente; consultar el [mapa](aplicaciones/README.md) |
+| A4 | Básico | [Revisión y conformidad](guia/07-arquetipos.md#a4--revisión-y-conformidad) | Un juicio sobre un entregable frente a una política o norma | [Ficha de anonimización](fichas/anonimizacion.md), con A5 |
+| A5 | Básico | [Transformación de datos](guia/07-arquetipos.md#a5--transformación-de-datos) | Datos limpios y validados en otro formato o destino | [Ficha de anonimización](fichas/anonimizacion.md), con A4 |
+| A6 | Básico | [Ejecución operativa](guia/07-arquetipos.md#a6--ejecución-operativa) | Acciones en varios sistemas ante un evento | Pendiente; consultar el [mapa](aplicaciones/README.md) |
+| A7 | Compuesto de dominio | [Migración asistida](guia/07-arquetipos.md#a7--migración-asistida) | Muchas unidades llevadas a un destino conocido con un catálogo de patrones | [Migración asistida](aplicaciones/migracion-asistida.md) |
+| (A8) | Reservado | — | Retirado como arquetipo en 0.3.0: ahora es el componente «pasarela de control». El código no se reutiliza | — |
+| A9 | Compuesto de dominio | [Desarrollo agéntico](guia/07-arquetipos.md#a9--desarrollo-agéntico) | Cambios de código comprobados con tests, compilación y linter | [Desarrollo agéntico](aplicaciones/desarrollo-agentico.md) |
+| A10 | Básico | [Análisis exploratorio de datos](guia/07-arquetipos.md#a10--análisis-exploratorio-de-datos) | Una respuesta calculada y reproducible a una pregunta sobre datos | [Análisis exploratorio de datos](aplicaciones/analisis-exploratorio-datos.md) |
+| A11 | Básico | [Asistente conversacional](guia/07-arquetipos.md#a11--asistente-conversacional) | Una conversación útil con una persona, con escalado cuando hace falta | [Asistente conversacional](aplicaciones/asistente-conversacional.md) |
 
 **Niveles y modos (no confundir)**
 

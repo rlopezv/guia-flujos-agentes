@@ -18,12 +18,12 @@
 - **Autonomía sin comprobación.** Dar a un agente libertad para decidir el recorrido cuando nada le dice si va bien. El tipo de comprobación fija el techo de autonomía ([arquetipos](07-arquetipos.md#comprobación-y-autonomía)).
 - **Arquetipo forzado.** Encajar un proceso en un arquetipo que no produce lo que el proceso necesita. Si no encaja, diseña desde el patrón y anota el caso.
 - **Debate como adorno.** Usar P9 donde una votación independiente (P4) o un evaluador (P6) bastan: multiplica turnos y coste sin mejorar el resultado.
-- **Traspasos en círculo.** En P8, agentes que se devuelven el caso sin avanzar. Define destinos permitidos, un responsable actual y una condición de parada.
+- ***Handoffs* en círculo.** En P8, agentes que se devuelven el caso sin avanzar. Define destinos permitidos, un responsable actual y una condición de parada.
 
 ## Seguridad
 
 - **Confiar en el prompt como defensa.** Pedir al modelo que ignore instrucciones ocultas ayuda, pero no protege. Rompe la combinación peligrosa con permisos y canales de salida ([seguridad](10-seguridad.md)).
-- **Permisos heredados.** El agente que recibe un traspaso o un resultado de otro agente actúa con los permisos del más privilegiado.
+- **Permisos heredados.** El agente que recibe un *handoff* o un resultado de otro agente actúa con los permisos del más privilegiado.
 - **Revisar el relato.** Aprobar porque la explicación del agente convence, sin mirar el diff, los datos o las pruebas.
 
 ## Coste y operación

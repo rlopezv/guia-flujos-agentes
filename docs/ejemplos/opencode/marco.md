@@ -171,7 +171,7 @@ Para que la configuración distinga un acceso corporativo de uno personal al mis
 - En desarrollo no se seudonimizan los identificadores del código (rompe el trabajo). Se protegen los secretos, los datos de clientes en fixtures, logs y volcados, y los nombres de infraestructura interna.
 - **Higiene del entorno, el control que funciona con cualquier cuenta:** datos sintéticos en desarrollo, secretos en un almacén y no en ficheros, escaneo de secretos antes de cada commit. Lo que no está en el espacio de trabajo no se puede enviar.
 
-**Inyección de instrucciones.** Aplica la [seguridad de los agentes](../../guia/10-seguridad.md) de la guía: ningún agente combina en la misma sesión acceso al código, lectura de contenido no confiable y capacidad de comunicar hacia fuera. Los controles del marco son:
+***Prompt injection*.** Aplica la [seguridad de los agentes](../../guia/10-seguridad.md) de la guía: ningún agente combina en la misma sesión acceso al código, lectura de contenido no confiable y capacidad de comunicar hacia fuera. Los controles del marco son:
 
 - Canales de salida del agente que edita (web, descargas, `git push`) con aprobación.
 - Cuarentena del contenido no confiable en el agente `lector`.

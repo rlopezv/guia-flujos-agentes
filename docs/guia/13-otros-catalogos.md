@@ -7,7 +7,7 @@
 Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describen otros catálogos. Esta página relaciona cada código con los nombres que usan esos marcos, para quien llega con otro vocabulario y para reconocer el origen de cada idea.
 
 > [!NOTE]
-> Un mismo nombre puede significar cosas distintas según el catálogo. *Swarm* es un traspaso entre pares en LangGraph y una colaboración iterativa entre agentes en Google. *Handoff* incluye el enrutamiento en Microsoft. Por eso la guía usa códigos.
+> Un mismo nombre puede significar cosas distintas según el catálogo. *Swarm* se basa en *handoff* entre pares en LangGraph y en colaboración iterativa entre agentes en Google. En Microsoft, *handoff* incluye *routing*. Por eso la guía usa códigos.
 
 > [!NOTE]
 > *Building effective agents* lleva ahora una nota de Anthropic: buena parte de las herramientas que describe ha cambiado desde diciembre de 2024, y remite a su artículo sobre Claude Managed Agents y a la documentación de Managed Agents. Los patrones P1–P7 siguen siendo válidos como formas de flujo; lo que ha cambiado son las herramientas para construirlos.
@@ -17,13 +17,13 @@ Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describ
 | Guía | Anthropic | OpenAI | Microsoft | Google | LangGraph | Andrew Ng | Liu et al. |
 |---|---|---|---|---|---|---|---|
 | **P1** Llamada aumentada | *Augmented LLM* | Agente único | Llamada directa al modelo | *Single-agent system* | — | *Tool use* | RAG |
-| **P2** Encadenamiento | *Prompt chaining* | — | *Sequential* | *Sequential* | — | — | — |
-| **P3** Enrutamiento | *Routing* | — | Despachador determinista (contrapunto de *handoff*) | *Coordinator / dispatcher* | *Router* | — | — |
+| **P2** *Prompt chaining* | *Prompt chaining* | — | *Sequential* | *Sequential* | — | — | — |
+| **P3** *Routing* | *Routing* | — | Despachador determinista (contrapunto de *handoff*) | *Coordinator / dispatcher* | *Router* | — | — |
 | **P4** Paralelización | *Parallelization* (*sectioning*, *voting*) | — | *Concurrent* | *Parallel* | — | — | *Voting-based cooperation* |
 | **P5** Orquestador–trabajadores | *Orchestrator-workers* | *Manager* (agentes como herramientas) | *Magentic* (variante con libro de tareas) | *Coordinator*; *hierarchical task decomposition* (variante jerárquica) | *Supervisor*; *hierarchical* | *Planning*; *multi-agent collaboration* | *Role-based cooperation*; generadores de planes |
 | **P6** Evaluador–optimizador | *Evaluator-optimizer* | — | *Maker-checker* (variante de *group chat*) | *Review and critique*; *iterative refinement*; *loop* | — | *Reflection* | *Self-*, *cross-* y *human reflection* |
 | **P7** Agente autónomo | *Agents* | Agente único con bucle de ejecución | Agente único con herramientas | *Single-agent system*; *ReAct* | Agente ReAct | *Tool use* + *planning* | — |
-| **P8** Traspaso entre pares | — | Patrón descentralizado (*handoffs*) | *Handoff* | — | *Network*; *swarm* | *Multi-agent collaboration* | — |
+| **P8** *Handoff* entre pares | — | Patrón descentralizado (*handoffs*) | *Handoff* | — | *Network*; *swarm* | *Multi-agent collaboration* | — |
 | **P9** Deliberación en grupo | — | — | *Group chat* | *Swarm* | — | *Multi-agent collaboration* | *Debate-based cooperation* |
 
 ## Elementos
@@ -36,7 +36,7 @@ Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describ
 | **O3** Disparadores | Agentes ambientales: escuchan un flujo de eventos (LangChain) |
 | **O4** Intervención humana | *Human-in-the-loop* (Google); modos notificar, preguntar y revisar (LangChain); *human reflection* (Liu et al.) |
 | **G1**, **O2** Permisos y hooks | *Guardrails* (OpenAI); *multimodal guardrails* (Liu et al.) |
-| **G2** Evaluaciones | *Agent evaluator* (Liu et al.) |
+| **G2** *Evals* | *Agent evaluator* (Liu et al.) |
 
 ## Arquetipos
 

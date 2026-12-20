@@ -49,7 +49,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 **Prioridad baja**
 
 - [ ] Pasarela de control (componente): construir dos instancias más, filtro de inyección de instrucciones y control de acciones irreversibles.
-- [ ] Revisar los anglicismos que quedan con el glosario de [`CONTRIBUTING.md`](CONTRIBUTING.md#estilo) (RC-25).
+- [x] Revisar los anglicismos con la norma y el glosario de [`CONTRIBUTING.md`](CONTRIBUTING.md#estilo) (RC-25).
 - [ ] Posibles perfiles adicionales: sector regulado (banca, sanidad).
 
 ## 4. Publicación

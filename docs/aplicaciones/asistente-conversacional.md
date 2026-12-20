@@ -48,4 +48,4 @@ No se usan fuentes externas. El servicio, el procedimiento y la conversación so
 
 ---
 
-[← Análisis exploratorio de datos (A10)](analisis-exploratorio-datos.md) · [Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md)
+[← Análisis exploratorio de datos (A10)](analisis-exploratorio-datos.md) · [Mapa de casos aplicados](README.md) · [Catálogo de casos de uso](../guia/04-casos-de-uso.md)

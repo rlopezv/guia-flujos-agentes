@@ -97,4 +97,4 @@ Cada perfil completo: [personal](../perfiles/personal.md), [empresa privada](../
 
 ---
 
-[← Índice de aplicaciones](README.md) · [Guía principal](../guia/01-vision-general.md) · [Ejemplo con OpenCode](../ejemplos/opencode/marco.md)
+[← Catálogo de casos de uso](../guia/04-casos-de-uso.md) · [Mapa de casos aplicados](README.md) · [Ejemplo con OpenCode](../ejemplos/opencode/marco.md)

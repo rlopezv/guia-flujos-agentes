@@ -141,7 +141,7 @@ flowchart LR
   M --> R["Respuesta"]
 ```
 
-### P2 · Encadenamiento (prompt chaining)
+### P2 · *Prompt chaining*
 
 - **Qué es:** Secuencia fija de pasos; la salida de uno es la entrada del siguiente, con validaciones intermedias.
 - **Cuándo:** La tarea se descompone limpiamente en etapas conocidas.
@@ -155,7 +155,7 @@ flowchart LR
   C --> R["Resultado"]
 ```
 
-### P3 · Enrutamiento (routing)
+### P3 · *Routing*
 
 - **Qué es:** Un clasificador decide a qué flujo especializado va cada entrada.
 - **Cuándo:** Entradas de tipos distintos que se tratan de forma distinta.
@@ -237,18 +237,18 @@ flowchart LR
   A -->|Terminado| R["Resultado"]
 ```
 
-### P8 · Traspaso entre pares (*handoff*)
+### P8 · *Handoff* entre pares
 
 - **Qué es:** Agentes especialistas se transfieren directamente el control y un paquete explícito de contexto cuando el resultado de uno requiere la intervención de otro. No hay un supervisor central que planifique todas las subtareas.
-- **Contrato de traspaso:** objetivo y estado actual, decisiones y evidencias, restricciones, asuntos pendientes, siguiente acción y agente destinatario. Debe quedar en un contexto compartido o artefacto portable, no solo en el historial de una sesión.
+- **Contrato de *handoff*:** objetivo y estado actual, decisiones y evidencias, restricciones, asuntos pendientes, siguiente acción y agente destinatario. Debe quedar en un contexto compartido o artefacto portable, no solo en el historial de una sesión.
 - **Cuándo:** La siguiente especialidad depende de lo que se descubre durante el trabajo y cada agente puede decidir a quién pasar el caso dentro de unas rutas permitidas.
 - **Evitar:** Transferencias sin motivo, ciclos entre agentes o pérdida de decisiones y evidencias. Define destinos permitidos, responsable actual y condición de parada.
 - **Ejemplo:** Un agente de diagnóstico detecta que un fallo requiere revisar permisos y pasa el caso, con las pruebas y decisiones ya tomadas, a un agente especialista en seguridad.
-- **Métrica:** Transferencias útiles · trabajo repetido · traspasos fallidos por falta de contexto · tiempo y coste hasta resolver.
+- **Métrica:** *Handoffs* útiles · trabajo repetido · transferencias fallidas por falta de contexto · tiempo y coste hasta resolver.
 
 ```mermaid
 flowchart LR
-  A["Especialista A"] -->|Traspaso con contexto| B["Especialista B"]
+  A["Especialista A"] -->|Handoff con contexto| B["Especialista B"]
   B -->|Nuevo hallazgo| C["Especialista C"]
   B -->|Resuelto| R["Resultado"]
   C -->|Resuelto| R
@@ -315,10 +315,10 @@ flowchart LR
 
 - **Qué es:** Qué puede tocar el agente: herramientas permitidas, solo lectura o escritura, listas de dominios, límites de gasto.
 - **Cuándo:** Desde el primer día. Principio de mínimo privilegio.
-- **Evitar:** Dar permisos amplios "para probar" y olvidarlos. Ojo con instrucciones ocultas en contenido externo (prompt injection).
+- **Evitar:** Dar permisos amplios "para probar" y olvidarlos. Ojo con *prompt injection* en contenido externo.
 - **Ejemplo:** El agente de análisis lee la base de datos con un usuario sin permisos de escritura.
 
-### G2 · Evaluaciones (evals)
+### G2 · *Evals*
 
 - **Qué es:** Conjunto de casos reales con resultado esperado para medir la calidad de forma repetible.
 - **Cuándo:** Antes de cambiar prompts, modelos o herramientas, y para decidir si algo está listo.
@@ -344,7 +344,7 @@ flowchart LR
 
 - Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024. Origen de P1–P7.
 - OpenAI, [*A practical guide to building agents*](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), abril de 2025. Patrón gestor (agentes como herramientas) y traspaso descentralizado.
-- Microsoft, [*AI agent orchestration patterns*](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns). Traspaso, chat de grupo y orquestación con libro de tareas (*magentic*).
+- Microsoft, [*AI agent orchestration patterns*](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns). *Handoff*, chat de grupo y orquestación con libro de tareas (*magentic*).
 - Google Cloud, [*Choose a design pattern for your agentic AI system*](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system). Descomposición jerárquica y enjambre.
 - LangChain, [*Introducing ambient agents*](https://blog.langchain.com/introducing-ambient-agents), enero de 2025. Modos de intervención humana en agentes por eventos.
 

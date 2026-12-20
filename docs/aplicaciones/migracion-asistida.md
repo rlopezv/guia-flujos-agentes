@@ -211,4 +211,4 @@ modelo: <proveedor-onprem>/<modelo>
 ---
 
 <!-- navegación -->
-[← Desarrollo agéntico](desarrollo-agentico.md) · [Índice de aplicaciones](README.md) · [Plantilla de diseño de flujo](../guia/08-plantilla.md)
+[← Desarrollo agéntico](desarrollo-agentico.md) · [Mapa de casos aplicados](README.md) · [Catálogo de casos de uso](../guia/04-casos-de-uso.md) · [Plantilla de diseño de flujo](../guia/08-plantilla.md)

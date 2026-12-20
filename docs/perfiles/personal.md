@@ -79,7 +79,7 @@ Sin contratación formal. Antes de elegir, revisa: uso para entrenamiento, reten
 
 ## 8. Código generado y seguridad: el riesgo está en tu equipo
 
-En un equipo personal, un agente con acceso amplio puede llegar a tus claves SSH, tokens de GitHub, correo, gestor de contraseñas o cookies del navegador. La inyección de instrucciones no distingue entre equipos personales y corporativos.
+En un equipo personal, un agente con acceso amplio puede llegar a tus claves SSH, tokens de GitHub, correo, gestor de contraseñas o cookies del navegador. *Prompt injection* no distingue entre equipos personales y corporativos.
 
 - Trabaja en un **contenedor o entorno de desarrollo desechable** para tareas autónomas (N2 o más).
 - **Tokens con alcance mínimo y caducidad** para lo que use el agente (p. ej. un token de GitHub limitado a un repositorio).

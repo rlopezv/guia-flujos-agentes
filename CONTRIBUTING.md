@@ -70,22 +70,27 @@ Todo documento de `docs/` y la hoja de ruta empiezan, justo después del título
 ### Estilo
 
 - Español de España, registro claro y directo, frases cortas. Las instrucciones van en imperativo de segunda persona del singular («Copia esta ficha»).
-- Un término extranjero solo se usa si no hay uno asentado en español; la primera vez, en cursiva y con su explicación.
+- Usa el término técnico más extendido en la comunidad de práctica, aunque sea inglés; no lo traduzcas por sistema. En el cuerpo, no añadas equivalencias españolas entre paréntesis. Si una traducción ayuda, inclúyela entre paréntesis, como máximo, en la definición del glosario. La primera aparición del término en inglés va en cursiva.
 - Avisos con `> [!NOTE]` o `> [!WARNING]`; diagramas en bloques `mermaid`.
 - Ejemplos con nombres y datos ficticios. Nunca información sobre organizaciones reales concretas ni datos personales.
 - Código en línea separado por « · » cuando se enumeran varios elementos: `` `a` · `b` ``.
 
-Glosario mínimo:
+Glosario mínimo. La columna de equivalencia orienta a quien lee; no prescribe una traducción para el cuerpo:
 
-| Usar | En lugar de | Nota |
+| Término preferido | Equivalencia orientativa | Definición |
 |---|---|---|
-| traspaso | *handoff* | Se puede citar *handoff* entre paréntesis la primera vez |
-| inyección de instrucciones | *prompt injection* | |
-| intervención humana | *human-in-the-loop* | |
-| evaluaciones | *evals* | |
-| flujo, flujo de pasos fijos | *workflow* | Se admite *workflow* en cursiva al contraponerlo a agente |
-| seudonimización | pseudonimización, pseudoanonimización | |
-| skill, hook | — | Se mantienen: son nombres de mecanismos sin traducción asentada |
+| *handoff* | (traspaso entre pares) | Transferencia del control y del contexto entre agentes especialistas. |
+| *workflow* | (flujo de trabajo) | Recorrido de pasos fijados de antemano, en contraste con un agente que decide el recorrido. «Flujo» se mantiene como término general. |
+| *evals* | (evaluaciones) | Conjunto de casos y medidas para comprobar la calidad de forma repetible. |
+| *prompt injection* | (inyección de instrucciones) | Instrucción adversaria dentro de contenido que procesa el modelo. |
+| *prompt chaining* | (encadenamiento de prompts) | Patrón P2: secuencia fija donde la salida de un paso alimenta el siguiente. |
+| *routing* | (enrutamiento) | Patrón P3: clasificación de la entrada para elegir una ruta. |
+| *recall* | (exhaustividad) | Proporción de los casos positivos que el sistema detecta. |
+| *brief* | (encargo) | Instrucciones y datos de partida para preparar una pieza, en especial de comunicación o marketing. |
+| *pipeline* | (cadena de integración) | Secuencia automatizada de comprobaciones o tareas de desarrollo. |
+| *feedback* | (retroalimentación) | Información que devuelve el entorno y permite saber si una acción o resultado ha funcionado. |
+| seudonimización | pseudonimización, pseudoanonimización | Forma preferida en español. |
+| *skill*, *hook* | — | Se mantienen como nombres de mecanismos sin traducción asentada. |
 
 ## Cambios y versiones
 
