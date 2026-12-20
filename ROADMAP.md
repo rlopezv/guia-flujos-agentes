@@ -24,7 +24,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 | Orden | Repositorio | Madurez | Qué falta |
 |---|---|---|---|
-| 2.1 | `ai-assisted-docs-spec`: plantillas de documentación por capas | 3 · completo, sin validar | Licencia. Alinear sus plantillas de requisitos y decisiones con la [especificación](docs/plantillas/especificacion.md) y con `docs/decisiones/`. Piloto real junto con V3 |
+| 2.1 | `ai-assisted-docs-spec`: plantillas de documentación por capas | 3 · completo, sin validar | Revisar su papel como repositorio de apoyo y la licencia. No asumir que sus plantillas de decisiones son necesarias: contrastarlas con ADR/MADR y con las necesidades reales antes de alinearlas o enlazarlas |
 | 2.2 | `llm-interaction-spec`: protocolo de interacción conversacional con LLM | 2 · borrador | Curar (`spec/`, `runtime/`, `distribution/`, `examples/`), dejar fuera el material de sesiones, licencia |
 | 2.3 | `mesa-anonimizacion`: prototipo con especificación y hoja de ruta | 1 · prototipo | Tests, librerías incluidas en el repositorio, sin conexiones salientes. Es el caso V3. Enlazarlo desde la [ficha](docs/fichas/anonimizacion.md) al llegar a madurez 2 |
 | 2.4 | `pasarela-llm.git`: plataforma de laboratorio para desplegar y evaluar pasarelas LLM | 1 · prototipo | Validar las combinaciones de runtime pendientes, documentar la conexión desde agentes y usarla para proporcionar modelos locales al banco de pruebas; enlazar al alcanzar madurez 2 |
@@ -44,7 +44,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [x] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md): queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos. No se abre una búsqueda general de soluciones equivalentes en la AGE: no se puede demostrar que no existan soluciones internas.
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
-- [ ] Plantilla de registro de decisiones de arquitectura, alineada con `ai-assisted-docs-spec`, y creación de `docs/decisiones/`, que la hoja de ruta ya cita (RC-26).
+- [ ] Delimitar qué es y qué no es la guía y aclarar el papel de sus repositorios de apoyo. Revisar las referencias a `docs/decisiones/`; adoptar una convención ADR/MADR existente si basta, y crear material propio solo si se justifica (RC-26).
 - [ ] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
 
 **Prioridad baja**
@@ -57,7 +57,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 ## 4. Publicación
 
 - [x] Retirar de esta hoja de ruta las menciones al estado privado de repositorios y a nombres de ramas internas (RC-23).
-- [ ] Añadir el mapa común de repositorios y el aviso de trabajo personal a los README de los repositorios relacionados.
+- [ ] Publicar el mapa de repositorios de apoyo definido en RC-26 y enlazarlo desde los README relacionados, sin duplicar su contenido.
 
 ## Cómo trabajar
 

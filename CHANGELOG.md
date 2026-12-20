@@ -25,6 +25,8 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-32:** la evaluación del triaje pasa a 60 casos con al menos 20 urgentes, con lectura del resultado mediante intervalos. El método advierte del margen de error con pocos casos.
 - **RC-35:** las referencias a secciones antiguas del marco (7.2, 7.3, 7.5) pasan a enlaces con nombre.
 - **RC-36:** «grounded» sustituido por «basada en fuentes aprobadas». La página 13 recoge la nota de Anthropic que remite a Managed Agents.
+- La advertencia de A1 precisa cuándo puede aplicar el artículo 22 del RGPD; el marco legal distingue sus condiciones del criterio de alto riesgo del Reglamento de IA y recoge la sentencia SCHUFA (C‑634/21) sobre puntuaciones que determinan de hecho una decisión.
+- **RC-26:** se aplaza la creación de `docs/decisiones/` y de una plantilla propia hasta aclarar el alcance de la guía y el mapa de repositorios de apoyo, y contrastar la necesidad con la convención ADR/MADR.
 - El código **A8**, reservado desde que la pasarela de control dejó de ser candidata, se reasigna a Vigilancia y alerta. `CONTRIBUTING.md` admite reasignar una sola vez el código de un candidato que nunca se consolidó. «Vigilancia normativa» pasa de las instancias de A3 a las de A8.
 - Perfil AGE: ADIA queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos de la AGE, con fuentes del Ministerio. Se cierra el punto de la hoja de ruta sobre ADIA sin abrir una búsqueda general de soluciones equivalentes. Se añaden las obligaciones del Reglamento de IA para organismos que despliegan sistemas de alto riesgo o atienden a la ciudadanía.
 - En A1, «cribado de CVs» pasa a «cribado de candidaturas», con la advertencia de alto riesgo.
