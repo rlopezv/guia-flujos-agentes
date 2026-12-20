@@ -87,7 +87,7 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Instancias:** Soporte al cliente, incidencias IT, solicitudes a RR. HH., cribado de candidaturas (ver la advertencia). Caso desarrollado: [triaje de soporte](../aplicaciones/triaje-soporte.md).
 
 > [!WARNING]
-> **Clasificar personas no es clasificar tickets.** Cribar candidaturas o solicitudes de prestaciones influye en decisiones sobre personas: es un ámbito de alto riesgo del Reglamento de IA y le aplica el artículo 22 del RGPD. Autonomía máxima N1, intervención humana efectiva y evaluación desglosada por grupos ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
+> **Clasificar personas no es clasificar tickets.** Cribar candidaturas o solicitudes de prestaciones puede ser de alto riesgo según el Reglamento de IA. El artículo 22 del RGPD se aplica si la decisión se basa únicamente en tratamiento automatizado y produce efectos jurídicos o afecta significativamente a la persona. Como criterio de diseño, limita la autonomía a N1, garantiza intervención humana efectiva y evalúa por grupos ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 
 ### A8 · Vigilancia y alerta
 
