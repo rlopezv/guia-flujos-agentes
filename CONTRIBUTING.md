@@ -46,11 +46,12 @@ Todo documento de `docs/` y la hoja de ruta empiezan, justo después del título
 |---|---|---|
 | M, H, S, C, O, G | Según la taxonomía (M1–M3, H1–H4, S1–S3, C1–C4, O1–O4, G1–G4) | `docs/guia/03-elementos.md` |
 | P | P1–P9 | `docs/guia/03-elementos.md` |
-| A | A1–A11 (A8 reservado) | `docs/guia/07-arquetipos.md` |
+| A | A1–A11 | `docs/guia/07-arquetipos.md` |
 | N | N0–N3 | `docs/guia/07-arquetipos.md` |
 | V, T, R | V1–V6, T01–T14, R1–R4 | `docs/validacion/banco-pruebas.md` |
 
 - Los códigos son estables: no se renumeran ni se reutilizan. Un código retirado queda reservado.
+- Excepción: el código de un **candidato** que nunca llegó a consolidarse se puede reasignar una sola vez, con una nota en la página que lo define y una entrada en `CHANGELOG.md`. Así se reasignó A8, de la pasarela de control candidata a Vigilancia y alerta.
 - Para añadir uno: definirlo en su página, añadirlo a la portada (`docs/index.md`) y a la taxonomía si es un elemento, ampliar el rango en `CODIGOS` de `tools/comprobar.py` y anotarlo en `CHANGELOG.md`.
 - Cambiar el significado de un código exige revisar todas las páginas que lo usan (`grep -rn "P5" docs`).
 

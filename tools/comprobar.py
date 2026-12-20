@@ -40,14 +40,14 @@ MESES = {m: i for i, m in enumerate(
 CABECERA_REVISION = ["Revisado", "Próxima revisión", "Contenido volátil", "Estado"]
 MARCADORES_PRIVADOS = [r"claude\.ai/artifact", r"documento interno"]
 
-# Rangos válidos de cada familia de códigos. A8 queda reservado: se puede citar,
-# pero no figura como arquetipo vigente.
+# Rangos válidos de cada familia de códigos. Un código reservado se puede citar,
+# pero no figura como arquetipo vigente (ninguno ahora; ver CONTRIBUTING.md).
 CODIGOS = {
     "M": range(1, 4), "H": range(1, 5), "S": range(1, 4), "C": range(1, 5),
     "P": range(1, 10), "O": range(1, 5), "G": range(1, 5),
     "A": range(1, 12), "N": range(0, 4), "V": range(1, 7), "R": range(1, 5),
 }
-ARQUETIPOS_RESERVADOS = {8}
+ARQUETIPOS_RESERVADOS = set()
 TAREAS = range(1, 15)  # T01–T14
 
 CAMPOS_ELEMENTO = ["Qué es", "Cuándo", "Evitar", "Ejemplo"]

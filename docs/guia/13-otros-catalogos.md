@@ -33,7 +33,7 @@ Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describ
 | **M3** Bucle agéntico | *ReAct* (Google); bucle de ejecución del agente (OpenAI) |
 | **S2** Recuperación documental | *Retrieval augmented generation* (Liu et al.) |
 | **H1**, **H2** Herramientas y conectores | *Tool use* (Ng); *tool/agent registry* y *agent adapter* (Liu et al.) |
-| **O3** Disparadores | Agentes ambientales: escuchan un flujo de eventos (LangChain) |
+| **O3** Disparadores | Agentes ambientales: escuchan un flujo de eventos (LangChain). Su uso típico es A8 |
 | **O4** Intervención humana | *Human-in-the-loop* (Google); modos notificar, preguntar y revisar (LangChain); *human reflection* (Liu et al.) |
 | **G1**, **O2** Permisos y hooks | *Guardrails* (OpenAI); *multimodal guardrails* (Liu et al.) |
 | **G2** *Evals* | *Agent evaluator* (Liu et al.) |
@@ -48,8 +48,8 @@ Los arquetipos son propios de esta guía y clasifican por **lo que produce** el 
 | Empleado | A2, A3, A11 |
 | Creativo | A2 |
 | Código | A9, A7 |
-| Datos | A5, A10 |
-| Seguridad | A1 (alertas), A4, pasarela de control |
+| Datos | A5, A8, A10 |
+| Seguridad | A8 (detectar), A1 (clasificar alertas), A4, pasarela de control |
 
 ## Lo que la guía no recoge como patrón
 

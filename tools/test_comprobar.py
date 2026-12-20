@@ -221,6 +221,32 @@ class CasoA10(Copia):
             self.assertIn(cifra, documento)
 
 
+class CasoA8(Copia):
+    """El caso de A8 se puede reproducir y el documento coincide con la simulación."""
+
+    def test_log_determinista(self):
+        carpeta = self.raiz / "docs/aplicaciones/caso-a8"
+        original = (carpeta / "controlador.log").read_bytes()
+        subprocess.run([sys.executable, "-I", str(carpeta / "generar_log.py")], check=True, capture_output=True)
+        self.assertEqual((carpeta / "controlador.log").read_bytes(), original)
+
+    def test_cifras_del_documento(self):
+        carpeta = RAIZ / "docs/aplicaciones/caso-a8"
+        salida = subprocess.run([sys.executable, "-I", str(carpeta / "vigilar.py")], check=True,
+                                capture_output=True, text=True).stdout
+        documento = (RAIZ / "docs/aplicaciones/vigilancia-alerta.md").read_text(encoding="utf-8")
+        for cifra in ["1122 líneas leídas, 282 de nivel warning o error, 3 alertas, 1 aislado registrado, "
+                      "1 derivado a triaje",
+                      "ALERTA nueva: «Resource uses deprecated API version policy/v1beta1",
+                      "ALERTA, crece: «reintentos de sincronización» (5; mediana de los tres días previos 2)",
+                      "ALERTA, empeora: «reintentos de sincronización» (15; última alerta con 5)",
+                      "reintentos de sincronización: [2, 2, 3, 5, 9, 15, 26]"]:
+            self.assertIn(cifra, salida)
+        for cifra in ["1.122 líneas leídas, 282", "**3 alertas**", "| 2 | 2 | 3 | 5 | 9 | 15 | 26 |",
+                      "(5; mediana previa 2)", "(15; última alerta con 5)"]:
+            self.assertIn(cifra, documento)
+
+
 class Utilidades(unittest.TestCase):
     def test_anclas_como_github(self):
         self.assertEqual(comprobar.ancla("P5 · Orquestador–trabajadores"), "p5--orquestadortrabajadores")

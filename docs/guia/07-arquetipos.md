@@ -8,7 +8,7 @@ Un arquetipo fija la **estructura** de un flujo (pasos y patrón) y deja **hueco
 
 Los arquetipos se organizan en dos grupos:
 
-- **Básicos**, uno por cada tipo de resultado que produce el flujo (A1–A6, A10, A11).
+- **Básicos**, uno por cada tipo de resultado que produce el flujo (A1–A6, A8, A10, A11).
 - **Compuestos de dominio**, que combinan básicos para un ámbito concreto (A7, A9).
 
 Los controles que se colocan en el camino de cualquier flujo, como la pasarela de control, no son arquetipos sino [componentes](#biblioteca-de-componentes-compartidos).
@@ -35,6 +35,7 @@ Pregunta: **¿qué produce el flujo?**
 | El flujo produce… | Arquetipo |
 |---|---|
 | Una decisión sobre cada entrada: categoría, prioridad, destino | [A1 · Triaje](#a1--triaje) |
+| Una alerta cuando cambia algo relevante en fuentes que se observan de forma continua | [A8 · Vigilancia y alerta](#a8--vigilancia-y-alerta) |
 | Un documento con estructura conocida | [A2 · Producción documental](#a2--producción-documental) |
 | Una respuesta documentada a una pregunta abierta, a partir de fuentes | [A3 · Investigación y síntesis](#a3--investigación-y-síntesis) |
 | Una respuesta calculada a una pregunta sobre datos | [A10 · Análisis exploratorio de datos](#a10--análisis-exploratorio-de-datos) |
@@ -82,8 +83,24 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Comprobación:** Por rúbrica: casos etiquetados con su categoría y prioridad correctas.
 - **Autonomía máxima:** N2 para clasificar y asignar. Las respuestas que salen de la organización, según su riesgo: envío automático solo con umbral de confianza respaldado por evaluaciones.
 - **Métrica:** Acierto de categoría · urgencias no escaladas · tiempo a primera respuesta
-- **Cuándo no:** Categorías imposibles de definir de antemano o muy solapadas. Volumen tan bajo que una persona lo hace más barato. Entradas que solo se entienden conversando (A11).
+- **Cuándo no:** Categorías imposibles de definir de antemano o muy solapadas. Volumen tan bajo que una persona lo hace más barato. Entradas que solo se entienden conversando (A11). Nadie envía entradas y hay que observar unas fuentes para descubrir qué merece atención (A8).
 - **Instancias:** Soporte al cliente, incidencias IT, solicitudes a RR. HH., cribado de CVs. Caso desarrollado: [triaje de soporte](../aplicaciones/triaje-soporte.md).
+
+### A8 · Vigilancia y alerta
+
+- **Señal:** Hay que enterarse a tiempo de cambios relevantes en fuentes que nadie revisa a diario.
+- **Secuencia:** Observar → Detectar cambios respecto a lo ya visto → Filtrar por relevancia → Agrupar y priorizar → Alertar → Registrar la respuesta
+- **Fórmula:** P2 + O3[calendario o evento] + H1/H2[fuentes, solo lectura] + S1[criterio de relevancia] + C3[estado de lo ya visto] + O4[notificar] + G2[alertas etiquetadas]
+- **Parámetros:** `fuentes` · `frecuencia` · `criterio de relevancia` · `umbral de alerta` · `destinatarios y canal` · `agrupación` · `exclusiones`
+- **Comprobación:** Por rúbrica: alertas etiquetadas como útiles o no, y cambios importantes sembrados en las fuentes para medir los que se escapan.
+- **Autonomía máxima:** N3 para alertar. Cualquier acción posterior pasa a A6, con su propio control.
+- **Métrica:** *Recall* de cambios relevantes · alertas útiles sobre el total (precisión) · tiempo hasta la alerta
+- **Cuándo no:** Basta una regla fija, como un umbral numérico o un estado que ya informa el sistema. Nadie va a atender las alertas. Las fuentes son contenido hostil y el flujo tiene acceso a datos valiosos: lectura en cuarentena ([seguridad](10-seguridad.md)).
+- **Instancias:** Vigilancia normativa, seguimiento de competidores, problemas que crecen en los logs de despliegue, anomalías en métricas de negocio, vencimientos de contratos y certificados
+
+> A1 da salida a cada entrada que llega; A8 observa unas fuentes y casi siempre concluye que no hay nada que contar. Si hay que dar salida a cada elemento, es A1. Si lo habitual es descartar casi todo y el valor está en no perderse lo importante, es A8. Sus riesgos son distintos: en A1, clasificar mal; en A8, callar ante un cambio importante o alertar tanto que nadie lea las alertas.
+
+Desarrollado con un caso ficticio en [Vigilancia y alerta](../aplicaciones/vigilancia-alerta.md).
 
 ### A2 · Producción documental
 
@@ -108,8 +125,8 @@ Caso de uso de referencia: [informe semanal recurrente](04-casos-de-uso.md); aú
 - **Comprobación:** Humana para las conclusiones. Por rúbrica para la trazabilidad: cada afirmación tiene una fuente que la respalda.
 - **Autonomía máxima:** N2 para recopilar y ordenar fuentes; N1 para las conclusiones.
 - **Métrica:** Afirmaciones con fuente verificada · cobertura frente a revisión experta
-- **Cuándo no:** La respuesta está en una fuente conocida (basta P1 con S2). La pregunta es sobre datos propios (A10). El contenido que se lee es hostil y el flujo tiene acceso a datos valiosos: ver [seguridad](10-seguridad.md).
-- **Instancias:** Análisis de competidores, vigilancia normativa, due diligence, estado del arte
+- **Cuándo no:** La respuesta está en una fuente conocida (basta P1 con S2). La pregunta es sobre datos propios (A10). La misma pregunta se repite de forma continua sobre las mismas fuentes (A8). El contenido que se lee es hostil y el flujo tiene acceso a datos valiosos: ver [seguridad](10-seguridad.md).
+- **Instancias:** Análisis de competidores, impacto de una norma ya publicada, due diligence, estado del arte
 
 Caso de uso de referencia: [informe de investigación](04-casos-de-uso.md); aún no tiene desarrollo aplicado.
 
@@ -283,7 +300,7 @@ Estas piezas se construyen una vez y se reutilizan entre arquetipos. Son la inve
 
 | Componente | Tipo | Lo usan | Qué aporta |
 |---|---|---|---|
-| Clasificador con ejemplos | `M1` `S3` | A1, A4, A11 | Clasificar cualquier entrada a partir de una lista de categorías y ejemplos. |
+| Clasificador con ejemplos | `M1` `S3` | A1, A4, A8, A11 | Clasificar cualquier entrada a partir de una lista de categorías y ejemplos. |
 | Evaluador por rúbrica | `P6` | A2, A3, A4, A11 | Puntuar un texto contra criterios configurables y devolver correcciones. |
 | Skill de estilo corporativo | `S1` | A1, A2, A3, A11 | Tono, terminología y formato de la organización en todo lo que se redacta. |
 | Conectores de sistemas | `H2` | Todos | Acceso a correo, CRM, ERP, documentos, con permisos ya definidos. |
@@ -296,7 +313,7 @@ Estas piezas se construyen una vez y se reutilizan entre arquetipos. Son la inve
 
 ### Pasarela de control
 
-Hasta la versión 0.2 figuraba como arquetipo candidato **A8**. Se retiró como arquetipo porque no produce un resultado propio: es un control que se coloca en el camino de cualquier flujo. El código A8 queda reservado y no se reutiliza.
+Hasta la versión 0.2 figuraba como arquetipo candidato **A8**. Se retiró como arquetipo porque no produce un resultado propio: es un control que se coloca en el camino de cualquier flujo. Como nunca fue un arquetipo consolidado, el código A8 se reasignó a [Vigilancia y alerta](#a8--vigilancia-y-alerta) ([`CONTRIBUTING.md`](../../CONTRIBUTING.md#códigos)).
 
 - **Secuencia:** Interceptar → Inspeccionar → Transformar o bloquear → Dejar pasar → Restaurar → Registrar
 - **Fórmula:** P2 + O2[pasarela] + H3[detectores] + S1[política] + C2[estado de sesión] + G1[salida solo por la pasarela] + G3
@@ -309,6 +326,8 @@ Hasta la versión 0.2 figuraba como arquetipo candidato **A8**. Se retiró como 
 Los procesos reales suelen encadenar arquetipos. La salida de uno es la entrada del siguiente, con un formato acordado entre ambos.
 
 - **A1 → A2:** se clasifica una solicitud y se genera el documento que responde a ella (oferta, certificado).
+- **A8 → A1:** lo que detecta la vigilancia entra como una entrada más en una cola de triaje.
+- **A8 → A3:** una alerta abre una investigación sobre su alcance (por ejemplo, el impacto de una norma recién publicada).
 - **A3 → A2:** se investiga y después se redacta un informe con formato corporativo.
 - **A10 → A2:** se analiza una pregunta sobre datos y se redacta el informe con el método y las cifras.
 - **A11 → A1 o A6:** el asistente recoge la petición en la conversación y la pasa a triaje o a ejecución.

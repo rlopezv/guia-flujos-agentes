@@ -9,6 +9,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-07:** documentos de aplicación para A10 y A11, cada uno con un caso sintético y sus criterios de evaluación y control.
 - **RC-33:** el caso de A10 parte de 400 solicitudes sin agregar, con un cambio de definición que el agente debe detectar, descomposición del aumento y localización. Datos, generador y script en `docs/aplicaciones/caso-a10/`; pruebas que comprueban que los datos se regeneran igual y que las cifras del documento coinciden con el cálculo.
 - Segunda revisión de calidad (RC-29 a RC-36) en `docs/validacion/revision-calidad-2026-12.md`.
+- Arquetipo **A8 · Vigilancia y alerta**: observar fuentes de forma continua y alertar solo de lo nuevo o de lo que empeora, con memoria de lo ya visto. Documento de aplicación con un log sintético de Argo CD, simulación reproducible de siete ejecuciones diarias (`docs/aplicaciones/caso-a8/`), frontera con el triaje y pruebas que comprueban log y cifras. Caso de uso «Vigilancia de logs de despliegue».
 
 ### Cambiado
 
@@ -20,6 +21,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-32:** la evaluación del triaje pasa a 60 casos con al menos 20 urgentes, con lectura del resultado mediante intervalos. El método advierte del margen de error con pocos casos.
 - **RC-35:** las referencias a secciones antiguas del marco (7.2, 7.3, 7.5) pasan a enlaces con nombre.
 - **RC-36:** «grounded» sustituido por «basada en fuentes aprobadas». La página 13 recoge la nota de Anthropic que remite a Managed Agents.
+- El código **A8**, reservado desde que la pasarela de control dejó de ser candidata, se reasigna a Vigilancia y alerta. `CONTRIBUTING.md` admite reasignar una sola vez el código de un candidato que nunca se consolidó. «Vigilancia normativa» pasa de las instancias de A3 a las de A8.
 
 ### Corregido
 

@@ -21,6 +21,7 @@ quadrantChart
     Atención al cliente: [0.32, 0.85]
     Facturas de proveedores: [0.24, 0.74]
     Informe semanal: [0.14, 0.68]
+    Vigilancia de logs: [0.2, 0.8]
     Asistente de RR. HH.: [0.08, 0.58]
     Contenido de marketing: [0.34, 0.52]
     Revisión de contratos: [0.42, 0.42]
@@ -39,6 +40,7 @@ La posición es orientativa: el mismo caso se mueve en el diagrama según cómo 
 | **Revisión de contratos** | `P4` `P6` | `S1` política legal `S2` `O4` | Revisiones independientes por área, contrastadas con la política interna; firma humana. |
 | **Contenido de marketing** | `P2` `P6` | `S1` guía de marca `S3` `O4` | Etapas conocidas (*brief*, borrador, revisión) y criterios de marca evaluables. |
 | **Análisis de datos ad hoc** | `P7` | `H3` `H2` `G1` solo lectura | Preguntas abiertas que requieren explorar; el código garantiza cálculos exactos. Arquetipo A10. |
+| **Vigilancia de logs de despliegue** | `P2` | `O3` calendario `C3` `O4` notificar `G2` | Casi todo lo que se lee es ruido conocido; el valor está en detectar lo nuevo y lo que crece sin repetir alertas. Arquetipo A8. Ver el [ejemplo aplicado](../aplicaciones/vigilancia-alerta.md). |
 | **Informe semanal recurrente** | `P2` | `O3` `S1` `H3` `G3` | Mismo procedimiento cada semana: ideal para una skill disparada por calendario. |
 | **Asistente interno de RR. HH.** | `P1` | `S2` `C3` `G1` | Preguntas acotadas sobre políticas; una llamada con buena recuperación basta. Arquetipo A11. |
 | **Migración o refactor de código** | `P5` `P7` | `O1` `O2` `G2` tests | Muchos ficheros independientes; los tests dan el feedback que permite autonomía. Ver arquetipos A9 y A7. |

@@ -19,7 +19,7 @@ aplicado.
 | [A5 · Transformación de datos](../guia/07-arquetipos.md#a5--transformación-de-datos) | Preparar datos para otro formato o destino | [Ficha de anonimización](../fichas/anonimizacion.md), en composición A4 + A5 |
 | [A6 · Ejecución operativa](../guia/07-arquetipos.md#a6--ejecución-operativa) | Gestión de facturas de proveedores | Aún sin caso desarrollado |
 | [A7 · Migración asistida](../guia/07-arquetipos.md#a7--migración-asistida) | Migrar muchas unidades a un destino conocido | [Migración asistida](migracion-asistida.md) |
-| A8 · Reservado | — | No es un arquetipo vigente |
+| [A8 · Vigilancia y alerta](../guia/07-arquetipos.md#a8--vigilancia-y-alerta) | Detectar problemas que crecen en los logs de despliegue | [Vigilancia y alerta](vigilancia-alerta.md): log sintético de Argo CD con simulación reproducible y frontera con el triaje |
 | [A9 · Desarrollo agéntico](../guia/07-arquetipos.md#a9--desarrollo-agéntico) | Cambiar código con comprobación ejecutable | [Desarrollo agéntico](desarrollo-agentico.md) |
 | [A10 · Análisis exploratorio de datos](../guia/07-arquetipos.md#a10--análisis-exploratorio-de-datos) | Investigar una pregunta sobre datos | [Análisis exploratorio de datos](analisis-exploratorio-datos.md), con datos y cálculos reproducibles |
 | [A11 · Asistente conversacional](../guia/07-arquetipos.md#a11--asistente-conversacional) | Resolver una consulta en varios turnos | [Asistente conversacional](asistente-conversacional.md), con fuentes aprobadas y escalado |

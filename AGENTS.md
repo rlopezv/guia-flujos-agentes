@@ -34,7 +34,7 @@ Guía para diseñar flujos de trabajo con agentes de IA. Está escrita en españ
 - **La guía no nombra herramientas ni productos concretos**, salvo como ejemplos marcados como volátiles. Lo específico de una herramienta va en `docs/ejemplos/`.
 - **Cada documento de `docs/` empieza con la tabla de revisión** (Revisado, Próxima revisión, Contenido volátil, Estado). Al cambiar un documento, se actualiza la fecha de revisión.
 - **Lo volátil se marca con *[Volátil]*** (normas, servicios, productos, versiones, precios).
-- **Los códigos son estables**: M, H, S, C, P, O, G para la taxonomía (P1–P9); A1–A11 para arquetipos, con A8 reservado; N0–N3 para niveles de autonomía. No se reutiliza un código para otra cosa.
+- **Los códigos son estables**: M, H, S, C, P, O, G para la taxonomía (P1–P9); A1–A11 para arquetipos; N0–N3 para niveles de autonomía. No se reutiliza un código para otra cosa.
 - **Afirmaciones sobre el estado actual** (normas, servicios, versiones, estudios) llevan fuente enlazada en la sección de fuentes del documento. Las ideas de otros autores se atribuyen.
 - Enlaces internos relativos entre ficheros `.md`.
 
