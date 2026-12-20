@@ -43,10 +43,10 @@ Lo obligatorio se impone donde se puede imponer. Con una configuración gestiona
 | Clasificación del repositorio | Sí | Decide qué tipos de acceso a modelos se admiten ([sección 7](#7-clasificación-acceso-y-seguridad)) |
 | Instrucciones por módulo | En repositorios con varios módulos | Contexto de cada módulo |
 | Skills y comandos propios | Opcional | Procedimientos y atajos del proyecto |
-| `docs/decisiones/` | Recomendado | Decisiones de arquitectura que el agente debe respetar |
-| `docs/especificaciones/` | Recomendado | Especificaciones de funcionalidades, que se actualizan en la misma PR que el código |
+| `docs/decisiones/` | Opcional | Si el proyecto necesita registrar decisiones de arquitectura, en el formato que adopte |
+| `docs/especificaciones/` | Opcional | Si el proyecto mantiene especificaciones de funcionalidades; actualizarlas junto al código |
 
-Cómo se expresa en OpenCode: [contrato mínimo](anexos/marco-opencode.md#contrato-mínimo) en el anexo.
+Son ejemplos de organización, no requisitos del marco ni de esta guía. Cómo se expresan en OpenCode: [contrato mínimo](anexos/marco-opencode.md#contrato-mínimo) en el anexo.
 
 ## 4. Agentes y comandos del marco
 

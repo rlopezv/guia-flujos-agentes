@@ -203,10 +203,10 @@ En un proyecto nuevo no hay código, tests ni convenciones que guíen al agente.
 |---|---|---|---|---|
 | 1 | **Crear el repositorio** a partir de la plantilla de proyecto nuevo del marco | Plantilla de `marco-comun` | `AGENTS.md` inicial con la clasificación, `opencode.jsonc`, `docs/` | Tú |
 | 2 | **Analizar**: requisitos, alternativas técnicas, restricciones | `/plan` | Notas de análisis | Tú |
-| 3 | **Especificar y decidir**: especificación, criterios de aceptación y decisiones de arquitectura | `/plan` + redacción | `docs/especificacion.md`, `docs/decisiones/` | **Tú escribes o revisas los criterios de aceptación** |
+| 3 | **Especificar y decidir**: criterios de aceptación y, si conviene, especificación y decisiones de arquitectura | `/plan` + redacción | Criterios en el formato adecuado al proyecto; por ejemplo, `docs/especificacion.md` y `docs/decisiones/` | **Tú escribes o revisas los criterios de aceptación** |
 | 4 | **Arrancar**: esqueleto mínimo que funcione de punta a punta, comando de verificación, tests de aceptación a partir de los criterios y `AGENTS.md` completo | `/arranque` | Proyecto con comprobación automática real | Tú revisas que los tests de aceptación reflejan los criterios |
 | 5 | **Desarrollar por incrementos** | `/tarea` por funcionalidad | PR pequeñas y comprobadas | Tú fusionas |
-| 6 | **Mantener el contexto** | Al cerrar cada decisión nueva | `AGENTS.md` y `docs/decisiones/` actualizados | Tú |
+| 6 | **Mantener el contexto** | Al cerrar cada decisión nueva | `AGENTS.md` y, si el proyecto registra decisiones, su documentación actualizada | Tú |
 
 Por qué el paso 3 es tuyo: si el agente escribe a la vez el código y los tests que lo validan, ambos pueden compartir el mismo error de interpretación. Los criterios de aceptación fijados por una persona son el juez independiente que en un proyecto existente aportan los tests previos.
 

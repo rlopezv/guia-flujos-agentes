@@ -22,6 +22,7 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |
 | [`docs/validacion/`](docs/validacion/) | Banco de pruebas, plan de validación y [revisión de calidad](docs/validacion/revision-calidad-2026-12.md) |
 | [`docs/plantillas/`](docs/plantillas/) | Plantillas reutilizables |
+| [`ROADMAP.md`](ROADMAP.md#2-integrar-repositorios-relacionados) | Mapa de repositorios de apoyo, con función y madurez |
 | [`ROADMAP.md`](ROADMAP.md) | Trabajo pendiente y prioridades |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versión vigente y cambios |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Normas de contenido y procedimiento de cambios |
@@ -31,6 +32,14 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 ## Cómo leerla
 
 Directamente en GitHub: empieza por [`docs/index.md`](docs/index.md), que tiene el mapa de la documentación y los códigos. Cada página de la guía enlaza con la anterior y la siguiente.
+
+## Alcance y repositorios de apoyo
+
+Esta guía ofrece criterios y estructuras reutilizables para diseñar flujos de trabajo con agentes. No es una implementación ejecutable, un catálogo exhaustivo de productos ni una especificación que haya que adoptar íntegramente. Sus casos, perfiles y ejemplos son ilustrativos; cada proyecto decide qué prácticas necesita y las valida en su contexto.
+
+Los repositorios de apoyo son trabajos separados: pueden desarrollar plantillas, protocolos, prototipos o ejemplos relacionados, pero no forman parte de esta guía ni son dependencias obligatorias. Su función, estado y relación con ella se resumen en el [mapa de la hoja de ruta](ROADMAP.md#2-integrar-repositorios-relacionados); el mapa no implica que estén completos ni validados.
+
+Las rutas `docs/decisiones/` y `docs/especificaciones/` que aparecen en algunos ejemplos son opciones para un proyecto que quiera mantener esos documentos, no carpetas obligatorias ni una convención prescrita por esta guía. Se pueden usar formatos ADR/MADR u otros adecuados al contexto; no se proporciona una plantilla propia.
 
 ## Contribuir
 

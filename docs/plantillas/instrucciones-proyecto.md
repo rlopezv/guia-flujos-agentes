@@ -31,10 +31,10 @@ Una o dos frases: qué hace, quién lo usa, con qué otros sistemas habla.
 - Datos de prueba sintéticos; nunca datos reales.
 
 ## Decisiones vigentes
-Ver `docs/decisiones/`. Respetarlas salvo que la tarea diga lo contrario.
+Si el proyecto registra decisiones en `docs/decisiones/` (o en otra ubicación/formato), consultarlas y respetarlas salvo que la tarea diga lo contrario. Si no mantiene un registro de decisiones, elimina esta sección.
 
 ## Especificaciones
-Ver `docs/especificaciones/`. Se actualizan en la misma PR que el código.
+Si el proyecto mantiene especificaciones en `docs/especificaciones/` (o en otra ubicación), consultarlas y actualizarlas junto al código. Si no las mantiene, elimina esta sección.
 ```
 
 Cuanto más concreto, mejor: comandos exactos, rutas reales y el porqué de cada límite.

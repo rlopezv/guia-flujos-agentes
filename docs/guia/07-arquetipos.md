@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Hipótesis sin contrastar: la cobertura de los arquetipos se valida en V6 ([banco de pruebas](../validacion/banco-pruebas.md)) |
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Cobertura contrastada en V6, aprobada con condiciones ([resultados](../validacion/v6/resultados.md)); el método sigue sin validar en un caso real |
 
 Un arquetipo fija la **estructura** de un flujo (pasos y patrón) y deja **huecos** que se rellenan con parámetros para cada caso. Así se generaliza sin perder calidad: el esqueleto se reutiliza y el conocimiento específico entra por configuración y skills.
 
@@ -14,7 +14,7 @@ Los arquetipos se organizan en dos grupos:
 Los controles que se colocan en el camino de cualquier flujo, como la pasarela de control, no son arquetipos sino [componentes](#biblioteca-de-componentes-compartidos).
 
 > [!NOTE]
-> Que estos arquetipos cubran la mayoría de los procesos de una organización es una **hipótesis**. La validación V6 la contrasta clasificando una muestra de casos de uso publicados.
+> En V6, los arquetipos cubrieron 83 de 100 casos antes de decidir si las predicciones y recomendaciones sin agente quedaban dentro del alcance; con esa decisión, la estimación de cobertura queda entre el 79 % y el 81 %. El acuerdo inicial fue del 71 %. V6 se cierra con condiciones, no como cumplimiento íntegro de los criterios ([resultados](../validacion/v6/resultados.md)).
 
 Notación: `S1[política]` significa "el elemento S1, rellenado con la política del caso concreto".
 
@@ -52,10 +52,10 @@ Pregunta: **¿qué produce el flujo?**
 
 | Duda | Elige… | Ejemplo |
 |---|---|---|
-| **A5 o A10** | A5 si la salida principal son datos limpios en otro destino; A10 si se exploran datos para responder una pregunta concreta. | En V6-003, el ETL es A5; la optimización y las respuestas sobre la cadena de suministro son A10. Normalizar un catálogo para cargarlo es A5; explicar por qué aumentaron las incidencias es A10. |
-| **A2 o A3** | A2 si el encargo es producir un documento de estructura conocida; A3 si lo central es responder una pregunta abierta investigando fuentes que no se conocen de antemano. El formato de informe, por sí solo, no convierte A3 en A2. | V6-009 resume acuerdos y destaca cláusulas: es A2 si el resumen es el entregable; sería A3 si hubiera que investigar una pregunta abierta en fuentes desconocidas. |
-| **A3 o A11** | A3 si se encarga una investigación con una respuesta final; A11 si el valor está en una conversación de varios turnos que aclara y resuelve la petición de una persona. | V6-035 describe una búsqueda empresarial, no una conversación: A3 si se encarga investigar y sintetizar; A11 si una persona dialoga con el asistente para resolver consultas. |
-| **A2 o A11** | A2 si se encarga un entregable escrito; A11 si se encarga asistencia conversacional, aunque durante el diálogo se redacte un texto. | En V6-077, si el objetivo es entregar un correo redactado, es A2; si el valor principal es ayudar en varios turnos a formularlo y ajustarlo, es A11. |
+| **A5 o A10** | A5 si la salida principal son datos limpios en otro destino; A10 si se exploran datos para responder una pregunta concreta. | En una plataforma de cadena de suministro, el ETL es A5; la optimización y las respuestas sobre la cadena son A10. Normalizar un catálogo para cargarlo es A5; explicar por qué aumentaron las incidencias es A10. |
+| **A2 o A3** | A2 si el encargo es producir un documento de estructura conocida; A3 si lo central es responder una pregunta abierta investigando fuentes que no se conocen de antemano. El formato de informe, por sí solo, no convierte A3 en A2. | Un sistema que resume contratos y destaca cláusulas es A2 si el resumen es el entregable; sería A3 si hubiera que investigar una pregunta abierta en fuentes desconocidas. |
+| **A3 o A11** | A3 si se encarga una investigación con una respuesta final; A11 si el valor está en una conversación de varios turnos que aclara y resuelve la petición de una persona. | Una búsqueda empresarial en varios sistemas es A3 si se encarga investigar y sintetizar; A11 si una persona dialoga con el asistente para resolver consultas. |
+| **A2 o A11** | A2 si se encarga un entregable escrito; A11 si se encarga asistencia conversacional, aunque durante el diálogo se redacte un texto. | En un asistente de redacción de correos, si el objetivo es entregar un correo redactado, es A2; si el valor principal es ayudar en varios turnos a formularlo y ajustarlo, es A11. |
 
 Una frontera se decide por el **resultado que aporta valor**, no por la herramienta, el tipo de modelo o un paso intermedio. Si el caso declara dos resultados distintos que se necesitan, usa una composición; si uno solo es el resultado y el otro es una técnica para obtenerlo, usa un arquetipo.
 

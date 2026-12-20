@@ -1,98 +1,57 @@
-# V6 · Cobertura de los arquetipos: resultados provisionales
+# V6 · Cobertura de los arquetipos: resultados
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | cuando clasifique una segunda persona | Ninguno: resultado sobre la muestra fijada en `muestra.csv` | Provisional: clasificaron una persona y una sesión de modelo sin contexto |
+| 20 de diciembre de 2026 | si se repite la validación | Ninguno | Aprobada con condiciones |
 
-Resultado de aplicar el [protocolo de V6](protocolo.md) a los 100 casos de la muestra. **Los arquetipos cubren el 83 % de los casos, pero el acuerdo inicial se queda en el 71 %.** La cobertura cumple el criterio; el acuerdo no. Los desacuerdos se concentran en cuatro fronteras entre arquetipos, en cómo se elige el principal de una composición y en una cuestión de alcance, que se recogen en RC-45 de la [revisión de calidad](../revision-calidad-2026-12.md).
+Resultado de aplicar el [protocolo de V6](protocolo.md) a 100 casos del catálogo público de Google Cloud. **V6 se cierra con condiciones, no como cumplimiento íntegro de los dos criterios.** La cobertura medida antes de decidir el alcance fue del 83 %; al excluir los casos de predicción o recomendación sin un flujo agéntico, la estimación queda entre el 79 % y el 81 %. El acuerdo inicial medido fue del 71 %, por debajo del 80 %. Con los criterios de desempate que la guía añadió después (RC-45), el acuerdo estimado llega al 87 %; esa estimación se evaluará con nuevos casos.
 
 ## Resumen
 
 | Medida | Resultado | Criterio | Evaluación |
 |---|---|---|---|
-| Casos asignados tras conciliar | 83 de 100 (83 %) | ≥ 80 % | Cumple |
-| Acuerdo inicial en el arquetipo principal | 71 de 100 (71 %) | ≥ 80 % | No cumple |
+| Casos asignados tras conciliar, antes de decidir el alcance | 83 de 100 (83 %) | ≥ 80 % | Cumple en la clasificación original |
+| Acuerdo inicial medido en el arquetipo principal | 71 de 100 (71 %) | ≥ 80 % | No cumple |
+| Acuerdo estimado con los criterios de RC-45 | hasta 87 de 100 (87 %) | ≥ 80 % | Cumpliría; estimación pendiente de evaluar con los casos que se aborden |
+| Cobertura estimada tras aplicar la decisión de alcance | entre 79 % y 81 % | ≥ 80 % | No concluyente |
 | Kappa de Cohen sobre el arquetipo principal | 0,67 | — | Acuerdo sustancial |
-| Acuerdo en la clasificación completa, con composición | 62 de 100 | — | |
-| Asignados sobre los casos clasificables | 83 de 89 (93,3 %) | — | Sin los 11 `INSUFICIENTE` |
+| Asignados sobre los casos clasificables | 83 de 89 (93,3 %) | — | Sin los 11 casos de descripción insuficiente |
 
-Antes de conciliar, la persona asignó 83 casos y la sesión 81: cada una por separado ya supera el 80 %.
+Arquetipo principal tras conciliar: A2 23 · A11 15 · A10 12 · A5 10 · A1 5 · A3 4 · A6 4 · A8 4 · A9 4 · A4 2. A7 no aparece, algo esperable en un compuesto de dominio. Los seis casos que no encajan (investigación científica, generación de música, personalización de contenido, acceso a modelos y entrenamiento de modelos) no forman un arquetipo candidato.
 
-## Desviación del protocolo
+## Condiciones de la aprobación
 
-El protocolo pide dos personas. No había una segunda disponible, así que la segunda clasificación la hizo **una sesión nueva de modelo, sin acceso al historial de esta conversación**. Solo recibió la hoja de casos y el documento de arquetipos; no accedió a la clasificación de la persona ni a otros ficheros del repositorio. No se registró un hash con fecha que permita acreditar el cierre previo de ambas hojas. La conciliación la hizo la persona, con las notas de la sesión como argumento de la otra parte: de los 38 desacuerdos, 22 se resolvieron con el valor de la persona, 15 con el de la sesión y uno con un valor nuevo.
+1. **Una persona y una sesión de modelo.** El protocolo pide dos personas. La segunda clasificación la hizo una sesión nueva de modelo, sin acceso al historial de la conversación en que se diseñó la guía. Solo recibió la hoja de casos y el documento de arquetipos; no recibió el protocolo ni la clasificación de la persona. No se registró un hash con fecha que permita acreditar el cierre previo de ambas hojas. La conciliación la hizo la persona, autora de la guía, con las notas de la sesión como argumento de la otra parte.
+2. **El acuerdo medido no alcanza el criterio; el estimado sí.** Los desacuerdos se concentraron en las fronteras A5/A10, A2/A3, A3/A11 y A2/A11, en el orden de las composiciones y en el alcance de la predicción y la recomendación. La guía incluye ahora criterios de desempate, una regla para las composiciones y una decisión de alcance ([elegir un arquetipo](../../guia/07-arquetipos.md#elegir-un-arquetipo)). Aplicados a los mismos casos, cubren 16 de los 29 desacuerdos: de ahí el 87 %. Es una estimación y no una medición, porque los criterios se escribieron a partir de esos casos. **Se evaluará con los casos que se aborden:** cada caso aplicado nuevo que se clasifique con los criterios publicados indicará si el acuerdo se sostiene, y los desacuerdos que aparezcan se registrarán para revisar los criterios.
+3. **La cobertura se midió antes de la decisión de alcance.** Con la regla nueva, algunos casos asignados de predicción o recomendación sin agente quedarían fuera de alcance. Según cuántos, la cobertura estaría entre el 79 % y el 81 %.
+4. **Una sola fuente, comercial y de descripciones breves.** El resultado dice que el vocabulario de arquetipos sirve para ordenar casos publicados, no que un flujo diseñado con él funcione: eso lo validan V2 a V4.
 
-Consecuencias:
+## Fundamento conceptual y correspondencia
 
-- **El resultado es provisional.** V6 queda abierta hasta que clasifique una segunda persona.
-- **La persona es autora de la guía.** El acuerdo mide también cuánto se parece su lectura a la de alguien que solo tiene el texto. Que la sesión no conociera la historia del diseño hace los desacuerdos más útiles, no menos.
+Los códigos A1–A11 son propios de la guía y agrupan flujos por **el resultado que producen**. No son una copia de una taxonomía externa: sus estructuras se componen con patrones P1–P9. La [correspondencia de patrones](../../guia/13-otros-catalogos.md#patrones) permite rastrear esa base en catálogos publicados. Algunos ejemplos de la relación:
 
-## Cobertura
-
-Arquetipo principal tras conciliar: A2 23 · A11 15 · A10 12 · A5 10 · A1 5 · A3 4 · A6 4 · A8 4 · A9 4 · A4 2. Hay 16 composiciones. A7 no aparece: es un compuesto de dominio, poco frecuente en un catálogo de casos de uso.
-
-Los seis casos `NO ENCAJA` no forman un arquetipo candidato:
-
-| Tipo | Casos | Lectura |
+| Arquetipo | Estructura de la guía | Correspondencias de los patrones |
 |---|---|---|
-| Investigación científica: diseño de proteínas, simulación biológica | 2 | Fuera del alcance de una guía de flujos de trabajo |
-| Generación de música | 1 | Producto creativo; está cerca de A2 |
-| Personalización de contenido para cada usuario | 1 | Sistema de recomendación; ver la cuestión de alcance |
-| Acceso unificado a modelos | 1 | Infraestructura, próxima al componente pasarela de control |
-| Entrenamiento de modelos propios | 1 | Desarrollo de modelos, no un flujo de trabajo |
+| A1 · Triaje | P3 + P2 por ruta | *Routing* y secuencias en Anthropic, OpenAI, Microsoft y Google |
+| A2 · Producción documental | P2 + P6 | *Prompt chaining* y evaluación iterativa en Anthropic, Microsoft y Google |
+| A3 · Investigación y síntesis | P5 + P6 | *Orchestrator-workers*, *manager* o *coordinator*; revisión y crítica en Anthropic, OpenAI, Microsoft y Google |
+| A5 · Transformación de datos | P2 + herramientas | Secuencias y uso de herramientas en Microsoft, Google y Andrew Ng |
+| A10 · Análisis exploratorio de datos | P7 + cálculo con herramientas | Bucle de agente y uso de herramientas en Anthropic, OpenAI, Microsoft, Google y LangGraph |
+| A11 · Asistente conversacional | P1; P3 o P8 si hay rutas o traspasos | Agente único, *routing* y *handoff* en los catálogos de la página 13 |
 
-Hay además 11 casos `INSUFICIENTE`: descripciones de infraestructura o de beneficios que no dicen qué hace el sistema.
+Las referencias de Anthropic, OpenAI, Microsoft, Google Cloud, LangChain, Andrew Ng y Liu et al. sustentan el vocabulario estructural. No definen directamente cada A ni demuestran por sí solas su cobertura.
 
-## Acuerdo
+La [correspondencia de arquetipos](../../guia/13-otros-catalogos.md#arquetipos) cruza ese eje de resultados con los seis tipos de agente del catálogo de Google, que se organizan por **a quién sirve** el agente. Con la correspondencia ampliada tras RC-45, 72 de los 83 casos asignados tienen un arquetipo principal incluido en la fila de su tipo:
 
-Por tipo de agente de Google:
+| Tipo de agente | Casos cubiertos por la correspondencia |
+|---|---:|
+| Cliente | 12 de 15 |
+| Empleado | 26 de 26 |
+| Creativo | 11 de 16 |
+| Código | 4 de 5 |
+| Datos | 15 de 16 |
+| Seguridad | 4 de 5 |
 
-| Tipo | Acuerdo inicial |
-|---|---|
-| Cliente | 14 de 15 |
-| Empleado | 24 de 32 |
-| Seguridad | 5 de 7 |
-| Código | 6 de 8 |
-| Datos | 12 de 20 |
-| Creativo | 10 de 18 |
+Es un contraste descriptivo, no una validación independiente: la correspondencia de empleados se amplió después de observar esta misma muestra y el catálogo de Google es también la fuente de V6. Sirve para mostrar que un tipo de usuario puede requerir varios resultados distintos; no corrige el 71 % de acuerdo medido ni convierte el 87 % estimado en una medición.
 
-Los 29 desacuerdos en el arquetipo principal se agrupan así:
-
-| Frontera | Casos | Pregunta que la guía no resuelve |
-|---|---|---|
-| A5 frente a A10 | 3 | Si el caso prepara datos y también los analiza, ¿cuál es el resultado principal? |
-| Orden de la composición | 3 | Mismos arquetipos, distinto principal |
-| A2 frente a A3 | 2 | Resumir documentos: ¿se produce un documento o se responde a una pregunta? |
-| A3 frente a A11 | 2 | Búsqueda en sistemas internos: ¿investigación o asistente? |
-| A2 frente a A11 | 2 | Asistentes de redacción interactivos |
-| Recomendación y predicción | 4 | Recomendaciones, previsiones y perfiles sintéticos: ¿A1 o A10, o fuera de alcance? |
-| Descripción suficiente o no | 4 | `INSUFICIENTE` frente a `NO ENCAJA` o a un arquetipo, en casos de infraestructura o muy vagos |
-| Otras, de un caso o dos | 9 | Entre ellas, A5 o A2 como principal cuando se preparan datos para producir contenido, A4 frente a A5 y A1 frente a A8 |
-
-La cuestión de fondo es la recomendación y la predicción con aprendizaje automático clásico, sin agente. La guía no dice si entra en su alcance, y cada clasificación lo resolvió de una manera.
-
-## Contraste con la página 13
-
-La [correspondencia con el catálogo de Google](../../guia/13-otros-catalogos.md#arquetipos) acierta en 63 de los 83 casos asignados. La mayor diferencia está en los agentes de empleado (17 de 26): la página los relaciona con A2, A3 y A11, pero en la muestra también aparecen A1, A5, A6, A8 y A10.
-
-## Conclusiones
-
-1. **Los arquetipos cubren los casos publicados.** Con 83 de 100, y 83 de 89 si se descartan las descripciones sin contenido, no hace falta un arquetipo nuevo.
-2. **El vocabulario no es todavía inequívoco.** Un 71 % de acuerdo indica que la guía debe explicar mejor las fronteras A5/A10, A2/A3, A3/A11 y A2/A11, y cómo se elige el principal de una composición.
-3. **Hay que decidir el alcance** de la recomendación y la predicción sin agente, y de la investigación científica.
-4. **La página 13** debe ampliar la correspondencia de los agentes de empleado.
-
-## Ficheros
-
-| Fichero | Contenido |
-|---|---|
-| `clasificacion-persona.csv` | Clasificación de la persona, por identificador |
-| `clasificacion-sesion.csv` | Clasificación de la sesión sin contexto, por identificador |
-| `conciliacion.csv` | Clasificación conciliada |
-
-Las notas de cada clasificación se quedan fuera del repositorio porque parafrasean los textos del catálogo. Para reproducir las cifras:
-
-```bash
-python3 concordancia.py clasificacion-persona.csv clasificacion-sesion.csv
-python3 concordancia.py --final conciliacion.csv
-```
+Si en el futuro hay una segunda persona disponible, conviene repetir la medición con una muestra nueva, con los criterios de desempate ya publicados y con un valor `FUERA DE ALCANCE` distinto de `NO ENCAJA`, fijado en el protocolo antes de clasificar.

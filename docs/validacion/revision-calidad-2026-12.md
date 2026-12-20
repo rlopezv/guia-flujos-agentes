@@ -13,9 +13,9 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 3 | 12 | 5 | 20 |
-| Parcial | 2 | 0 | 0 | 2 |
-| Pendiente | 1 | 2 | 2 | 5 |
+| Resuelta después de 0.3.0 | 5 | 12 | 7 | 24 |
+| Parcial | 0 | 0 | 0 | 0 |
+| Pendiente | 1 | 2 | 0 | 3 |
 | **Total** | **11** | **24** | **10** | **45** |
 
 ## Rigor y fuentes
@@ -31,7 +31,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Código | Carencia | Prioridad | Solución | Estado |
 |---|---|---|---|---|
 | RC-04 | Ni los arquetipos ni el método se han validado en un caso real | Alta | Plan V1–V6 del [banco de pruebas](banco-pruebas.md). Empezar por V6, que no necesita modelos, y por V2 en este mismo repositorio | Pendiente |
-| RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6: clasificar 100 casos publicados | Parcial: V6 provisional, con cobertura del 83 % y acuerdo inicial del 71 % entre una persona y una sesión de modelo; falta una segunda persona |
+| RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6 aprobada con condiciones: cobertura del 83 % y acuerdo inicial del 71 % entre una persona y una sesión de modelo, con las condiciones en los [resultados](v6/resultados.md) | Resuelta después de 0.3.0 |
 | RC-06 | Faltaban patrones presentes en otros catálogos: deliberación en grupo o debate, orquestación jerárquica, plan explícito revisable (libro de tareas) y la diferencia entre agentes como herramientas y traspaso | Media | P9 · Deliberación en grupo; variantes de P5; tabla de correspondencias | Resuelta en 0.3.0 |
 | RC-07 | Faltaban arquetipos para dos usos frecuentes: asistente conversacional y análisis exploratorio de datos | Media | Fichas A11 y A10, cada una desarrollada con un caso sintético aplicado | Resuelta después de 0.3.0 |
 | RC-08 | La lista de arquetipos mezclaba funciones (A1–A6), dominios (A7, A9) y un control (A8) | Media | Grupos básicos y compuestos de dominio; A8 pasa a componente «pasarela de control» y su código queda reservado | Resuelta en 0.3.0 |
@@ -64,8 +64,8 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Retiradas de la hoja de ruta las menciones al estado privado y los nombres de ramas internas; se conserva el trabajo técnico pendiente | Resuelta después de 0.3.0 |
 | RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Opciones de implementación y detalles de configuración trasladados a anexos con nombres estables y fecha de consulta interna; los documentos principales conservan el diseño y los criterios estables | Resuelta después de 0.3.0 |
 | RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Norma y glosario revisados; los términos técnicos más asentados se mantienen en inglés, con equivalencia orientativa solo en el glosario. Usos coherentes en las fichas y la guía | Resuelta después de 0.3.0 |
-| RC-26 | La guía y el ejemplo de implementación presuponen una carpeta `docs/decisiones/` y una plantilla propia sin aclarar si hacen falta; tampoco queda suficientemente delimitado qué pertenece a esta guía y qué a sus repositorios de apoyo | Baja | Revisar el alcance de la guía y publicar un mapa de repositorios de apoyo con su función, estado y relación con ella. Comprobar las referencias actuales a `docs/decisiones/` y decidir si se adopta una convención ADR/MADR existente o si hay una necesidad concreta que justifique material propio. No crear la carpeta ni una plantilla antes de esa decisión | Pendiente |
-| RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |
+| RC-26 | La guía y el ejemplo de implementación presuponen una carpeta `docs/decisiones/` y una plantilla propia sin aclarar si hacen falta; tampoco queda suficientemente delimitado qué pertenece a esta guía y qué a sus repositorios de apoyo | Baja | El README delimita el alcance de la guía y enlaza el mapa de repositorios de apoyo de la hoja de ruta. El marco, la guía de uso y la plantilla presentan las carpetas de decisiones y especificaciones como opciones del proyecto, no como requisitos; se decide no crear una plantilla propia | Resuelta después de 0.3.0 |
+| RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Nombre corregido en la hoja de ruta a `prompt-engineering-tutorial` | Resuelta después de 0.3.0 |
 
 ## Segunda revisión: versión 0.3.1
 
@@ -92,7 +92,7 @@ Revisión del estado del repositorio tras la versión 0.3.1, con los cambios pos
 
 ## Cuarta revisión: casos de la práctica diaria
 
-Carencias detectadas al contrastar la guía con situaciones de uso diario: scripts para acotar el no determinismo (incorporado a RC-37), consultas a modelos no gobernados, agentes que inventan o buscan fuera lo que les falta, especificación y verificación del trabajo de los agentes, y resultado provisional de V6.
+Carencias detectadas al contrastar la guía con situaciones de uso diario: scripts para acotar el no determinismo (incorporado a RC-37), consultas a modelos no gobernados, agentes que inventan o buscan fuera lo que les falta, especificación y verificación del trabajo de los agentes, y resultado de V6.
 
 | Código | Carencia | Prioridad | Solución | Estado |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ Carencias detectadas al contrastar la guía con situaciones de uso diario: scrip
 | RC-42 | La guía no diseña el bucle que evita que el agente invente un dato que le falta o lo busque fuera llevando contexto interno en la consulta | Alta | Sección «Cuando al agente le falta un dato» en la página de seguridad: «no consta» como resultado válido, citas comprobadas por un script con vuelta al generador, fuentes por orden y búsqueda sin contexto interno, con diagrama. Control «Búsqueda sin contexto interno», variante de P6 con evaluador determinista, casos «no consta» en G2, riesgos en A3 y A11, enlace desde los retos y dos prácticas en la página 12 | Resuelta después de 0.3.0 |
 | RC-43 | No se mide la variación entre ejecuciones y las herramientas devuelven más datos de los necesarios | Media | *Evals* que repiten cada caso varias veces y exigen que pase todas (*pass^k*); herramientas que devuelven solo los campos necesarios, ya seudonimizados | Pendiente |
 | RC-44 | La guía no explica si escribir una especificación antes de construir aporta algo fuera del desarrollo agéntico (A9), ni cuándo no compensa. La verificación con un modelo como juez solo se menciona: no se explica cómo separar quien ejecuta de quien verifica, cómo escribir la rúbrica ni cómo calibrar al juez | Media | **La especificación previa queda como opción, no como requisito.** El criterio de la guía sigue siendo el paso 1 del método: definir qué es un resultado correcto antes de construir, con el formato que convenga. Se añade cuándo puede compensar una especificación escrita (el resultado lo revisa otra persona, sus criterios se convierten en *evals*, el trabajo se encarga a terceros) y cuándo no (prototipos, exploración, tareas pequeñas), sin cambiar lo que fija cada perfil. EARS o Gherkin, solo como formatos posibles. En P6 y en la comprobación por rúbrica: verificador separado del ejecutor (otro contexto y, si se puede, otro modelo), un criterio binario cada vez con el razonamiento antes del veredicto y la evidencia citada, sesgos conocidos y calibración del juez contra una muestra revisada por personas, que se repite al cambiar el modelo o la rúbrica. Qué sustituye el juez (filtrar y priorizar la revisión humana en N1–N2) y qué no (comprobaciones ejecutables y aprobación humana de lo irreversible). Plantilla opcional de rúbrica de verificación, que complemente la de especificación. Capa semántica en el banco de pruebas. En V2, un agente verificador de este repositorio para lo que `comprobar.py` no puede comprobar. Las herramientas (Spec Kit, OpenSpec, Kiro) se actualizan en A9, sin repetirlas; NIST SP 800-218A se dirige a quien produce modelos y sistemas de IA, y solo se cita si encaja | Pendiente |
-| RC-45 | La validación V6 provisional da un acuerdo inicial del 71 % (kappa 0,67), por debajo del 80 %. La guía no aclara las fronteras A5/A10, A2/A3, A3/A11 y A2/A11, ni cómo se elige el principal de una composición, ni si la recomendación y la predicción sin agente o la investigación científica entran en su alcance. La correspondencia de la página 13 para los agentes de empleado es demasiado estrecha | Alta | **Parcial:** se añaden criterios de desempate y ejemplos en «Elegir un arquetipo», una regla para ordenar composiciones, una decisión de alcance y se amplía la correspondencia de la página 13. Pendiente repetir la medición con una segunda persona, sobre los desacuerdos o con una muestra nueva | Parcial |
+| RC-45 | La validación V6 provisional da un acuerdo inicial del 71 % (kappa 0,67), por debajo del 80 %. La guía no aclara las fronteras A5/A10, A2/A3, A3/A11 y A2/A11, ni cómo se elige el principal de una composición, ni si la recomendación y la predicción sin agente o la investigación científica entran en su alcance. La correspondencia de la página 13 para los agentes de empleado es demasiado estrecha | Alta | Criterios de desempate con ejemplos en «Elegir un arquetipo», regla para ordenar composiciones, decisión de alcance sobre predicción, recomendación e investigación científica, y correspondencia ampliada en la página 13. La nueva medición del acuerdo queda como recomendación en las condiciones de V6 | Resuelta después de 0.3.0 |
 
 ## Fuentes
 

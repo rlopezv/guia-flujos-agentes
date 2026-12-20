@@ -10,6 +10,8 @@
 
 El diseño estable del marco está en el [documento principal](../marco.md). Cada apartado de este anexo implementa el apartado de igual nombre de ese documento y solo contiene lo que depende de la versión de OpenCode.
 
+Las rutas de decisiones y especificaciones que aparecen en los ejemplos siguientes son ilustrativas y opcionales. Adáptalas a la organización del proyecto o elimínalas si no se mantiene ese tipo de documentación.
+
 ---
 
 ## Capas y precedencia
