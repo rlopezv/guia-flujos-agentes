@@ -4,7 +4,8 @@
 |---|---|---|---|
 | 20 de diciembre de 2026 | marzo de 2027 | Configuración, comandos, rutas y detalles de OpenCode 2 consultados en diciembre de 2026 | Instantánea de referencia; verificar antes de usar |
 
-> **Instantánea fechada.** Este anexo conserva una implementación de referencia consultada en diciembre de 2026. Las claves, comandos, rutas y capacidades pueden haber cambiado: verifica la documentación y la configuración antes de reutilizarlos. El marco estable y sus decisiones están en el [documento principal](../marco.md). Los nombres de repositorios, dominios y proveedores son ficticios.
+> [!WARNING]
+> Instantánea de la configuración de OpenCode consultada en diciembre de 2026. Las claves, comandos, rutas y capacidades pueden haber cambiado: verifica la documentación y la configuración antes de reutilizarlos. El marco estable y sus decisiones están en el [documento principal](../marco.md). Los nombres de repositorios, dominios y proveedores son ficticios.
 > La guía práctica para quien desarrolla (preparar el equipo, empezar en un repositorio, arrancar un proyecto desde cero) está en [guia-uso](../guia-uso.md).
 > Redactado para **OpenCode 2** (diciembre de 2026). La configuración de OpenCode 1 (`permission`, `bash`, `agent`, `mcp` sin `servers`) sigue cargando, pero no debe usarse en piezas nuevas. Comprobar siempre con `opencode debug config`.
 

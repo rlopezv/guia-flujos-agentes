@@ -16,10 +16,10 @@ La versión vigente y la lista de cambios están en el fichero `CHANGELOG.md` de
 | Parte | Para quién | Qué contiene |
 |---|---|---|
 | [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, antipatrones, correspondencia con otros catálogos y costes |
-| [Aplicaciones y casos](aplicaciones/README.md) | Quien busca una aplicación concreta | Desarrollo agéntico (A9), migración asistida (A7) y ejemplo completo del método con triaje (A1) |
+| [Aplicaciones y casos](aplicaciones/README.md) | Quien busca una aplicación concreta | Desarrollo agéntico (A9), migración asistida (A7), análisis exploratorio de datos (A10), asistente conversacional (A11) y ejemplo completo del método con triaje (A1) |
 | [Perfiles de organización](perfiles/personal.md) | Quien adapta el marco a un contexto | Tres perfiles de ejemplo con la misma estructura: [personal](perfiles/personal.md), [empresa privada](perfiles/empresa.md) y [Administración General del Estado](perfiles/age.md) |
-| [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos y [anexo de implementación de diciembre de 2026](fichas/anexos/anonimizacion-implementacion-2026-12.md) |
-| [Ejemplo con OpenCode](ejemplos/opencode/marco.md) | Quien implanta | Marco común de desarrollo agéntico y [anexo de configuración de diciembre de 2026](ejemplos/opencode/anexos/marco-opencode-2026-12.md), más su [guía de uso](ejemplos/opencode/guia-uso.md) |
+| [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos y [anexo de implementación](fichas/anexos/implementacion.md) |
+| [Ejemplo con OpenCode](ejemplos/opencode/marco.md) | Quien implanta | Marco común de desarrollo agéntico y [anexo de configuración](ejemplos/opencode/anexos/marco-opencode.md), más su [guía de uso](ejemplos/opencode/guia-uso.md) |
 | [Banco de pruebas](validacion/banco-pruebas.md) | Quien evalúa modelos o valida la guía | Tareas, métricas, umbrales, tabla de aptitud y plan de validación |
 | [Revisión de calidad](validacion/revision-calidad-2026-12.md) | Quien mantiene la guía | Carencias detectadas, prioridad, solución y estado |
 | [Plantillas](plantillas/ficha-flujo.md) | Cualquiera | Ficha de flujo, instrucciones de proyecto, especificación y entrada de catálogo |

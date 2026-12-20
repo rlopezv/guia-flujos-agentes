@@ -118,6 +118,8 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Cuándo no:** El mismo análisis se repite cada semana: entonces es A5 + A2. Los datos no pueden llevarse al entorno de cálculo. La pregunta exige datos personales que el flujo no está autorizado a tratar.
 - **Instancias:** Análisis de ventas ad hoc, causas de un aumento de incidencias, exploración de una encuesta, dimensionado de capacidad
 
+Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplicaciones/analisis-exploratorio-datos.md).
+
 > A5 y A10 trabajan con datos, pero no producen lo mismo. A5 deja datos limpios en un destino y se repite igual en cada ejecución. A10 responde a una pregunta y cada ejecución es distinta.
 
 ### A4 · Revisión y conformidad
@@ -168,6 +170,8 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Cuándo no:** Las entradas llegan por un canal asíncrono y solo hay que repartirlas (A1). La respuesta exige criterio profesional con responsabilidad (jurídico, médico): el asistente ayuda a quien responde, no responde por él.
 - **Riesgos propios:** Memoria persistente con datos personales (C3), suplantación de la persona usuaria, instrucciones ocultas en los documentos de la base de conocimiento.
 - **Instancias:** Atención al cliente de primer nivel, asistente interno de RR. HH., mesa de ayuda de TI, asistente de formación
+
+Desarrollado con un caso ficticio en [Asistente conversacional](../aplicaciones/asistente-conversacional.md).
 
 ## Arquetipos compuestos de dominio
 

@@ -6,6 +6,28 @@
 
 Este ejemplo recorre los [siete pasos del método](../guia/05-metodo.md) y termina con una ficha de flujo. El buzón, las solicitudes y los datos son ficticios. El diseño muestra cómo se toman las decisiones; sus umbrales son hipótesis para el piloto, no resultados medidos.
 
+```mermaid
+flowchart LR
+  I["Solicitud entrante"] --> C{"Clasificar y priorizar (P3)"}
+  C -->|Facturación| B["Consultar guía y preparar borrador (P2)"]
+  C -->|Técnica| T["Buscar documentación y preparar borrador (P2)"]
+  C -->|Baja| R["Preparar borrador según procedimiento (P2)"]
+  C -->|Urgente, ambiguo u otro| H["Escalar a una persona (O4)"]
+  B --> V["Revisión humana"]
+  T --> V
+  R --> V
+  V -->|Aprobado| S["Enviar respuesta y registrar traza (G3)"]
+  V -->|Cambios o rechazo| H
+```
+
+| Decisión | Diseño |
+|---|---|
+| Resultado | Solicitud clasificada, priorizada y asignada; borrador si procede |
+| Arquetipo y patrón | A1 · Triaje; P3 · Enrutamiento + P2 por ruta |
+| Control | Escalado de urgencias y casos ambiguos; aprobación humana de toda respuesta |
+| Evaluación inicial | 30 solicitudes sintéticas; ≥ 90 % de clasificación correcta y 100 % de urgencias detectadas |
+| Autonomía | N1 en piloto; N2 para clasificar y asignar solo al superar umbrales |
+
 ## Aplicación del método
 
 1. **Define el resultado.** Cada mensaje debe quedar clasificado, priorizado y asignado a una ruta; las respuestas propuestas son borradores, no se envían automáticamente.

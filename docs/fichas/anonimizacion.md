@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno en el cuerpo principal; las opciones de implementación están en un anexo fechado | Sin validar en un caso real |
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno en el cuerpo principal; las opciones de implementación están en un anexo con fecha de consulta | Sin validar en un caso real |
 
 > Ficha según la plantilla de la *Guía de flujos con agentes* (taxonomía M/H/S/C/P/O/G, arquetipos A1–A11). Los nombres, documentos y datos de los ejemplos son ficticios.
 > Es la implementación concreta del componente compartido **«hook de envío externo»**: todo lo que sale hacia un modelo público pasa por aquí.
@@ -168,7 +168,7 @@ El conjunto de evaluación crece con cada bloqueo o fuga detectados en producci�
 
 ## Opciones de implementación
 
-Las opciones concretas y las comparaciones de cobertura, servicios y condiciones de proveedores están en el [anexo fechado de diciembre de 2026](anexos/anonimizacion-implementacion-2026-12.md). Trátalo como una instantánea: verifica cada opción antes de implantarla.
+Las opciones concretas y las comparaciones de cobertura, servicios y condiciones de proveedores están en el [anexo de implementación](anexos/implementacion.md). Su aviso y tabla de revisión indican la fecha de consulta; verifica cada opción antes de implantarla.
 
 ### Contexto: identificación indirecta, acumulada y por conocimiento del modelo
 
@@ -187,7 +187,7 @@ Evaluación: añadir al corpus casos de identificación indirecta y conversacion
 
 ### Matriz de cobertura por canal
 
-La matriz de herramientas y canales consultada en diciembre de 2026 está en el [anexo de implementación](anexos/anonimizacion-implementacion-2026-12.md#matriz-de-cobertura-por-canal). La cobertura cambia según los productos y versiones; no se debe inferir la cobertura actual de esta ficha estable.
+La matriz de herramientas y canales consultada en diciembre de 2026 está en el [anexo de implementación](anexos/implementacion.md#matriz-de-cobertura-por-canal). La cobertura cambia según los productos y versiones; no se debe inferir la cobertura actual de esta ficha estable.
 
 ## Ocho preguntas de arranque
 
@@ -224,4 +224,4 @@ La matriz de herramientas y canales consultada en diciembre de 2026 está en el 
 - AWS Builder, [enmascarado antes de enviar datos a un modelo externo](https://builder.aws.com/content/3KRVrxhWdgefAOkPJtcTPaJBTh4/dont-send-that-to-the-llm-a-practical-guide-to-pii-masking).
 - [Estudio sobre evaluación de anonimizadores NER frente a LLM](https://arxiv.org/pdf/2602.12806).
 
-Las fuentes de las opciones técnicas fechadas están en el [anexo de implementación](anexos/anonimizacion-implementacion-2026-12.md#fuentes).
+Las fuentes de las opciones técnicas fechadas están en el [anexo de implementación](anexos/implementacion.md#fuentes).

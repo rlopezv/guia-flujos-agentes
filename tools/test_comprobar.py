@@ -139,11 +139,11 @@ class Contenido(Copia):
 class Changelog(Copia):
     def test_revision_posterior_a_la_version(self):
         self.cambiar_sin_publicar("Nada por ahora.")
-        self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
+        self.cambiar("CHANGELOG.md", "## 0.3.1 · 20 de diciembre de 2026", "## 0.3.1 · 19 de diciembre de 2026")
         self.detecta("después de la última versión")
 
     def test_revision_posterior_con_cambios_pendientes(self):
-        self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
+        self.cambiar("CHANGELOG.md", "## 0.3.1 · 20 de diciembre de 2026", "## 0.3.1 · 19 de diciembre de 2026")
         self.cambiar_sin_publicar("- Cambio pendiente.")
         self.assertFalse(any("última versión" in e for e in self.errores()))
 

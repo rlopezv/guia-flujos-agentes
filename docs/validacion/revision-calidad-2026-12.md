@@ -13,8 +13,8 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 0 | 4 | 0 | 4 |
-| Parcial | 1 | 1 | 1 | 3 |
+| Resuelta después de 0.3.0 | 0 | 5 | 0 | 5 |
+| Parcial | 1 | 0 | 1 | 2 |
 | Pendiente | 1 | 0 | 2 | 3 |
 | **Total** | **7** | **15** | **6** | **28** |
 
@@ -33,7 +33,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-04 | Ni los arquetipos ni el método se han validado en un caso real | Alta | Plan V1–V6 del [banco de pruebas](banco-pruebas.md). Empezar por V6, que no necesita modelos, y por V2 en este mismo repositorio | Pendiente |
 | RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6: clasificar 100 casos publicados | Parcial: falta ejecutar V6 |
 | RC-06 | Faltaban patrones presentes en otros catálogos: deliberación en grupo o debate, orquestación jerárquica, plan explícito revisable (libro de tareas) y la diferencia entre agentes como herramientas y traspaso | Media | P9 · Deliberación en grupo; variantes de P5; tabla de correspondencias | Resuelta en 0.3.0 |
-| RC-07 | Faltaban arquetipos para dos usos frecuentes: asistente conversacional y análisis exploratorio de datos | Media | Fichas A11 y A10 | Parcial: faltan sus documentos desarrollados y un caso aplicado de cada uno |
+| RC-07 | Faltaban arquetipos para dos usos frecuentes: asistente conversacional y análisis exploratorio de datos | Media | Fichas A11 y A10, cada una desarrollada con un caso sintético aplicado | Resuelta después de 0.3.0 |
 | RC-08 | La lista de arquetipos mezclaba funciones (A1–A6), dominios (A7, A9) y un control (A8) | Media | Grupos básicos y compuestos de dominio; A8 pasa a componente «pasarela de control» y su código queda reservado | Resuelta en 0.3.0 |
 | RC-09 | La relación entre comprobación disponible y autonomía, la idea más útil de los arquetipos, solo aparecía en una nota de A9 | Media | Sección «Comprobación y autonomía», niveles N0–N3 generales y campos «Comprobación» y «Autonomía máxima» en cada ficha | Resuelta en 0.3.0 |
 | RC-10 | Las fichas de arquetipo no decían cuándo no usarlos y no había ayuda para elegir uno | Media | Campo «Cuándo no» y tabla «¿qué produce el flujo?» | Resuelta en 0.3.0 |
@@ -61,7 +61,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-18 | No había normas ni plantillas de autoría, y la estructura de los documentos variaba | Media | [`CONTRIBUTING.md`](../../CONTRIBUTING.md), plantillas en `tools/plantillas/` y plantilla de pull request | Resuelta en 0.3.0 |
 | RC-22 | El bloque `policies` de `opencode.jsonc` usa una forma (`tool.use`, `read:*.env`) que no aparece en la documentación pública consultada, que muestra políticas con permisos anidados o `experimental.policies` con `provider.use`. Si no carga, los «nunca» no se aplican | Media | Sintaxis confirmada en la documentación de OpenCode V2; `debug config` carga las políticas y las pruebas con `.env` ficticio y `git push --force` (también con la opción tras otros argumentos) quedan bloqueadas | Resuelta después de 0.3.0 |
 | RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Retiradas de la hoja de ruta las menciones al estado privado y los nombres de ramas internas; se conserva el trabajo técnico pendiente | Resuelta después de 0.3.0 |
-| RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Opciones de implementación y detalles de configuración trasladados a anexos fechados; los documentos principales conservan el diseño y los criterios estables | Resuelta después de 0.3.0 |
+| RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Opciones de implementación y detalles de configuración trasladados a anexos con nombres estables y fecha de consulta interna; los documentos principales conservan el diseño y los criterios estables | Resuelta después de 0.3.0 |
 | RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Glosario mínimo en `CONTRIBUTING.md`; P8 pasa a «Traspaso entre pares» | Parcial: falta revisar el resto de documentos |
 | RC-26 | La hoja de ruta cita una carpeta `docs/decisiones/` que no existe | Baja | Crearla junto con la plantilla de registro de decisiones | Pendiente (en la hoja de ruta) |
 | RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |

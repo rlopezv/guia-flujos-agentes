@@ -4,7 +4,10 @@
 |---|---|---|---|
 | 20 de diciembre de 2026 | marzo de 2027 | Productos, versiones, condiciones y cobertura por canal, comprobados en diciembre de 2026 | Instantánea de referencia; verificar antes de usar |
 
-Este anexo conserva opciones técnicas y comerciales consultadas en diciembre de 2026. No es una lista de recomendaciones vigentes: comprueba las condiciones, capacidades, versiones y fuentes antes de adoptar una opción. El diseño estable del flujo está en la [ficha de anonimización](../anonimizacion.md).
+> [!WARNING]
+> Instantánea de opciones técnicas y comerciales consultadas en diciembre de 2026. No es una lista de recomendaciones vigentes: comprueba las condiciones, capacidades, versiones y fuentes antes de adoptar una opción.
+
+El diseño estable del flujo está en la [ficha de anonimización](../anonimizacion.md).
 
 ---
 

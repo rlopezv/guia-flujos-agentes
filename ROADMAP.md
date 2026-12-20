@@ -39,8 +39,8 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 **Prioridad media**
 
-- [ ] Documentos desarrollados de A10 y A11, cada uno con un caso aplicado (RC-07).
-- [x] Separar el contenido volátil de la ficha de anonimización y del marco con OpenCode en anexos fechados, para que la revisión trimestral sea abarcable (RC-24).
+- [x] Documentos desarrollados de A10 y A11, cada uno con un caso aplicado (RC-07).
+- [x] Separar el contenido volátil de la ficha de anonimización y del marco con OpenCode en anexos con fecha de consulta, para que la revisión trimestral sea abarcable (RC-24).
 - [ ] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md).
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).

@@ -2,6 +2,16 @@
 
 Cada cambio de contenido se anota en «Sin publicar» en la misma pull request que lo introduce. Al publicar una versión, esa sección pasa a llevar número y fecha. El procedimiento está en [`CONTRIBUTING.md`](CONTRIBUTING.md#cambios-y-versiones) y `tools/comprobar.py` lo hace cumplir.
 
+## Sin publicar
+
+### Añadido
+
+- **RC-07:** documentos de aplicación para A10 y A11, cada uno con un caso sintético y sus criterios de evaluación y control.
+
+### Cambiado
+
+- Recuperado el diagrama Mermaid y la tabla resumen del caso de triaje. Los anexos volátiles usan nombres estables; su fecha de consulta y el aviso de vigencia quedan dentro de cada documento.
+
 ## 0.3.1 · 20 de diciembre de 2026
 
 - **RC-22:** políticas de OpenCode verificadas; los patrones bloquean la lectura de `.env` y `git push --force`, también cuando la opción aparece después de otros argumentos.

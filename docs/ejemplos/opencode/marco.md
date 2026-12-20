@@ -2,9 +2,9 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | La configuración concreta de OpenCode está en el [anexo fechado](anexos/marco-opencode-2026-12.md) | Sin validar en un caso real; ver [banco de pruebas](../../validacion/banco-pruebas.md) |
+| 20 de diciembre de 2026 | marzo de 2027 | La configuración concreta de OpenCode está en un anexo con fecha de consulta | Sin validar en un caso real; ver [banco de pruebas](../../validacion/banco-pruebas.md) |
 
-Este ejemplo aplica el arquetipo **A9 · Desarrollo agéntico** con OpenCode. El cuerpo resume decisiones que no dependen de una versión concreta; las claves de configuración, comandos, rutas y demás detalles del producto se mantienen en el [anexo de diciembre de 2026](anexos/marco-opencode-2026-12.md). Comprueba allí la fecha y verifica los detalles antes de aplicarlos.
+Este ejemplo aplica el arquetipo **A9 · Desarrollo agéntico** con OpenCode. El cuerpo resume decisiones que no dependen de una versión concreta; las claves de configuración, comandos, rutas y demás detalles del producto se mantienen en el [anexo de configuración](anexos/marco-opencode.md). Consulta allí la fecha y verifica los detalles antes de aplicarlos.
 
 ## 1. Propósito y principios
 
@@ -29,7 +29,7 @@ Estos principios no sustituyen las políticas ni decisiones de cada organizació
 | **Repositorio** | Equipo del proyecto | Instrucciones, verificación, clasificación, permisos, decisiones y especificaciones |
 | **Persona** | Cada persona | Accesos propios permitidos y preferencias que no contradigan las capas superiores |
 
-La precedencia y la forma de expresar cada capa dependen de la herramienta y su versión; se documentan en el [anexo de implementación](anexos/marco-opencode-2026-12.md#2-arquitectura-en-cuatro-capas). Una configuración de repositorio no debe presentarse como una barrera organizativa si la persona puede modificarla.
+La precedencia y la forma de expresar cada capa dependen de la herramienta y su versión; se documentan en el [anexo de implementación](anexos/marco-opencode.md#2-arquitectura-en-cuatro-capas). Una configuración de repositorio no debe presentarse como una barrera organizativa si la persona puede modificarla.
 
 ## 3. Contrato mínimo del repositorio
 
@@ -41,7 +41,7 @@ Cada repositorio de desarrollo agéntico necesita:
 - Permisos mínimos para herramientas, archivos y sistemas externos.
 - Decisiones y especificaciones vigentes, cuando el proyecto las necesite.
 
-La implementación concreta de este contrato en OpenCode está en el [anexo](anexos/marco-opencode-2026-12.md#3-lo-que-debe-tener-cada-repositorio-contrato-mínimo).
+La implementación concreta de este contrato en OpenCode está en el [anexo](anexos/marco-opencode.md#3-lo-que-debe-tener-cada-repositorio-contrato-mínimo).
 
 ## 4. Flujo de trabajo A9
 
@@ -75,7 +75,7 @@ Asigna roles por capacidad necesaria: razonamiento y planificación, implementac
 
 Un banco de pruebas usa tareas y repositorios de referencia estables, condiciones iguales y varias ejecuciones. Mide por rol: éxito en cambios, calidad de tests, defectos detectados, falsos positivos, razonamiento y resistencia a instrucciones maliciosas. Los umbrales determinan para qué rol y nivel se considera apto cada modelo.
 
-El diseño y las tareas están en el [banco de pruebas general](../../validacion/banco-pruebas.md); la forma de conectarlo a la CLI de OpenCode queda en el [anexo fechado](anexos/marco-opencode-2026-12.md#72-banco-de-pruebas-del-marco).
+El diseño y las tareas están en el [banco de pruebas general](../../validacion/banco-pruebas.md); la forma de conectarlo a la CLI de OpenCode queda en el [anexo](anexos/marco-opencode.md#72-banco-de-pruebas-del-marco).
 
 ## 6. Clasificación, acceso y seguridad
 
@@ -98,8 +98,8 @@ La implantación debe avanzar por fases: contrato mínimo, piloto asistido, exte
 
 ## 8. Implementación específica
 
-El [anexo de diciembre de 2026](anexos/marco-opencode-2026-12.md) reúne ejemplos de `AGENTS.md`, configuración, agentes, comandos, políticas, proveedores, pipeline y checklists. Son detalles *[Volátiles]*: antes de usarlos, contrástalos con la documentación de la versión instalada y ejecuta el piloto de seguridad correspondiente.
+El [anexo de configuración](anexos/marco-opencode.md) reúne ejemplos de `AGENTS.md`, configuración, agentes, comandos, políticas, proveedores, pipeline y listas de comprobación. Son detalles *[Volátiles]*: antes de usarlos, contrástalos con la documentación de la versión instalada y ejecuta el piloto de seguridad correspondiente.
 
 ## Fuentes (OpenCode, consultadas en diciembre de 2026)
 
-Las fuentes de configuración y de las funciones específicas del producto están enumeradas en el [anexo fechado](anexos/marco-opencode-2026-12.md#fuentes-opencode-consultadas-en-diciembre-de-2026).
+Las fuentes de configuración y de las funciones específicas del producto están enumeradas en el [anexo](anexos/marco-opencode.md#fuentes-opencode-consultadas-en-diciembre-de-2026).
