@@ -240,9 +240,14 @@ class CambiosConBase(Copia):
 
     def test_segunda_revision_el_mismo_dia(self):
         self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
+        self.cambiar(
+            "docs/guia/12-antipatrones.md",
+            "| 20 de diciembre de 2026 |",
+            "| 21 de diciembre de 2026 |",
+        )
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
-        self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 20), base="base"), [])
+        self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
 
     def test_registro_v2_no_exige_changelog(self):
         self.anadir("docs/validacion/v2/registro.csv", RegistroV2.FILA)

@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno; escenario y documentos sintéticos | Ejemplo ilustrativo; no validado en un caso real |
+| 21 de diciembre de 2026 | marzo de 2027 | Ninguno; escenario y documentos sintéticos | Ejemplo ilustrativo; no validado en un caso real |
 
 Este documento desarrolla [A11 · Asistente conversacional](../guia/07-arquetipos.md#a11--asistente-conversacional) con un servicio ficticio de préstamo de material. El asistente responde desde documentación aprobada, aclara dudas entre turnos y escala excepciones. No tramita préstamos ni decide sobre casos particulares.
 
@@ -28,6 +28,20 @@ El servicio ficticio publica una guía de devolución. El asistente tiene acceso
 El asistente separa la instrucción documentada de la excepción sin cobertura. Pide permiso antes de escalar y no afirma que la devolución esté registrada.
 
 ### Diseño del flujo
+
+```mermaid
+flowchart TD
+  I["Petición"] --> C{"¿Falta algún dato para entenderla?"}
+  C -->|Sí| P["Preguntar y aclarar"] --> C
+  C -->|No| F["Consultar la guía aprobada"]
+  F --> R{"¿La guía respalda la respuesta?"}
+  R -->|Sí| A["Responder con la fuente"]
+  A -->|Hay otra duda| I
+  R -->|No: no consta o hay excepción| E["Explicar el límite y ofrecer derivación"]
+  E --> D{"¿La persona acepta?"}
+  D -->|Sí| H["Derivar a una persona"]
+  D -->|No| X["Cerrar sin registrar ni modificar el préstamo"]
+```
 
 - **Fórmula:** P1 + S2[guía aprobada] + H2[consulta de solo lectura] + C1[hilo de la conversación, sin memoria persistente] + G1 + O4[escalado] + G2[conversaciones de prueba].
 - **Ámbito:** explicar el procedimiento publicado y ayudar a encontrar información. Fuera de alcance: aprobar excepciones, cambiar fechas, registrar devoluciones o dar garantías no presentes en la guía.

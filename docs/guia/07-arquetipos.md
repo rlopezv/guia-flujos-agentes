@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Cobertura contrastada en V6, aprobada con condiciones ([resultados](../validacion/v6/resultados.md)); el método sigue sin validar en un caso real |
+| 21 de diciembre de 2026 | marzo de 2027 | Ninguno | Cobertura contrastada en V6, aprobada con condiciones ([resultados](../validacion/v6/resultados.md)); el método sigue sin validar en un caso real |
 
 Un arquetipo fija la **estructura** de un flujo (pasos y patrón) y deja **huecos** que se rellenan con parámetros para cada caso. Así se generaliza sin perder calidad: el esqueleto se reutiliza y el conocimiento específico entra por configuración y skills.
 
@@ -12,6 +12,15 @@ Los arquetipos se organizan en dos grupos:
 - **Compuestos de dominio**, que combinan básicos para un ámbito concreto (A7, A9).
 
 Los controles que se colocan en el camino de cualquier flujo, como la pasarela de control, no son arquetipos sino [componentes](#biblioteca-de-componentes-compartidos).
+
+```mermaid
+flowchart LR
+  P["Patrones P1–P9"] --> A["Arquetipo: resultado y estructura reutilizable"]
+  A --> I["Instancia: arquetipo más configuración del caso"]
+  B["Arquetipos básicos"] --> I
+  C["Compuestos de dominio: A7 y A9"] --> I
+  X["Componentes compartidos"] -. "se incorporan si hacen falta" .-> I
+```
 
 > [!NOTE]
 > En V6, los arquetipos cubrieron 83 de 100 casos antes de decidir si las predicciones y recomendaciones sin agente quedaban dentro del alcance; con esa decisión, la estimación de cobertura queda entre el 79 % y el 81 %. El acuerdo inicial fue del 71 %. V6 se cierra con condiciones, no como cumplimiento íntegro de los criterios ([resultados](../validacion/v6/resultados.md)).
@@ -92,6 +101,15 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 
 - **Señal:** Llegan muchas entradas heterogéneas que hay que repartir o resolver.
 - **Secuencia:** Recibir → Clasificar → Priorizar → Resolver o asignar → Escalar
+
+```mermaid
+flowchart LR
+  I["Entrada"] --> C["Clasificar y priorizar"]
+  C --> R{"¿Ruta clara?"}
+  R -->|Sí| A["Resolver o asignar"]
+  R -->|No| H["Escalar"]
+```
+
 - **Fórmula:** P3 + P2 por ruta + O3[evento] + H2[sistema origen] + S2[base de conocimiento] + S3[ejemplos por categoría] + O4[criterio de escalado]
 - **Parámetros:** `fuente` · `categorías` · `reglas de prioridad` · `acción por ruta` · `escalado` · `modelo clasificador`
 - **Comprobación:** Por rúbrica: casos etiquetados con su categoría y prioridad correctas.
@@ -107,6 +125,17 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 
 - **Señal:** Hay que enterarse a tiempo de cambios relevantes en fuentes que nadie revisa a diario.
 - **Secuencia:** Observar → Detectar cambios respecto a lo ya visto → Filtrar por relevancia → Agrupar y priorizar → Alertar → Registrar la respuesta
+
+```mermaid
+flowchart LR
+  F["Observar fuentes"] --> C["Comparar con lo ya visto"]
+  C --> R{"¿Cambio relevante?"}
+  R -->|Sí| A["Alertar"]
+  R -->|No| G["Registrar sin alertar"]
+  A --> M["Actualizar memoria"]
+  G --> M
+```
+
 - **Fórmula:** P2 + O3[calendario o evento] + H1/H2[fuentes, solo lectura] + S1[criterio de relevancia] + C3[estado de lo ya visto] + O4[notificar] + G2[alertas etiquetadas]
 - **Parámetros:** `fuentes` · `frecuencia` · `criterio de relevancia` · `umbral de alerta` · `destinatarios y canal` · `agrupación` · `exclusiones`
 - **Comprobación:** Por rúbrica: alertas etiquetadas como útiles o no, y cambios importantes sembrados en las fuentes para medir los que se escapan.
@@ -123,6 +152,15 @@ Desarrollado con un caso ficticio en [Vigilancia y alerta](../aplicaciones/vigil
 
 - **Señal:** Hay que generar un documento con estructura conocida a partir de datos.
 - **Secuencia:** Brief → Recopilar datos → Borrador → Revisar contra rúbrica → Aprobar
+
+```mermaid
+flowchart LR
+  B["Encargo y datos"] --> D["Redactar borrador"]
+  D --> R["Revisar con rúbrica"]
+  R -->|Ajustes| D
+  R -->|Conforme| H["Aprobación humana"]
+```
+
 - **Fórmula:** P2 + P6[rúbrica] + H2/H3[fuentes] + S1[guía del dominio] + S3[documentos modelo] + O4[aprobador]
 - **Parámetros:** `tipo de documento` · `fuentes` · `plantilla` · `rúbrica` · `máx. iteraciones` · `aprobador`
 - **Comprobación:** Por rúbrica. Ejecutable para el formato y para las cifras que se pueden recalcular.
@@ -137,6 +175,16 @@ Caso de uso de referencia: [informe semanal recurrente](04-casos-de-uso.md); aú
 
 - **Señal:** Una pregunta abierta que exige consultar fuentes que no se conocen de antemano.
 - **Secuencia:** Pregunta → Planificar fuentes → Buscar en paralelo → Verificar → Sintetizar
+
+```mermaid
+flowchart LR
+  P["Pregunta abierta"] --> B["Planificar y buscar fuentes"]
+  B --> V["Verificar citas y datos"]
+  V -->|Falta respaldo| B
+  V -->|Respaldado| S["Sintetizar respuesta"]
+  S --> H["Validación humana"]
+```
+
 - **Fórmula:** P5 + O1[trabajadores] + H1[búsqueda] + C2[notas] + P6[verificación de datos]
 - **Parámetros:** `pregunta` · `fuentes permitidas` · `nº máx. de subagentes` · `profundidad` · `formato de salida`
 - **Comprobación:** Humana para las conclusiones. Por rúbrica para la trazabilidad: cada afirmación tiene una fuente que la respalda.
@@ -152,6 +200,16 @@ Caso de uso de referencia: [informe de investigación](04-casos-de-uso.md); aún
 
 - **Señal:** Una pregunta sobre datos que no tiene un informe hecho y exige explorar, calcular y contrastar hipótesis.
 - **Secuencia:** Pregunta → Entender los datos → Calcular con código → Contrastar → Presentar con el método
+
+```mermaid
+flowchart LR
+  P["Pregunta sobre datos"] --> E["Explorar datos"]
+  E --> C["Calcular con código"]
+  C --> V["Contrastar resultados"]
+  V -->|Falla| E
+  V -->|Pasa| R["Explicar método y límites"]
+```
+
 - **Fórmula:** P7[acotado] + H3[cálculo] + H2[orígenes] + G1[solo lectura] + C2[cuaderno de análisis] + O4[conclusiones]
 - **Parámetros:** `fuentes de datos` · `permisos de lectura` · `entorno de ejecución` · `límite de pasos` · `formato de salida` · `quién valida`
 - **Comprobación:** Ejecutable para los cálculos, porque el código se puede volver a ejecutar. Humana para la interpretación.
@@ -168,6 +226,15 @@ Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplica
 
 - **Señal:** Hay que comprobar un documento o entregable contra una política o norma.
 - **Secuencia:** Recibir → Dividir por áreas → Revisar contra política → Informe de hallazgos → Decisión humana
+
+```mermaid
+flowchart LR
+  D["Entregable"] --> A["Revisar por áreas"]
+  A --> H["Consolidar hallazgos"]
+  H --> R["Informe con evidencia"]
+  R --> P["Decisión humana"]
+```
+
 - **Fórmula:** P4[por área] + S1[política] + S2[normativa] + P6[consolidación] + O4[decisión]. Si las áreas deben acordar un criterio común, P9 en lugar de P4.
 - **Parámetros:** `tipo de documento` · `áreas` · `política aplicable` · `niveles de severidad` · `umbral de decisión`
 - **Comprobación:** Por rúbrica: hallazgos contra la norma, con una muestra revisada por una persona experta para medir el *recall*.
@@ -182,6 +249,15 @@ Caso aplicado en composición con A5: [ficha de anonimización](../fichas/anonim
 
 - **Señal:** Datos de un origen deben limpiarse, convertirse y llevarse a otro destino.
 - **Secuencia:** Extraer → Limpiar → Transformar → Validar → Cargar o publicar
+
+```mermaid
+flowchart LR
+  O["Origen"] --> L["Limpiar y transformar"]
+  L --> V{"¿Pasa las validaciones?"}
+  V -->|No| X["Detener y corregir"]
+  V -->|Sí| D["Cargar en destino"]
+```
+
 - **Fórmula:** P2 + H3[código] + H2[origen, destino] + O2[validaciones] + G2[controles de calidad]
 - **Parámetros:** `origen` · `esquema destino` · `reglas de limpieza` · `validaciones` · `frecuencia`
 - **Comprobación:** Ejecutable: esquemas, reglas de validación y conciliación de totales.
@@ -196,6 +272,17 @@ Caso aplicado en composición con A4: [ficha de anonimización](../fichas/anonim
 
 - **Señal:** Un evento obliga a realizar acciones en varios sistemas.
 - **Secuencia:** Disparador → Comprobar condiciones → Actuar en sistemas → Confirmar → Registrar
+
+```mermaid
+flowchart LR
+  E["Evento"] --> C["Comprobar condiciones"]
+  C --> A{"¿Acción irreversible?"}
+  A -->|Sí| H["Aprobación humana"]
+  A -->|No| X["Actuar"]
+  H --> X
+  X --> V["Confirmar estado y registrar"]
+```
+
 - **Fórmula:** P2 + O3[evento] + H2[sistemas con API] o H4[sistemas sin API] + G1[permisos] + O4[acciones irreversibles]
 - **Parámetros:** `disparador` · `condiciones previas` · `acciones y sistemas` · `acciones con aprobación` · `registro`
 - **Comprobación:** Ejecutable si se puede confirmar el estado final en cada sistema; si no, humana.
@@ -210,6 +297,17 @@ Caso de uso de referencia: [gestión de facturas de proveedores](04-casos-de-uso
 
 - **Señal:** Personas preguntan o piden cosas en lenguaje natural y la respuesta se construye en varios turnos.
 - **Secuencia:** Entender la petición → Aclarar lo que falta → Consultar conocimiento o sistemas → Responder o actuar → Escalar a una persona
+
+```mermaid
+flowchart LR
+  P["Petición"] --> C{"¿Falta contexto?"}
+  C -->|Sí| A["Aclarar"] --> C
+  C -->|No| F["Consultar fuentes"]
+  F --> R{"¿Hay respaldo?"}
+  R -->|Sí| S["Responder"]
+  R -->|No| H["Decir no consta o escalar"]
+```
+
 - **Fórmula:** P1 (P3 si hay dominios distintos; P8 si el caso pasa entre especialistas) + S2[base de conocimiento] + H2[sistemas, solo lectura por defecto] + C3[memoria con política] + G1 + O4[escalado] + G2[conversaciones de prueba]
 - **Parámetros:** `audiencia` · `ámbito permitido` · `fuentes de conocimiento` · `acciones permitidas` · `criterio de escalado` · `memoria y retención` · `canal`
 - **Comprobación:** Por rúbrica, sobre conversaciones de prueba y una muestra de conversaciones reales. Humana para los casos sensibles.
@@ -229,6 +327,16 @@ Desarrollado en [Migración asistida](../aplicaciones/migracion-asistida.md).
 
 - **Señal:** Muchas unidades (repositorios, servicios, esquemas, documentos) deben llegar a un destino conocido con transformaciones que se repiten.
 - **Secuencia:** Extraer el contrato del destino → Revisar cada unidad contra el catálogo → Planificar → Aplicar → Verificar → Registrar el estado
+
+```mermaid
+flowchart LR
+  D["Contrato destino"] --> U["Revisar cada unidad"]
+  U --> P["Planificar cambio"]
+  P --> A["Aplicar por unidad"]
+  A --> V["Verificar y registrar"]
+  V -->|Brecha común| B["Backlog de plataforma"]
+```
+
 - **Fórmula:** A5[contrato] + A4[catálogo] + A2[plan] + A6 o A9[aplicar] + C3[catálogo y estado por unidad] + O3[campaña] + O4[aprobación por unidad]
 - **Parámetros:** `unidad` · `contrato del destino` · `catálogo de patrones` · `modo de despliegue` · `oleadas` · `criterio de equivalencia`
 - **Comprobación:** Ejecutable cuando la equivalencia entre origen y destino se puede comprobar (compilación, tests, cifras comparadas). Si no, por rúbrica del catálogo.
@@ -243,6 +351,16 @@ Desarrollado en [Desarrollo agéntico](../aplicaciones/desarrollo-agentico.md).
 
 - **Señal:** Hay que cambiar código que tiene una verificación ejecutable.
 - **Secuencia:** Especificar → Explorar → Planificar → Implementar en rama → Verificar → Revisar con otro agente → Proponer con evidencias → Aprobación humana
+
+```mermaid
+flowchart LR
+  T["Tarea y criterios"] --> I["Implementar en rama"]
+  I --> V["Ejecutar comprobaciones"]
+  V -->|Falla| I
+  V -->|Pasa| R["Revisión independiente"]
+  R --> H["Aprobación humana"]
+```
+
 - **Fórmula:** P7[acotado] + H3[verificación ejecutable] + S1[contexto del repositorio] + O1[revisor independiente] + G1[permisos de comandos] + O4[fusión] + G2[tasa de aceptación]
 - **Parámetros:** `comando de verificación` · `nivel de autonomía` · `límite de pasos` · `modelo por rol` · `comandos permitidos` · `criterio de revisión`
 - **Comprobación:** Ejecutable: tests, compilación, linter y comprobación de tipos. Es la condición para usar este arquetipo.

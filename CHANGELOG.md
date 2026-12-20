@@ -4,9 +4,11 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 
 ## Sin publicar
 
-### Corregido
+### Añadido
 
-- `.gitignore` excluye los archivos `.zip` y los ficheros `:Zone.Identifier` que puede crear una copia desde Windows a WSL.
+- Prueba de revisiones repetidas el mismo día actualizada a la fecha de diciembre de 2026.
+
+### Corregido
 
 ## 0.4.0 · 20 de diciembre de 2026
 
@@ -37,6 +39,7 @@ Primera validación de la guía (V6, aprobada con condiciones), inicio rápido, 
 - **RC-44:** página 16, «Verificar el trabajo de los agentes»: verificador separado del ejecutor, rúbricas binarias con razonamiento y evidencia, sesgos conocidos del modelo como juez, calibración, qué sustituye y qué no, y cuándo compensa una especificación previa, como opción. Plantilla opcional de rúbrica de verificación.
 - **RC-43:** cada caso de las *evals* se ejecuta varias veces y para automatizar cuenta acertar en todas (*pass^k*); las herramientas devuelven solo los campos que el paso necesita.
 - **V2:** protocolo y registro de tareas en `docs/validacion/v2/`. `comprobar.py` valida el registro y no exige entrada en el CHANGELOG al añadir filas; `AGENTS.md` pide registrar cada tarea que proponga un agente.
+- Diagramas de flujo en las aplicaciones A8–A11 que no los tenían y un esquema de la relación entre patrones, arquetipos, componentes e instancias en la página 7.
 
 ### Cambiado
 
@@ -66,6 +69,7 @@ Primera validación de la guía (V6, aprobada con condiciones), inicio rápido, 
 - **RC-29:** los patrones de `git push` en las políticas de OpenCode ya no bloquean ramas con «-f» en el nombre ni `--follow-tags`; sus límites se documentan y se recomienda proteger la rama principal en el servidor.
 - **RC-30:** la fórmula del caso de A11 usa C1, no C3 (memoria persistente).
 - **RC-34:** `tools/comprobar.py --base` acepta un documento cuya fecha de revisión ya es la del día.
+- `.gitignore` excluye los archivos `.zip` y los ficheros `:Zone.Identifier` que puede crear una copia desde Windows a WSL.
 
 ## 0.3.1 · 20 de diciembre de 2026
 

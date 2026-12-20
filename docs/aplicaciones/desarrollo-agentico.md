@@ -2,13 +2,27 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Enfoques del mercado, evidencia y herramientas de ejemplo, marcados con *[Volátil]* | Sin validar en un caso real |
+| 21 de diciembre de 2026 | marzo de 2027 | Enfoques del mercado, evidencia y herramientas de ejemplo, marcados con *[Volátil]* | Sin validar en un caso real |
 
 Desarrollo agéntico (arquetipo **A9**): un agente modifica código y comprueba su propio trabajo ejecutando tests, compilación, linter o comprobación de tipos. La ficha del arquetipo está en [Arquetipos de flujo](../guia/07-arquetipos.md). Esta página reúne lo necesario para aplicarlo: el arranque de proyectos desde cero, la preparación del entorno de trabajo, los enfoques del mercado, el mapa del ciclo de desarrollo y el marco común con sus perfiles de organización.
 
 Un ejemplo completo de aplicación con una herramienta concreta está en [Ejemplo con OpenCode](../ejemplos/opencode/marco.md).
 
 ## A9 desde cero
+
+```mermaid
+flowchart LR
+  T["Tarea"] --> C["Persona fija criterios de aceptación"]
+  C --> P["Agente explora y propone plan"]
+  P --> I["Agente implementa en una rama"]
+  I --> V["Ejecuta comprobaciones"]
+  V --> R{"¿Pasan las comprobaciones?"}
+  R -->|No| I
+  R -->|Sí| Q["Revisión independiente"]
+  Q --> H{"¿La persona aprueba el cambio?"}
+  H -->|Pide cambios| I
+  H -->|Sí| M["Fusión humana"]
+```
 
 A9 supone un proyecto que ya tiene código, comprobación automática y contexto escrito. En un proyecto nuevo no hay nada de eso, y el riesgo cambia: si el agente escribe a la vez el código y los tests que lo validan, ambos pueden compartir el mismo error de interpretación. **El primer entregable no es la funcionalidad, sino lo que permite comprobarla.**
 

@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno; datos y escenario sintéticos | Ejemplo ilustrativo; no validado en un caso real |
+| 21 de diciembre de 2026 | marzo de 2027 | Ninguno; datos y escenario sintéticos | Ejemplo ilustrativo; no validado en un caso real |
 
 Este documento desarrolla [A10 · Análisis exploratorio de datos](../guia/07-arquetipos.md#a10--análisis-exploratorio-de-datos) con una pregunta que exige explorar, calcular y contrastar datos. El agente aporta cálculos reproducibles; una persona interpreta y valida las conclusiones.
 
@@ -106,6 +106,19 @@ Todo el aumento del tiempo por tipo está en las solicitudes complejas que llega
 - **No es A5 ni A2.** El entregable es una respuesta a una pregunta, no datos transformados para un destino. Si el análisis se repitiera cada semana, pasaría a ser A5 + A2.
 
 ### Diseño del flujo
+
+```mermaid
+flowchart TD
+  P["Pregunta: ¿qué explica el aumento?"] --> D["Comprobar datos y reproducir la media"]
+  D --> C{"¿Cambió la definición de la medida?"}
+  C -->|Sí| H["Pedir confirmación humana"]
+  H --> N["Homogeneizar las semanas"]
+  C -->|No| N
+  N --> X["Desglosar y calcular con código"]
+  X --> V["Contrastar recuentos, sumas y reproducibilidad"]
+  V --> R["Presentar resultado, límites y método"]
+  R --> A["La persona valida la interpretación"]
+```
 
 - **Fórmula:** P7 acotado + H3[cálculo] + H2[origen de lectura] + G1[solo lectura] + C2[cuaderno de análisis de esta sesión] + O4[definiciones y conclusiones].
 - **Herramientas:** lectura de una copia de los datos y ejecución de código en un entorno aislado; sin escritura en el origen ni acceso a red.

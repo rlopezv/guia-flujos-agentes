@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Las notificaciones que ofrece Argo CD, marcadas con *[Volátil]*; el log y el escenario son sintéticos | Ejemplo ilustrativo; no validado en un caso real |
+| 21 de diciembre de 2026 | marzo de 2027 | Las notificaciones que ofrece Argo CD, marcadas con *[Volátil]*; el log y el escenario son sintéticos | Ejemplo ilustrativo; no validado en un caso real |
 
 Este documento desarrolla [A8 · Vigilancia y alerta](../guia/07-arquetipos.md#a8--vigilancia-y-alerta) con los logs de despliegue de una plataforma ficticia. El flujo lee cada día lo que nadie revisa, descarta el ruido conocido y alerta solo de lo nuevo o de lo que empeora. También muestra dónde termina la vigilancia y empieza el [triaje](../guia/07-arquetipos.md#a1--triaje).
 
@@ -56,6 +56,23 @@ El flujo recuerda lo que ya ha visto (C3). Esa memoria es lo que le permite dist
 | Reintentos de sincronización | Vigilada, en torno a 2 al día | Alerta si se duplica |
 
 ### Reglas de decisión
+
+```mermaid
+flowchart TD
+  L["Leer el log cada día"] --> N["Normalizar y agrupar mensajes"]
+  N --> F{"¿Es un fallo de despliegue?"}
+  F -->|Sí| T["Derivar a triaje A1"]
+  F -->|No| M{"¿Es conocido o nuevo?"}
+  M -->|Conocido| U{"¿Supera umbral o empeora?"}
+  U -->|No| G["Registrar; no alertar"]
+  U -->|Sí| A["Enviar alerta"]
+  M -->|Nuevo| S{"¿Es relevante según las reglas?"}
+  S -->|No| G
+  S -->|Sí| A
+  A --> C["Persona confirma agrupación o nuevo ruido"]
+  C --> E["Actualizar memoria para la próxima ejecución"]
+  G --> E
+```
 
 - **Nuevo:** alerta si aparece con 5 o más líneas en un día o reaparece otro día; si no, se registra sin alertar.
 - **Aceptado:** alerta solo si supera su umbral.
