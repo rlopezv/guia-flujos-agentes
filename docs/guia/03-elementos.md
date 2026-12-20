@@ -338,6 +338,7 @@ flowchart LR
 - **Cuándo:** Al elegir patrón y modelo, y al escalar volumen.
 - **Evitar:** Ignorar que los sistemas multiagente multiplican el consumo de tokens.
 - **Ejemplo:** Caché de instrucciones repetidas y modelo pequeño para pasos sencillos.
+- **Cómo estimarlo:** consulta [Costes y latencia](14-costes.md); compara el coste por resultado aceptado, no solo el coste por ejecución.
 
 ## Fuentes
 

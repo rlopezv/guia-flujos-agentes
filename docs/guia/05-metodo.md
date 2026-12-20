@@ -14,6 +14,10 @@ El orden importa: cada paso depende del anterior. Documenta cada respuesta en la
 6. **Construye un conjunto de evaluación.** 20–50 casos reales, incluidos los difíciles y los que deben escalarse. Define cómo se puntúa cada uno.
 7. **Prototipa, mide e itera.** Ejecuta, revisa trazas (G3), corrige instrucciones y herramientas antes que añadir complejidad. Pasa a producción con disparador (O3) y monitorización.
 
+## Ejemplo completo
+
+El [triaje de solicitudes de soporte](../aplicaciones/triaje-soporte.md) recorre los siete pasos con un caso ficticio y termina con una ficha de flujo rellenada. El ejemplo deja visible qué decisiones se toman en cada paso y qué queda pendiente de medir; no es una validación de un caso real.
+
 ---
 
 <!-- navegación -->

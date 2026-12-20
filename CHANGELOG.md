@@ -2,9 +2,13 @@
 
 Cada cambio de contenido se anota en «Sin publicar» en la misma pull request que lo introduce. Al publicar una versión, esa sección pasa a llevar número y fecha. El procedimiento está en [`CONTRIBUTING.md`](CONTRIBUTING.md#cambios-y-versiones) y `tools/comprobar.py` lo hace cumplir.
 
-## Sin publicar
+## 0.3.1 · 20 de diciembre de 2026
 
-Nada por ahora.
+- **RC-22:** políticas de OpenCode verificadas; los patrones bloquean la lectura de `.env` y `git push --force`, también cuando la opción aparece después de otros argumentos.
+- **RC-23:** retiradas de la hoja de ruta las menciones al estado privado de repositorios y a nombres de ramas internas.
+- Pruebas de `tools/comprobar.py` adaptadas para cubrir tanto la sección «Sin publicar» vacía como la que contiene cambios.
+- **RC-19:** visión general ampliada, ejemplo completo del método con ficha de flujo y página estable de costes añadidos.
+- **RC-24:** opciones de implementación de anonimización y detalles de OpenCode trasladados a anexos fechados.
 
 ## 0.3.0 · 20 de diciembre de 2026
 

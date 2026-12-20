@@ -53,6 +53,19 @@ class Copia(unittest.TestCase):
         self.assertIn(viejo, texto, f"la prueba no encuentra «{viejo}» en {ruta}")
         fichero.write_text(texto.replace(viejo, nuevo, 1), encoding="utf-8")
 
+    def cambiar_sin_publicar(self, contenido):
+        fichero = self.raiz / "CHANGELOG.md"
+        texto = fichero.read_text(encoding="utf-8")
+        texto, cambios = re.subn(
+            r"(## Sin publicar\n\n).*?(?=\n## )",
+            lambda m: m.group(1) + contenido + "\n",
+            texto,
+            count=1,
+            flags=re.S,
+        )
+        self.assertEqual(cambios, 1, "no se encuentra la sección «Sin publicar»")
+        fichero.write_text(texto, encoding="utf-8")
+
     def anadir(self, ruta, texto):
         fichero = self.raiz / ruta
         fichero.write_text(fichero.read_text(encoding="utf-8") + texto, encoding="utf-8")
@@ -125,12 +138,13 @@ class Contenido(Copia):
 
 class Changelog(Copia):
     def test_revision_posterior_a_la_version(self):
+        self.cambiar_sin_publicar("Nada por ahora.")
         self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
         self.detecta("después de la última versión")
 
     def test_revision_posterior_con_cambios_pendientes(self):
         self.cambiar("CHANGELOG.md", "## 0.3.0 · 20 de diciembre de 2026", "## 0.3.0 · 19 de diciembre de 2026")
-        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Cambio pendiente.")
+        self.cambiar_sin_publicar("- Cambio pendiente.")
         self.assertFalse(any("última versión" in e for e in self.errores()))
 
     def test_sin_publicar_obligatorio(self):
@@ -167,14 +181,14 @@ class CambiosConBase(Copia):
 
     def test_cambio_sin_fecha_de_revision(self):
         self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
-        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Texto nuevo.")
+        self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.detecta("actualiza «Revisado»", base="base")
 
     def test_cambio_completo(self):
         self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
         self.cambiar("docs/guia/12-antipatrones.md", "| 20 de diciembre de 2026 |", "| 21 de diciembre de 2026 |")
-        self.cambiar("CHANGELOG.md", "## Sin publicar\n\nNada por ahora.", "## Sin publicar\n\n- Texto nuevo.")
+        self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
 

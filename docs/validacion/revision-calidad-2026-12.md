@@ -13,8 +13,9 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Parcial | 1 | 2 | 1 | 4 |
-| Pendiente | 1 | 3 | 2 | 6 |
+| Resuelta después de 0.3.0 | 0 | 4 | 0 | 4 |
+| Parcial | 1 | 1 | 1 | 3 |
+| Pendiente | 1 | 0 | 2 | 3 |
 | **Total** | **7** | **15** | **6** | **28** |
 
 ## Rigor y fuentes
@@ -36,7 +37,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-08 | La lista de arquetipos mezclaba funciones (A1–A6), dominios (A7, A9) y un control (A8) | Media | Grupos básicos y compuestos de dominio; A8 pasa a componente «pasarela de control» y su código queda reservado | Resuelta en 0.3.0 |
 | RC-09 | La relación entre comprobación disponible y autonomía, la idea más útil de los arquetipos, solo aparecía en una nota de A9 | Media | Sección «Comprobación y autonomía», niveles N0–N3 generales y campos «Comprobación» y «Autonomía máxima» en cada ficha | Resuelta en 0.3.0 |
 | RC-10 | Las fichas de arquetipo no decían cuándo no usarlos y no había ayuda para elegir uno | Media | Campo «Cuándo no» y tabla «¿qué produce el flujo?» | Resuelta en 0.3.0 |
-| RC-19 | La guía central era delgada frente a sus anexos: método de siete líneas, sin ejemplo de principio a fin, seis antipatrones | Media | Antipatrones de diseño, seguridad, coste y operación. El método enlaza con la elección de arquetipo y la autonomía | Parcial: falta el ejemplo completo del método |
+| RC-19 | La guía central era delgada frente a sus anexos: método de siete líneas, sin ejemplo de principio a fin, seis antipatrones | Media | Visión general ampliada; ejemplo del método con ficha de flujo completa y página de costes | Resuelta después de 0.3.0 |
 | RC-20 | La página de seguridad no trataba la comunicación entre agentes (ASI07), aunque P8 la introduce | Media | Control «Comunicación entre agentes» y antipatrón de permisos heredados | Resuelta en 0.3.0 |
 
 ## Coherencia interna
@@ -58,9 +59,9 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-16 | La reorganización del 11 de diciembre (P8, página 09, aplicaciones) se publicó sin entrada en el CHANGELOG, y la hoja de ruta decía «versión 0.1.x» cuando la última era la 0.2.2 | Alta | Entrada 0.2.3 reconstruida a partir del historial; la versión deja de figurar fuera del CHANGELOG | Resuelta en 0.3.0 |
 | RC-17 | No había ningún mecanismo que impidiera desalinear el CHANGELOG y el contenido | Alta | Sección «Sin publicar», anotación en la misma pull request y comprobaciones: con `--base`, cambio de contenido sin entrada o documento sin fecha actualizada hacen fallar el CI; sin `--base`, una fecha de revisión posterior a la última versión sin entradas pendientes también falla | Resuelta en 0.3.0 |
 | RC-18 | No había normas ni plantillas de autoría, y la estructura de los documentos variaba | Media | [`CONTRIBUTING.md`](../../CONTRIBUTING.md), plantillas en `tools/plantillas/` y plantilla de pull request | Resuelta en 0.3.0 |
-| RC-22 | El bloque `policies` de `opencode.jsonc` usa una forma (`tool.use`, `read:*.env`) que no aparece en la documentación pública consultada, que muestra políticas con permisos anidados o `experimental.policies` con `provider.use`. Si no carga, los «nunca» no se aplican | Media | Verificar con `opencode debug config` e intentar leer un `.env` en una sesión de prueba; corregir la forma si no bloquea. No se ha cambiado sin verificarlo | Pendiente |
-| RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Decisión del autor: retirar esas menciones o aceptarlas como públicas | Pendiente |
-| RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Separar lo volátil en anexos fechados y dejar estable el cuerpo | Pendiente |
+| RC-22 | El bloque `policies` de `opencode.jsonc` usa una forma (`tool.use`, `read:*.env`) que no aparece en la documentación pública consultada, que muestra políticas con permisos anidados o `experimental.policies` con `provider.use`. Si no carga, los «nunca» no se aplican | Media | Sintaxis confirmada en la documentación de OpenCode V2; `debug config` carga las políticas y las pruebas con `.env` ficticio y `git push --force` (también con la opción tras otros argumentos) quedan bloqueadas | Resuelta después de 0.3.0 |
+| RC-23 | El repositorio ya es accesible públicamente, pero la hoja de ruta mantiene «hacerlo público» como pendiente y cita repositorios privados y ramas internas | Media | Retiradas de la hoja de ruta las menciones al estado privado y los nombres de ramas internas; se conserva el trabajo técnico pendiente | Resuelta después de 0.3.0 |
+| RC-24 | La ficha de anonimización y el marco con OpenCode concentran mucho contenido volátil; su revisión trimestral es costosa para una sola persona | Media | Opciones de implementación y detalles de configuración trasladados a anexos fechados; los documentos principales conservan el diseño y los criterios estables | Resuelta después de 0.3.0 |
 | RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Glosario mínimo en `CONTRIBUTING.md`; P8 pasa a «Traspaso entre pares» | Parcial: falta revisar el resto de documentos |
 | RC-26 | La hoja de ruta cita una carpeta `docs/decisiones/` que no existe | Baja | Crearla junto con la plantilla de registro de decisiones | Pendiente (en la hoja de ruta) |
 | RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |

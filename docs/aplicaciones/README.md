@@ -21,7 +21,7 @@ A10 (análisis exploratorio de datos) y A11 (asistente conversacional) están de
 
 | Documento | Arquetipo | Contenido |
 |---|---|---|
-| [Triaje de solicitudes de soporte](triaje-soporte.md) | A1 | Ejemplo de clasificación, priorización y respuesta |
+| [Triaje de solicitudes de soporte](triaje-soporte.md) | A1 | Ejemplo completo del método, desde la necesidad hasta la ficha de flujo |
 | [Ficha de anonimización](../fichas/anonimizacion.md) | A5 + A4 | Diseño completo del flujo de seudonimización de consultas |
 
 La [guía principal](../guia/01-vision-general.md) presenta los conceptos,

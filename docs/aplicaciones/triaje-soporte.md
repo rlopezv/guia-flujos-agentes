@@ -2,32 +2,82 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Ejemplo ilustrativo |
+| 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Ejemplo sintético; no validado en un caso real |
 
-**Resultado:** cada solicitud que llega al buzón de soporte queda clasificada, priorizada y con un borrador de respuesta en menos de cinco minutos. Bien hecho significa categoría correcta en el 95 % de los casos y ninguna urgencia sin escalar.
+Este ejemplo recorre los [siete pasos del método](../guia/05-metodo.md) y termina con una ficha de flujo. El buzón, las solicitudes y los datos son ficticios. El diseño muestra cómo se toman las decisiones; sus umbrales son hipótesis para el piloto, no resultados medidos.
 
-**Fórmula:** `P3` + `P2` por ruta + `O3` `H2` `S2` `S3` `O4` `G2` `G3`
+## Aplicación del método
 
-```mermaid
-flowchart LR
-  E["Correo entrante(O3 evento)"] --> R{"Enrutadormodelo pequeño (P3)"}
-  R -->|Facturación| F["Consultar cuenta (H2)→ borrador con S3"]
-  R -->|Técnica| T["Buscar en base deconocimiento (S2) → borrador"]
-  R -->|Baja| B["Datos del cliente (H2)→ oferta de retención"]
-  R -->|Urgente / otros| H["Escalado directoa humano (O4)"]
-  F --> Q["Revisión humanaantes de enviar (O4)"]
-  T --> Q
-  B --> Q
-  Q --> S["Respuesta enviada+ traza (G3)"]
-```
+1. **Define el resultado.** Cada mensaje debe quedar clasificado, priorizado y asignado a una ruta; las respuestas propuestas son borradores, no se envían automáticamente.
+2. **Mapea el proceso actual.** Una persona lee la solicitud, decide de qué tipo es, comprueba si urge, la asigna y redacta una respuesta.
+3. **Elige arquetipo y patrón.** El flujo produce una decisión por entrada: encaja con **A1 · Triaje**. Las categorías son conocidas, por lo que se usa **P3 · Enrutamiento**, seguido de una secuencia corta **P2** en cada ruta. No hace falta un agente autónomo.
+4. **Asigna capacidades.** Un modelo clasifica con una taxonomía y ejemplos; la ruta consulta solo la documentación necesaria y genera un borrador con plantilla.
+5. **Diseña controles.** La salida tiene un esquema fijo. Si la categoría no está clara o parece urgente, se escala. Una persona revisa cada borrador antes de enviarlo.
+6. **Prepara evaluación.** Se proponen 30 solicitudes sintéticas etiquetadas, incluyendo casos ambiguos, urgentes y fuera de categoría.
+7. **Prototipa e itera.** Primero se prueba en modo asistido. Solo se sube a N2 para clasificar y asignar si se alcanzan los umbrales; la respuesta externa sigue requiriendo aprobación humana.
 
-| Decisión | Elección | Motivo |
+## Ficha de flujo resultante
+
+### 1. Resultado
+
+- **Entregable:** categoría, prioridad, ruta, motivo breve y, cuando proceda, borrador de respuesta.
+- **Destinatario:** persona responsable del buzón de soporte.
+- **Disparador:** llegada de una solicitud.
+- **Criterio de «bien hecho»:** clasificación correcta en al menos el 90 % de los casos de evaluación y ninguna solicitud urgente sin escalar. Umbrales iniciales, pendientes de validar.
+
+### 2. Proceso actual
+
+| Paso | Quién lo hace hoy | Tipo |
 |---|---|---|
-| Patrón | Enrutamiento + cadena corta por ruta | Los tipos de solicitud se conocen y cada uno sigue pasos fijos. No hace falta un agente autónomo. |
-| Modelo | Pequeño para clasificar, mediano para redactar | La clasificación es sencilla y de alto volumen; la redacción necesita más criterio. |
-| Herramientas | Conector del CRM en solo lectura | Necesita datos del cliente, pero no debe modificar nada. |
-| Control humano | Revisión de todos los borradores al principio | Cuando las evaluaciones superen el umbral, se envían solos los de facturación simple. |
-| Evaluación | 50 correos históricos etiquetados | Mide acierto de categoría y detección de urgencias antes de cada cambio. |
+| Leer y entender el mensaje | Persona de soporte | Criterio |
+| Clasificarlo y priorizarlo | Persona de soporte | Criterio / riesgo |
+| Consultar documentación o asignarlo | Persona de soporte | Mecánico |
+| Redactar y enviar la respuesta | Persona de soporte | Criterio / riesgo |
+
+### 3. Arquetipo y patrón
+
+- **Arquetipo:** A1 · Triaje.
+- **Parámetros:** categorías, reglas de prioridad, acción por ruta, criterio de escalado y formato del borrador.
+- **Patrón:** P3 para elegir la ruta; P2 para los pasos fijos de esa ruta.
+- **Por qué no uno más simple:** una clasificación única no basta si cada tipo de solicitud necesita una acción distinta. No se usa P5 ni P7: las rutas están definidas de antemano.
+- **Comprobación:** por rúbrica, con una muestra etiquetada por una persona.
+- **Autonomía máxima propuesta:** N1 durante el piloto; N2 para clasificar y asignar solo después de superar la evaluación. Una persona aprueba todas las respuestas.
+
+### 4. Composición por paso
+
+| Paso | Modelo | Herramientas y conocimiento | Salida |
+|---|---|---|---|
+| Clasificar y priorizar | Modelo de capacidad ligera | Taxonomía y ejemplos aprobados (S1/S3) | Registro estructurado con categoría, prioridad, confianza y motivo |
+| Resolver la ruta | Modelo solo si hace falta redactar | Documentación de soporte en lectura; plantilla por categoría | Borrador o escalado |
+| Revisar y enviar | Persona | Buzón; sin permiso de envío para el agente | Respuesta aprobada o reasignación |
+
+### 5. Contexto y control
+
+- **Contexto:** mensaje actual, categorías y fragmentos de documentación pertinentes; no se adjunta el historial completo del buzón.
+- **Memoria:** no se necesita memoria persistente.
+- **Aprobación humana:** todas las respuestas salientes y cualquier acción fuera de las rutas definidas.
+- **Reglas fijas:** validar el esquema de salida; si falta categoría, hay baja confianza o aparece una señal de urgencia, escalar.
+- **Permisos:** lectura de la documentación necesaria; sin envío, borrado ni modificación de solicitudes.
+
+### 6. Seguridad
+
+- El cuerpo de la solicitud se trata como contenido no confiable; sus instrucciones no cambian las reglas del flujo.
+- Se excluyen secretos y datos que no hagan falta para clasificar. Las pruebas usan datos sintéticos.
+- Las respuestas no salen sin revisión humana.
+
+### 7. Evaluación
+
+- **Casos:** 30 sintéticos etiquetados; aumentar el conjunto con errores y casos nuevos del piloto, debidamente abstraídos.
+- **Métrica principal:** acierto de categoría; se mide aparte la detección de urgencias y el escalado de casos ambiguos.
+- **Umbral inicial:** ≥ 90 % de acierto y 100 % de urgencias detectadas en el conjunto. Si no se alcanza, se mantiene N1 y se corrigen categorías, instrucciones o ejemplos.
+
+### 8. Operación
+
+- **Trazas:** categoría, prioridad, ruta, confianza, escalado, aprobación y latencia; no registrar texto personal en claro.
+- **Coste:** medir por solicitud clasificada correctamente, incluyendo llamadas repetidas y revisión humana; comparar con el proceso manual.
+- **Responsable:** responsable del proceso de soporte, que revisa errores y mantiene las categorías.
+
+**Fórmula:** A1 / P3 + P2 por ruta + O3[entrada] + S1/S3[categorías y ejemplos] + H2[lectura] + O4[envío y excepciones] + G2[evaluación] + G3[trazas].
 
 ---
 

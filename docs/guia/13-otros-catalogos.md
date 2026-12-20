@@ -68,4 +68,4 @@ Los arquetipos son propios de esta guía y clasifican por **lo que produce** el 
 ---
 
 <!-- navegación -->
-[← Antipatrones](12-antipatrones.md) · [Índice](../index.md)
+[← Antipatrones](12-antipatrones.md) · [Índice](../index.md) · [Costes y latencia →](14-costes.md)
