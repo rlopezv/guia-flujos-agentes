@@ -48,6 +48,20 @@ Pregunta: **¿qué produce el flujo?**
 - **Si encajan varios**, el proceso es una [composición](#composición-de-arquetipos).
 - **Si no encaja ninguno**, diseña desde el [árbol de patrones](06-elegir-patron.md) y anota el caso. Con tres instancias parecidas, puede proponerse un arquetipo nuevo (regla de tres).
 
+### Desempatar arquetipos cercanos
+
+| Duda | Elige… | Ejemplo |
+|---|---|---|
+| **A5 o A10** | A5 si la salida principal son datos limpios en otro destino; A10 si se exploran datos para responder una pregunta concreta. | En V6-003, el ETL es A5; la optimización y las respuestas sobre la cadena de suministro son A10. Normalizar un catálogo para cargarlo es A5; explicar por qué aumentaron las incidencias es A10. |
+| **A2 o A3** | A2 si el encargo es producir un documento de estructura conocida; A3 si lo central es responder una pregunta abierta investigando fuentes que no se conocen de antemano. El formato de informe, por sí solo, no convierte A3 en A2. | V6-009 resume acuerdos y destaca cláusulas: es A2 si el resumen es el entregable; sería A3 si hubiera que investigar una pregunta abierta en fuentes desconocidas. |
+| **A3 o A11** | A3 si se encarga una investigación con una respuesta final; A11 si el valor está en una conversación de varios turnos que aclara y resuelve la petición de una persona. | V6-035 describe una búsqueda empresarial, no una conversación: A3 si se encarga investigar y sintetizar; A11 si una persona dialoga con el asistente para resolver consultas. |
+| **A2 o A11** | A2 si se encarga un entregable escrito; A11 si se encarga asistencia conversacional, aunque durante el diálogo se redacte un texto. | En V6-077, si el objetivo es entregar un correo redactado, es A2; si el valor principal es ayudar en varios turnos a formularlo y ajustarlo, es A11. |
+
+Una frontera se decide por el **resultado que aporta valor**, no por la herramienta, el tipo de modelo o un paso intermedio. Si el caso declara dos resultados distintos que se necesitan, usa una composición; si uno solo es el resultado y el otro es una técnica para obtenerlo, usa un arquetipo.
+
+> [!NOTE]
+> La guía clasifica flujos agénticos, no cualquier sistema que use IA. Una predicción o recomendación producida directamente por un modelo, sin un agente que explore datos o gestione entradas, queda fuera del alcance (`NO ENCAJA`). Si un agente explora datos para responder una pregunta concreta, es A10; si clasifica y dirige cada entrada, es A1. La investigación científica encaja en A3 cuando el agente busca y sintetiza fuentes, o en A10 cuando analiza datos para responder una pregunta. El diseño de proteínas o una simulación científica como resultado de un sistema especializado, sin ese flujo agéntico, queda fuera del alcance.
+
 ## Comprobación y autonomía
 
 El tipo de comprobación disponible es lo que más limita la autonomía de un flujo. Un agente solo puede trabajar sin supervisión si algo le dice, en cada vuelta, si va bien.
@@ -329,6 +343,8 @@ Hasta la versión 0.2 figuraba como arquetipo candidato **A8**. Se retiró como 
 
 Los procesos reales suelen encadenar arquetipos. La salida de uno es la entrada del siguiente, con un formato acordado entre ambos.
 
+- Pon primero el arquetipo del **resultado principal**: el que responde al objetivo por el que se usa el flujo. Añade después solo los arquetipos que producen otro resultado necesario; las fuentes, los modelos, la búsqueda y los pasos auxiliares no forman por sí solos una composición.
+- Si dos resultados tienen importancia equivalente, elige primero el que el caso presenta como objetivo principal. Si el texto no lo aclara, registra la duda en vez de inferir el orden a partir de la secuencia técnica.
 - **A1 → A2:** se clasifica una solicitud y se genera el documento que responde a ella (oferta, certificado).
 - **A8 → A1:** lo que detecta la vigilancia entra como una entrada más en una cola de triaje.
 - **A8 → A3:** una alerta abre una investigación sobre su alcance (por ejemplo, el impacto de una norma recién publicada).

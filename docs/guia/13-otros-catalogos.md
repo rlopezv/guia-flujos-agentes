@@ -40,12 +40,12 @@ Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describ
 
 ## Arquetipos
 
-Los arquetipos son propios de esta guía y clasifican por **lo que produce** el flujo. Otros catálogos de casos de uso clasifican por **a quién sirve** el agente. Es otro eje y sirve para comprobar la cobertura: el catálogo público de casos de Google Cloud agrupa en seis tipos de agente.
+Los arquetipos son propios de esta guía y clasifican por **lo que produce** el flujo. Otros catálogos de casos de uso clasifican por **a quién sirve** el agente. Es otro eje y sirve para comprobar la cobertura: el catálogo público de casos de Google Cloud agrupa en seis tipos de agente. La correspondencia es orientativa, no exclusiva: en la muestra V6, los casos de agente de empleado también incluyeron los arquetipos A1, A5, A6, A8 y A10.
 
 | Tipo de agente (Google Cloud) | Arquetipos que lo cubren |
 |---|---|
 | Cliente | A11, A1 |
-| Empleado | A2, A3, A11 |
+| Empleado | A1, A2, A3, A5, A6, A8, A10, A11 |
 | Creativo | A2 |
 | Código | A9, A7 |
 | Datos | A5, A8, A10 |

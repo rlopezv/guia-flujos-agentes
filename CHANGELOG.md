@@ -21,8 +21,8 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-42:** la página de seguridad añade «Cuando al agente le falta un dato»: «no consta» como resultado válido, citas comprobadas por un script, fuentes por orden y búsqueda sin contexto interno. Control nuevo, variante de P6 con evaluador determinista, casos «no consta» en G2, riesgos en A3 y A11 y dos prácticas nuevas en la página 12.
 - **RC-40:** `tools/comprobar.py` recalcula el resumen de carencias y comprueba la correspondencia entre RC abiertas o parciales y la hoja de ruta, y entre puntos cerrados y RC resueltas. Se añaden pruebas para los recuentos y los desajustes.
 - **V6, resultado provisional:** cobertura del 83 % (cumple) y acuerdo inicial del 71 %, kappa 0,67 (no cumple), entre una persona y una sesión de modelo sin contexto, con la desviación documentada. Clasificaciones por identificador en `docs/validacion/v6/` y prueba que reproduce las cifras.
-- Registro de RC-45: fronteras entre arquetipos, principal de una composición, alcance y correspondencia de la página 13, a partir de V6.
-- **V6 · Cobertura de los arquetipos:** protocolo previo a la clasificación, muestra reproducible de 100 casos por identificador y huella, y scripts para preparar las hojas, medir cobertura y acuerdo, y conciliar resultados. Los textos de los casos no se incorporan al repositorio; la clasificación queda pendiente.
+- **RC-45, primera parte:** «Elegir un arquetipo» añade criterios para las fronteras A5/A10, A2/A3, A3/A11 y A2/A11, una regla para ordenar composiciones y aclara el alcance de predicciones, recomendaciones e investigación científica sin un flujo agéntico. La página 13 amplía la correspondencia de agentes de empleado. RC-45 queda parcial: falta repetir el acuerdo con una segunda persona.
+- **V6 · Cobertura de los arquetipos:** protocolo previo a la clasificación, muestra reproducible de 100 casos por identificador y huella, y scripts para preparar las hojas, medir cobertura y acuerdo, y conciliar resultados. Se conservan las clasificaciones por identificador, sin textos de casos ni notas.
 
 ### Cambiado
 
