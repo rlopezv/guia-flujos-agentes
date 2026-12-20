@@ -15,8 +15,8 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
 | Resuelta después de 0.3.0 | 1 | 12 | 4 | 17 |
 | Parcial | 1 | 0 | 0 | 1 |
-| Pendiente | 3 | 1 | 3 | 7 |
-| **Total** | **10** | **23** | **10** | **43** |
+| Pendiente | 3 | 2 | 3 | 8 |
+| **Total** | **10** | **24** | **10** | **44** |
 
 ## Rigor y fuentes
 
@@ -92,13 +92,14 @@ Revisión del estado del repositorio tras la versión 0.3.1, con los cambios pos
 
 ## Cuarta revisión: casos de la práctica diaria
 
-Carencias detectadas al contrastar la guía con situaciones de uso diario: scripts para acotar el no determinismo (incorporado a RC-37), consultas a modelos no gobernados y agentes que inventan o buscan fuera lo que les falta.
+Carencias detectadas al contrastar la guía con situaciones de uso diario: scripts para acotar el no determinismo (incorporado a RC-37), consultas a modelos no gobernados, agentes que inventan o buscan fuera lo que les falta, y especificación y verificación del trabajo de los agentes.
 
 | Código | Carencia | Prioridad | Solución | Estado |
 |---|---|---|---|---|
 | RC-41 | Las consultas a modelos no gobernados solo se tratan con la pasarela y la mesa de preparación. No se dice cuándo sirve un prompt para anonimizar y cuándo es un antipatrón, no hay un prompt de aviso para los chatbots web, la política por categoría se centra en datos personales y no en credenciales ni datos de infraestructura, y no se recogen los ajustes mínimos de privacidad de los proveedores más extendidos | Alta | En la ficha de anonimización: anonimizar con un prompt solo en un modelo local que devuelve posiciones, no texto, con la sustitución hecha por un script; antipatrón de pedírselo al modelo externo; prompt de aviso al inicio de la sesión como detector a posteriori, sin repetir el valor y con la acción según el tipo; categorías de credenciales (bloquear y rotar) e infraestructura (generalizar); principios de ajustes mínimos. En el anexo, tabla fechada por proveedor (Claude, ChatGPT, Gemini): entrenamiento, retención, chats temporales, memoria y qué hace el usuario. Los ajustes reducen la exposición, pero no convierten una cuenta personal en un canal válido para datos de la organización | Pendiente |
 | RC-42 | La guía no diseña el bucle que evita que el agente invente un dato que le falta o lo busque fuera llevando contexto interno en la consulta | Alta | «No consta» como resultado válido en las instrucciones y en las *evals*; verificación de citas con un script y vuelta al generador (P6 con evaluador determinista); búsqueda sin contexto privilegiado: el agente con datos internos formula una pregunta abstracta y un subagente sin esos datos busca fuera; orden de fuentes: índice interno, dominios aprobados y web abierta con aprobación. Control nuevo en seguridad, variante de P6 y prácticas | Pendiente |
 | RC-43 | No se mide la variación entre ejecuciones y las herramientas devuelven más datos de los necesarios | Media | *Evals* que repiten cada caso varias veces y exigen que pase todas (*pass^k*); herramientas que devuelven solo los campos necesarios, ya seudonimizados | Pendiente |
+| RC-44 | La guía no explica si escribir una especificación antes de construir aporta algo fuera del desarrollo agéntico (A9), ni cuándo no compensa. La verificación con un modelo como juez solo se menciona: no se explica cómo separar quien ejecuta de quien verifica, cómo escribir la rúbrica ni cómo calibrar al juez | Media | **La especificación previa queda como opción, no como requisito.** El criterio de la guía sigue siendo el paso 1 del método: definir qué es un resultado correcto antes de construir, con el formato que convenga. Se añade cuándo puede compensar una especificación escrita (el resultado lo revisa otra persona, sus criterios se convierten en *evals*, el trabajo se encarga a terceros) y cuándo no (prototipos, exploración, tareas pequeñas), sin cambiar lo que fija cada perfil. EARS o Gherkin, solo como formatos posibles. En P6 y en la comprobación por rúbrica: verificador separado del ejecutor (otro contexto y, si se puede, otro modelo), un criterio binario cada vez con el razonamiento antes del veredicto y la evidencia citada, sesgos conocidos y calibración del juez contra una muestra revisada por personas, que se repite al cambiar el modelo o la rúbrica. Qué sustituye el juez (filtrar y priorizar la revisión humana en N1–N2) y qué no (comprobaciones ejecutables y aprobación humana de lo irreversible). Plantilla opcional de rúbrica de verificación, que complemente la de especificación. Capa semántica en el banco de pruebas. En V2, un agente verificador de este repositorio para lo que `comprobar.py` no puede comprobar. Las herramientas (Spec Kit, OpenSpec, Kiro) se actualizan en A9, sin repetirlas; NIST SP 800-218A se dirige a quien produce modelos y sistemas de IA, y solo se cita si encaja | Pendiente |
 
 ## Fuentes
 

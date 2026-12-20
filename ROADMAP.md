@@ -49,6 +49,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [ ] Delimitar qué es y qué no es la guía y aclarar el papel de sus repositorios de apoyo. Revisar las referencias a `docs/decisiones/`; adoptar una convención ADR/MADR existente si basta, y crear material propio solo si se justifica (RC-26).
 - [x] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
 - [ ] Medir la variación entre ejecuciones en las *evals* y minimizar los datos que devuelven las herramientas (RC-43).
+- [ ] Verificación del trabajo de los agentes: verificador separado del ejecutor, rúbricas binarias y calibración del modelo como juez. Cuándo compensa una especificación previa fuera de A9, como opción y no como requisito (RC-44).
 
 **Prioridad baja**
 

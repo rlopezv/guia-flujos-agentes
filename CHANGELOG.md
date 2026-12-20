@@ -16,6 +16,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - Registro de RC-38 a RC-40 en la revisión de calidad.
 - **RC-37:** página 15, «Arquitectura de un agente implementado»: definición, ejecución y sesión; componentes y quién los activa; dónde vive la lógica (modelo, script o *hook*) y cómo desarrollar los scripts; identidad, contrato y permisos; composición; alternativas de implementación y organización neutral de ficheros. Anexo fechado con las correspondencias en OpenCode, Claude Code y Codex. La página 12 añade la práctica sobre los scripts y amplía la de permisos con la credencial de cada agente.
 - Registro de RC-41 a RC-43 (cuarta revisión: casos de la práctica diaria).
+- Registro de RC-44: verificación del trabajo de los agentes y cuándo compensa una especificación previa, como opción y no como requisito.
 
 ### Cambiado
 
