@@ -14,6 +14,8 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-38:** el marco legal cubre los flujos que tratan datos de personas o deciden sobre ellas: cuatro preguntas previas, artículos 22 y 35 del RGPD, anexo III y artículos 27 y 50 del Reglamento de IA, y el criterio de la guía (N1 para decisiones sobre personas, registro de la decisión humana, evaluación por grupos). Advertencias en A1, A4, A8 y A11, campo nuevo en la plantilla de ficha de flujo y transparencia en el caso de A11.
 - **RC-39:** la página 12 pasa a «Buenas prácticas y antipatrones», con cada práctica junto al error que evita, cómo se comprueba y dónde se explica. `comprobar.py` verifica su estructura.
 - Registro de RC-38 a RC-40 en la revisión de calidad.
+- **RC-37:** página 15, «Arquitectura de un agente implementado»: definición, ejecución y sesión; componentes y quién los activa; dónde vive la lógica (modelo, script o *hook*) y cómo desarrollar los scripts; identidad, contrato y permisos; composición; alternativas de implementación y organización neutral de ficheros. Anexo fechado con las correspondencias en OpenCode, Claude Code y Codex. La página 12 añade la práctica sobre los scripts y amplía la de permisos con la credencial de cada agente.
+- Registro de RC-41 a RC-43 (cuarta revisión: casos de la práctica diaria).
 
 ### Cambiado
 
@@ -33,6 +35,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 
 ### Corregido
 
+- El enlace de la sentencia SCHUFA apunta al texto de la sentencia C‑634/21, en español.
 - **RC-29:** los patrones de `git push` en las políticas de OpenCode ya no bloquean ramas con «-f» en el nombre ni `--follow-tags`; sus límites se documentan y se recomienda proteger la rama principal en el servidor.
 - **RC-30:** la fórmula del caso de A11 usa C1, no C3 (memoria persistente).
 - **RC-34:** `tools/comprobar.py --base` acepta un documento cuya fecha de revisión ya es la del día.

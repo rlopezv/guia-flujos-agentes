@@ -51,6 +51,7 @@ El recorrido detallado está en el [método](05-metodo.md). El [ejemplo completo
 | Diseñar los pasos y documentar decisiones | [Método](05-metodo.md), [elección del patrón](06-elegir-patron.md) y [plantilla](08-plantilla.md) |
 | Evitar riesgos de seguridad, operación o coste | [Retos](09-retos-llm.md), [seguridad](10-seguridad.md), [marco legal](11-marco-legal.md), [buenas prácticas y antipatrones](12-antipatrones.md) y [costes](14-costes.md) |
 | Ver ejemplos desarrollados por arquetipo | [Mapa de casos de uso aplicados](../aplicaciones/README.md) |
+| Implementar un agente: componentes, contratos, composición y ficheros | [Arquitectura de un agente implementado](15-arquitectura.md) |
 | Adaptar o implantar un flujo | [Perfiles](../perfiles/personal.md) y [ejemplo con OpenCode](../ejemplos/opencode/marco.md) |
 | Saber si el marco funciona | [Banco de pruebas y plan de validación](../validacion/banco-pruebas.md) |
 

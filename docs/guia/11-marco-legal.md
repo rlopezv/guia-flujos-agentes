@@ -54,7 +54,7 @@ La tabla anterior se centra en el desarrollo. Cuando el flujo en funcionamiento 
 
 - [Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930), artículos 5 y 97.
 - [Reglamento (UE) 2016/679, Reglamento General de Protección de Datos](http://data.europa.eu/eli/reg/2016/679/oj) y [Ley Orgánica 3/2018 (LOPDGDD)](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
-- Tribunal de Justicia de la Unión Europea, [sentencia SCHUFA, asunto C‑634/21](https://curia.europa.eu/juris/document/document.jsf?text=&docid=282187&pageIndex=0&doclang=EN&mode=req&dir=&occ=first&part=1), 7 de diciembre de 2023: una puntuación puede ser una decisión automatizada si quien decide se apoya de forma determinante en ella.
+- Tribunal de Justicia de la Unión Europea, [sentencia SCHUFA, asunto C‑634/21](https://curia.europa.eu/juris/document/document.jsf?text=&docid=280426&pageIndex=0&doclang=ES&mode=req&dir=&occ=first&part=1), 7 de diciembre de 2023: una puntuación puede ser una decisión automatizada si quien decide se apoya de forma determinante en ella.
 - [Reglamento (UE) 2024/1689, de Inteligencia Artificial](http://data.europa.eu/eli/reg/2024/1689/oj).
 - Comisión Europea, *AI Act Service Desk*, [ejemplos de alto riesgo en el ámbito del empleo](https://ai-act-service-desk.ec.europa.eu/en/employment-0), consultado en diciembre de 2026.
 - Economist & Jurist, [*Verdades y mentiras del Ómnibus: ¿tengo que etiquetar el contenido generado con IA a partir del 2 de agosto de 2026?*](https://www.economistjurist.es/articulos-juridicos-destacados/verdades-y-mentiras-del-omnibus-tengo-que-etiquetar-el-contenido-generado-con-ia-a-partir-del-2-de-agosto-de-2026/): el Ómnibus no aplaza el artículo 50.

@@ -15,7 +15,7 @@ La versión vigente y la lista de cambios están en el fichero `CHANGELOG.md` de
 
 | Parte | Para quién | Qué contiene |
 |---|---|---|
-| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, buenas prácticas y antipatrones, correspondencia con otros catálogos y costes |
+| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, buenas prácticas y antipatrones, correspondencia con otros catálogos, costes y arquitectura de un agente implementado, con su [anexo de correspondencias por herramienta](guia/anexos/correspondencias-herramientas.md) |
 | [Casos de uso aplicados](aplicaciones/README.md) | Quien busca un ejemplo desarrollado | Mapa entre arquetipos A1–A11, casos de referencia y desarrollos disponibles |
 | [Perfiles de organización](perfiles/personal.md) | Quien adapta el marco a un contexto | Tres perfiles de ejemplo con la misma estructura: [personal](perfiles/personal.md), [empresa privada](perfiles/empresa.md) y [Administración General del Estado](perfiles/age.md) |
 | [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos y [anexo de implementación](fichas/anexos/implementacion.md) |

@@ -13,10 +13,10 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 1 | 11 | 4 | 16 |
+| Resuelta después de 0.3.0 | 1 | 12 | 4 | 17 |
 | Parcial | 1 | 0 | 0 | 1 |
-| Pendiente | 1 | 1 | 3 | 5 |
-| **Total** | **8** | **22** | **10** | **40** |
+| Pendiente | 3 | 1 | 3 | 7 |
+| **Total** | **10** | **23** | **10** | **43** |
 
 ## Rigor y fuentes
 
@@ -39,7 +39,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-10 | Las fichas de arquetipo no decían cuándo no usarlos y no había ayuda para elegir uno | Media | Campo «Cuándo no» y tabla «¿qué produce el flujo?» | Resuelta en 0.3.0 |
 | RC-19 | La guía central era delgada frente a sus anexos: método de siete líneas, sin ejemplo de principio a fin, seis antipatrones | Media | Visión general ampliada; ejemplo del método con ficha de flujo completa y página de costes | Resuelta después de 0.3.0 |
 | RC-20 | La página de seguridad no trataba la comunicación entre agentes (ASI07), aunque P8 la introduce | Media | Control «Comunicación entre agentes» y antipatrón de permisos heredados | Resuelta en 0.3.0 |
-| RC-37 | La documentación no ofrece un modelo claro de un sistema ejecutable con agentes ni relaciona sus componentes, contratos, composición e implementación | Media | Distinguir agente y subagente, *harness*, *tool*, MCP, *skill*, *command*, *hook*, plugin y adaptador. Definir identidad/rol, contrato de entrada/salida, permisos y diferencia entre nombre de agente y principal de seguridad; distinguir definición, *run* y sesión, con sus límites y ciclo de vida; explicar delegación, agente como herramienta y *handoff*. Comparar construcción con API/SDK, *harness* configurable y producto de agente; proponer una organización conceptual neutral de ficheros con correspondencias específicas por herramienta fechadas. Sin añadir códigos a la taxonomía | Pendiente |
+| RC-37 | La documentación no ofrece un modelo claro de un sistema ejecutable con agentes ni relaciona sus componentes, contratos, composición e implementación | Media | Página 15, «Arquitectura de un agente implementado»: definición, ejecución y sesión; componentes y quién activa cada uno; dónde vive la lógica (modelo, script o *hook*) y cómo desarrollar los scripts; identidad, contrato y permisos; composición; alternativas de implementación y organización neutral de ficheros. Correspondencias con OpenCode, Claude Code y Codex en un anexo fechado. Sin códigos nuevos | Resuelta después de 0.3.0 |
 
 ## Coherencia interna
 
@@ -89,6 +89,16 @@ Revisión del estado del repositorio tras la versión 0.3.1, con los cambios pos
 | RC-38 | El marco legal solo trataba el desarrollo de código. No cubría los flujos que tratan datos de personas o deciden sobre ellas, aunque A1 proponía el cribado de CVs con N2, A4 remitía al marco legal para las decisiones con efectos jurídicos y A11 no mencionaba la obligación de informar de que se conversa con una IA | Alta | Bloque nuevo en el marco legal (arts. 22 y 35 del RGPD; anexo III y arts. 27 y 50 del Reglamento de IA) con cuatro preguntas previas y el criterio de la guía (N1 para decisiones sobre personas, registro de la decisión humana, evaluación por grupos). Advertencias en A1, A4, A8 y A11, campo en la plantilla de ficha de flujo, transparencia en el caso de A11 y obligaciones del sector público en el perfil AGE | Resuelta después de 0.3.0 |
 | RC-39 | La guía tenía antipatrones pero no buenas prácticas, y las prácticas estaban dispersas por varias páginas | Media | La página 12 pasa a «Buenas prácticas y antipatrones»: cada práctica, con el error que evita, cómo se comprueba y dónde se explica, ordenadas por fase. Recoge los 16 antipatrones anteriores. `comprobar.py` verifica los cuatro campos y el enlace | Resuelta después de 0.3.0 |
 | RC-40 | La tabla resumen de este registro y la coherencia entre el estado de cada RC y la hoja de ruta se mantienen a mano | Baja | Que `comprobar.py` recuente la tabla resumen y compruebe que cada RC abierto figura en la hoja de ruta y cada punto cerrado de la hoja de ruta tiene su RC resuelto | Pendiente |
+
+## Cuarta revisión: casos de la práctica diaria
+
+Carencias detectadas al contrastar la guía con situaciones de uso diario: scripts para acotar el no determinismo (incorporado a RC-37), consultas a modelos no gobernados y agentes que inventan o buscan fuera lo que les falta.
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-41 | Las consultas a modelos no gobernados solo se tratan con la pasarela y la mesa de preparación. No se dice cuándo sirve un prompt para anonimizar y cuándo es un antipatrón, no hay un prompt de aviso para los chatbots web, la política por categoría se centra en datos personales y no en credenciales ni datos de infraestructura, y no se recogen los ajustes mínimos de privacidad de los proveedores más extendidos | Alta | En la ficha de anonimización: anonimizar con un prompt solo en un modelo local que devuelve posiciones, no texto, con la sustitución hecha por un script; antipatrón de pedírselo al modelo externo; prompt de aviso al inicio de la sesión como detector a posteriori, sin repetir el valor y con la acción según el tipo; categorías de credenciales (bloquear y rotar) e infraestructura (generalizar); principios de ajustes mínimos. En el anexo, tabla fechada por proveedor (Claude, ChatGPT, Gemini): entrenamiento, retención, chats temporales, memoria y qué hace el usuario. Los ajustes reducen la exposición, pero no convierten una cuenta personal en un canal válido para datos de la organización | Pendiente |
+| RC-42 | La guía no diseña el bucle que evita que el agente invente un dato que le falta o lo busque fuera llevando contexto interno en la consulta | Alta | «No consta» como resultado válido en las instrucciones y en las *evals*; verificación de citas con un script y vuelta al generador (P6 con evaluador determinista); búsqueda sin contexto privilegiado: el agente con datos internos formula una pregunta abstracta y un subagente sin esos datos busca fuera; orden de fuentes: índice interno, dominios aprobados y web abierta con aprobación. Control nuevo en seguridad, variante de P6 y prácticas | Pendiente |
+| RC-43 | No se mide la variación entre ejecuciones y las herramientas devuelven más datos de los necesarios | Media | *Evals* que repiten cada caso varias veces y exigen que pase todas (*pass^k*); herramientas que devuelven solo los campos necesarios, ya seudonimizados | Pendiente |
 
 ## Fuentes
 

@@ -36,6 +36,8 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 - [x] Verificar que `policies` bloquea lecturas de `.env` y `git push --force`; ampliar los patrones para cubrir la opción después de otros argumentos (RC-22).
 - [x] Ejemplo completo del método de principio a fin, con la ficha de flujo rellenada; ampliación de la visión general (RC-19).
+- [ ] Consultas a modelos no gobernados: prompts de anonimización y de aviso, credenciales e infraestructura además de datos personales, y ajustes mínimos por proveedor con tabla fechada (RC-41).
+- [ ] Bucles que evitan inventar o buscar fuera con contexto interno: «no consta» como resultado válido, verificación de citas y búsqueda sin contexto privilegiado (RC-42).
 
 **Prioridad media**
 
@@ -45,7 +47,8 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
 - [ ] Delimitar qué es y qué no es la guía y aclarar el papel de sus repositorios de apoyo. Revisar las referencias a `docs/decisiones/`; adoptar una convención ADR/MADR existente si basta, y crear material propio solo si se justifica (RC-26).
-- [ ] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
+- [x] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
+- [ ] Medir la variación entre ejecuciones en las *evals* y minimizar los datos que devuelven las herramientas (RC-43).
 
 **Prioridad baja**
 
