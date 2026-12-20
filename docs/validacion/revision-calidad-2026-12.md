@@ -31,7 +31,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Código | Carencia | Prioridad | Solución | Estado |
 |---|---|---|---|---|
 | RC-04 | Ni los arquetipos ni el método se han validado en un caso real | Alta | Plan V1–V6 del [banco de pruebas](banco-pruebas.md). Empezar por V6, que no necesita modelos, y por V2 en este mismo repositorio | Pendiente |
-| RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6: clasificar 100 casos publicados | Parcial: falta ejecutar V6 |
+| RC-05 | «La mayoría de los procesos encajan en seis arquetipos» se afirmaba sin datos | Alta | La afirmación pasa a ser una hipótesis. Validación V6: clasificar 100 casos publicados | Parcial: muestra y protocolo de V6 preparados; falta la clasificación |
 | RC-06 | Faltaban patrones presentes en otros catálogos: deliberación en grupo o debate, orquestación jerárquica, plan explícito revisable (libro de tareas) y la diferencia entre agentes como herramientas y traspaso | Media | P9 · Deliberación en grupo; variantes de P5; tabla de correspondencias | Resuelta en 0.3.0 |
 | RC-07 | Faltaban arquetipos para dos usos frecuentes: asistente conversacional y análisis exploratorio de datos | Media | Fichas A11 y A10, cada una desarrollada con un caso sintético aplicado | Resuelta después de 0.3.0 |
 | RC-08 | La lista de arquetipos mezclaba funciones (A1–A6), dominios (A7, A9) y un control (A8) | Media | Grupos básicos y compuestos de dominio; A8 pasa a componente «pasarela de control» y su código queda reservado | Resuelta en 0.3.0 |

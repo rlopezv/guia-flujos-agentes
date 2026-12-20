@@ -1,0 +1,101 @@
+id,sector,tipo,posicion,huella
+V6-001,Automotive and Logistics,Code Agents,2,60730c5f1c67
+V6-002,Automotive and Logistics,Data Agents,7,916f447f2274
+V6-003,Automotive and Logistics,Data Agents,15,b16a3783d285
+V6-004,Business and Professional Services,Customer Agents,3,e71e2725f821
+V6-005,Business and Professional Services,Customer Agents,6,991d6ea65527
+V6-006,Business and Professional Services,Customer Agents,11,f94390f8a754
+V6-007,Business and Professional Services,Employee Agents,9,ede0ec487523
+V6-008,Business and Professional Services,Employee Agents,10,1b7502a261fd
+V6-009,Business and Professional Services,Employee Agents,21,8c594aa9a84b
+V6-010,Business and Professional Services,Employee Agents,29,d4682cffc74c
+V6-011,Business and Professional Services,Employee Agents,55,4f7fd70900af
+V6-012,Business and Professional Services,Code Agents,3,e33dcf5c0e95
+V6-013,Business and Professional Services,Data Agents,7,614e729947d0
+V6-014,Financial Services,Customer Agents,7,f2fd9392d8b8
+V6-015,Financial Services,Customer Agents,17,1fffdaaf5bbf
+V6-016,Financial Services,Customer Agents,18,0d12cdf2b2c9
+V6-017,Financial Services,Customer Agents,21,1ee0b7908f23
+V6-018,Financial Services,Employee Agents,11,3631ca5adf5a
+V6-019,Financial Services,Employee Agents,26,6fb72cfd46a9
+V6-020,Financial Services,Employee Agents,28,14d922d27418
+V6-021,Financial Services,Employee Agents,37,9c79a217ab8b
+V6-022,Financial Services,Creative Agents,3,e652162f2ec8
+V6-023,Financial Services,Data Agents,7,e99060b579e9
+V6-024,Financial Services,Data Agents,14,c1e021aadf91
+V6-025,Financial Services,Data Agents,17,60aea42beb42
+V6-026,Financial Services,Data Agents,24,e0c82459341b
+V6-027,Financial Services,Security Agents,5,9bc9b8ce1403
+V6-028,Financial Services,Security Agents,16,f885e459cdbb
+V6-029,Healthcare and Life Sciences,Customer Agents,4,efd5e811558c
+V6-030,Healthcare and Life Sciences,Employee Agents,4,2cba97bc236f
+V6-031,Healthcare and Life Sciences,Employee Agents,12,4edf5486ab65
+V6-032,Healthcare and Life Sciences,Employee Agents,16,0ba0e3c9647c
+V6-033,Healthcare and Life Sciences,Employee Agents,21,eeb50edf711c
+V6-034,Healthcare and Life Sciences,Employee Agents,28,8ce263240176
+V6-035,Healthcare and Life Sciences,Employee Agents,32,7bff1c4446b5
+V6-036,Healthcare and Life Sciences,Employee Agents,37,58549eb8d9d8
+V6-037,Healthcare and Life Sciences,Data Agents,21,ed6819e55303
+V6-038,Healthcare and Life Sciences,Data Agents,28,d8e097a96f4c
+V6-039,Healthcare and Life Sciences,Data Agents,30,88aa927d2867
+V6-040,Hospitality and Travel,Employee Agents,6,ec5cae205091
+V6-041,Hospitality and Travel,Employee Agents,8,051e8a34650d
+V6-042,Hospitality and Travel,Creative Agents,2,496335756468
+V6-043,Hospitality and Travel,Creative Agents,3,9893d4a64b18
+V6-044,Manufacturing,Customer Agents,1,efbe05d7d2f4
+V6-045,Manufacturing,Customer Agents,4,d38eac7a13cd
+V6-046,Manufacturing,Employee Agents,7,78b23e8f02dc
+V6-047,Manufacturing,Employee Agents,8,040ba19b744c
+V6-048,Manufacturing,Employee Agents,17,42e7823a1d32
+V6-049,Manufacturing,Employee Agents,25,c2dbfcb04b50
+V6-050,Manufacturing,Creative Agents,5,98411cdb17fe
+V6-051,Manufacturing,Data Agents,3,356d013b00b5
+V6-052,Manufacturing,Data Agents,8,7a3926a2f188
+V6-053,Manufacturing,Data Agents,14,f1589252a34b
+V6-054,"Media, Marketing & Gaming",Customer Agents,14,f9efe5d150a1
+V6-055,"Media, Marketing & Gaming",Employee Agents,13,03d33927066a
+V6-056,"Media, Marketing & Gaming",Employee Agents,23,58acf1f46456
+V6-057,"Media, Marketing & Gaming",Creative Agents,5,d1d9a49e78d1
+V6-058,"Media, Marketing & Gaming",Creative Agents,8,1cbbd6675c37
+V6-059,"Media, Marketing & Gaming",Creative Agents,20,9f1dce3047ba
+V6-060,"Media, Marketing & Gaming",Creative Agents,23,136429235e62
+V6-061,"Media, Marketing & Gaming",Creative Agents,31,ff533dc21150
+V6-062,"Media, Marketing & Gaming",Creative Agents,35,f7efb4992e91
+V6-063,"Media, Marketing & Gaming",Creative Agents,41,34fdb68fd3e9
+V6-064,"Media, Marketing & Gaming",Creative Agents,65,7727e0a6a63f
+V6-065,Public Sector,Employee Agents,9,a58e01ee0b68
+V6-066,Public Sector,Employee Agents,11,588b6f442dd8
+V6-067,Public Sector,Employee Agents,12,b6267c941b66
+V6-068,Public Sector,Employee Agents,18,7ddb8f661349
+V6-069,Public Sector,Employee Agents,25,fe51e2542bd3
+V6-070,Public Sector,Creative Agents,2,cd342f670f14
+V6-071,Retail,Customer Agents,1,89ba8876cca6
+V6-072,Retail,Customer Agents,22,0d9aa918322d
+V6-073,Retail,Employee Agents,35,6470ab704955
+V6-074,Retail,Creative Agents,6,a2dcff6ce2c8
+V6-075,Retail,Creative Agents,15,289a13a6d312
+V6-076,Retail,Creative Agents,25,6ca3fd2c544d
+V6-077,Retail,Creative Agents,27,f34c12cff3e4
+V6-078,Retail,Data Agents,29,4ba15c2c9b3e
+V6-079,Retail,Data Agents,31,c5aed917484f
+V6-080,Retail,Data Agents,36,be0b1cf25093
+V6-081,Retail,Security Agents,2,f4644f7c8100
+V6-082,Retail,Security Agents,3,77673a297eaf
+V6-083,Technology,Customer Agents,4,89f37c096b16
+V6-084,Technology,Customer Agents,28,846f32daa9ac
+V6-085,Technology,Employee Agents,21,21f604c5ef25
+V6-086,Technology,Employee Agents,31,fe9d1e749a16
+V6-087,Technology,Creative Agents,16,a599bf675a08
+V6-088,Technology,Code Agents,11,35b45ae41f9b
+V6-089,Technology,Code Agents,25,fb138c85325a
+V6-090,Technology,Code Agents,35,f6bfdd3c9b64
+V6-091,Technology,Code Agents,37,a6b80e64e69c
+V6-092,Technology,Code Agents,43,19e1977b6a87
+V6-093,Technology,Code Agents,45,ae8dc8f236df
+V6-094,Technology,Data Agents,4,175e491e174e
+V6-095,Technology,Data Agents,16,159a5ef0b0c9
+V6-096,Technology,Data Agents,19,12f476df00bb
+V6-097,Technology,Data Agents,32,5a6b7cf1b135
+V6-098,Technology,Security Agents,9,2af7204a7b03
+V6-099,Technology,Security Agents,15,74092bd09e04
+V6-100,Technology,Security Agents,19,553cd857093c

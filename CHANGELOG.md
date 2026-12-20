@@ -20,6 +20,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-41:** la ficha de anonimización explica dónde sirve un prompt (detector local que devuelve fragmentos, prompt de aviso en chatbots web como detector a posteriori) y dónde es un antipatrón (pedir al modelo externo que anonimice); amplía las categorías de secretos (rotar si han salido) e infraestructura, y recoge los ajustes mínimos en modelos no corporativos. El anexo añade una tabla fechada de Claude, ChatGPT y Gemini con entrenamiento, retención, chat temporal, memoria y qué hace el usuario. La página 12 añade la práctica de no pedir al modelo externo que anonimice.
 - **RC-42:** la página de seguridad añade «Cuando al agente le falta un dato»: «no consta» como resultado válido, citas comprobadas por un script, fuentes por orden y búsqueda sin contexto interno. Control nuevo, variante de P6 con evaluador determinista, casos «no consta» en G2, riesgos en A3 y A11 y dos prácticas nuevas en la página 12.
 - **RC-40:** `tools/comprobar.py` recalcula el resumen de carencias y comprueba la correspondencia entre RC abiertas o parciales y la hoja de ruta, y entre puntos cerrados y RC resueltas. Se añaden pruebas para los recuentos y los desajustes.
+- **V6 · Cobertura de los arquetipos:** protocolo previo a la clasificación, muestra reproducible de 100 casos por identificador y huella, y scripts para preparar las hojas, medir cobertura y acuerdo, y conciliar resultados. Los textos de los casos no se incorporan al repositorio; la clasificación queda pendiente.
 
 ### Cambiado
 
