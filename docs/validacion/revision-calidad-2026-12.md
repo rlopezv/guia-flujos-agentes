@@ -15,8 +15,8 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
 | Resuelta después de 0.3.0 | 0 | 10 | 4 | 14 |
 | Parcial | 1 | 0 | 0 | 1 |
-| Pendiente | 1 | 0 | 2 | 3 |
-| **Total** | **7** | **20** | **9** | **36** |
+| Pendiente | 1 | 1 | 2 | 4 |
+| **Total** | **7** | **21** | **9** | **37** |
 
 ## Rigor y fuentes
 
@@ -39,6 +39,7 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-10 | Las fichas de arquetipo no decían cuándo no usarlos y no había ayuda para elegir uno | Media | Campo «Cuándo no» y tabla «¿qué produce el flujo?» | Resuelta en 0.3.0 |
 | RC-19 | La guía central era delgada frente a sus anexos: método de siete líneas, sin ejemplo de principio a fin, seis antipatrones | Media | Visión general ampliada; ejemplo del método con ficha de flujo completa y página de costes | Resuelta después de 0.3.0 |
 | RC-20 | La página de seguridad no trataba la comunicación entre agentes (ASI07), aunque P8 la introduce | Media | Control «Comunicación entre agentes» y antipatrón de permisos heredados | Resuelta en 0.3.0 |
+| RC-37 | La documentación no ofrece un modelo claro de un sistema ejecutable con agentes ni relaciona sus componentes, contratos, composición e implementación | Media | Distinguir agente y subagente, *harness*, *tool*, MCP, *skill*, *command*, *hook*, plugin y adaptador. Definir identidad/rol, contrato de entrada/salida, permisos y diferencia entre nombre de agente y principal de seguridad; distinguir definición, *run* y sesión, con sus límites y ciclo de vida; explicar delegación, agente como herramienta y *handoff*. Comparar construcción con API/SDK, *harness* configurable y producto de agente; proponer una organización conceptual neutral de ficheros con correspondencias específicas por herramienta fechadas. Sin añadir códigos a la taxonomía | Pendiente |
 
 ## Coherencia interna
 

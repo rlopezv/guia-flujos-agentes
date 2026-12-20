@@ -10,6 +10,7 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-33:** el caso de A10 parte de 400 solicitudes sin agregar, con un cambio de definición que el agente debe detectar, descomposición del aumento y localización. Datos, generador y script en `docs/aplicaciones/caso-a10/`; pruebas que comprueban que los datos se regeneran igual y que las cifras del documento coinciden con el cálculo.
 - Segunda revisión de calidad (RC-29 a RC-36) en `docs/validacion/revision-calidad-2026-12.md`.
 - Arquetipo **A8 · Vigilancia y alerta**: observar fuentes de forma continua y alertar solo de lo nuevo o de lo que empeora, con memoria de lo ya visto. Documento de aplicación con un log sintético de Argo CD, simulación reproducible de siete ejecuciones diarias (`docs/aplicaciones/caso-a8/`), frontera con el triaje y pruebas que comprueban log y cifras. Caso de uso «Vigilancia de logs de despliegue».
+- **RC-37:** ampliado el alcance de la carencia de arquitectura: contratos e identidad, ejecución y sesión, componentes, composición, alternativas de implementación y organización neutral de ficheros.
 
 ### Cambiado
 

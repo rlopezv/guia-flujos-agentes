@@ -45,6 +45,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
 - [ ] Plantilla de registro de decisiones de arquitectura, alineada con `ai-assisted-docs-spec`, y creación de `docs/decisiones/`, que la hoja de ruta ya cita (RC-26).
+- [ ] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
 
 **Prioridad baja**
 
