@@ -114,12 +114,21 @@ class Contenido(Copia):
         self.cambiar("docs/guia/03-elementos.md", "- **Evitar:** Usar el modelo más caro", "- Usar el modelo más caro")
         self.detecta("«M1 · Modelo» no tiene el campo «Evitar»")
 
+    def test_practica_sin_enlace(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "| [Método](05-metodo.md) |\n| Elige", "| Método |\n| Elige")
+        self.detecta("no enlaza a dónde se explica")
+
+    def test_practica_incompleta(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "| Informa a las personas de que conversan con una IA | — |",
+                     "| Informa a las personas de que conversan con una IA | |")
+        self.detecta("práctica incompleta")
+
     def test_seccion_de_perfil(self):
         self.cambiar("docs/perfiles/empresa.md", "## 7. Proveedores y contratos", "## 7. Contratos")
         self.detecta("la sección 7 debe empezar por «Proveedores»")
 
     def test_volatil_sin_fuentes(self):
-        self.anadir("docs/guia/12-antipatrones.md", "\n## Extra\n\nDato *[Volátil]*.\n")
+        self.anadir("docs/guia/02-taxonomia.md", "\n## Extra\n\nDato *[Volátil]*.\n")
         self.detecta("no sección «Fuentes»")
 
     def test_codigo_en_linea_pegado(self):
@@ -175,24 +184,24 @@ class CambiosConBase(Copia):
         self.git("-c", "user.name=prueba", "-c", "user.email=prueba@example.org", "commit", "-qam", "cambio")
 
     def test_cambio_sin_changelog(self):
-        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
         self.confirmar()
         self.detecta("no añade nada en «Sin publicar»", base="base")
 
     def test_cambio_sin_fecha_de_revision(self):
-        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.detecta("actualiza «Revisado»", hoy=datetime.date(2026, 12, 21), base="base")
 
     def test_segunda_revision_el_mismo_dia(self):
-        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 20), base="base"), [])
 
     def test_cambio_completo(self):
-        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
         self.cambiar("docs/guia/12-antipatrones.md", "| 20 de diciembre de 2026 |", "| 21 de diciembre de 2026 |")
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()

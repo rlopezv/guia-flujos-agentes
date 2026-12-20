@@ -81,10 +81,13 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Fórmula:** P3 + P2 por ruta + O3[evento] + H2[sistema origen] + S2[base de conocimiento] + S3[ejemplos por categoría] + O4[criterio de escalado]
 - **Parámetros:** `fuente` · `categorías` · `reglas de prioridad` · `acción por ruta` · `escalado` · `modelo clasificador`
 - **Comprobación:** Por rúbrica: casos etiquetados con su categoría y prioridad correctas.
-- **Autonomía máxima:** N2 para clasificar y asignar. Las respuestas que salen de la organización, según su riesgo: envío automático solo con umbral de confianza respaldado por evaluaciones.
+- **Autonomía máxima:** N2 para clasificar y asignar. Las respuestas que salen de la organización, según su riesgo: envío automático solo con umbral de confianza respaldado por evaluaciones. Si lo que se clasifica son personas y la clasificación influye en decisiones sobre ellas, N1.
 - **Métrica:** Acierto de categoría · urgencias no escaladas · tiempo a primera respuesta
 - **Cuándo no:** Categorías imposibles de definir de antemano o muy solapadas. Volumen tan bajo que una persona lo hace más barato. Entradas que solo se entienden conversando (A11). Nadie envía entradas y hay que observar unas fuentes para descubrir qué merece atención (A8).
-- **Instancias:** Soporte al cliente, incidencias IT, solicitudes a RR. HH., cribado de CVs. Caso desarrollado: [triaje de soporte](../aplicaciones/triaje-soporte.md).
+- **Instancias:** Soporte al cliente, incidencias IT, solicitudes a RR. HH., cribado de candidaturas (ver la advertencia). Caso desarrollado: [triaje de soporte](../aplicaciones/triaje-soporte.md).
+
+> [!WARNING]
+> **Clasificar personas no es clasificar tickets.** Cribar candidaturas o solicitudes de prestaciones influye en decisiones sobre personas: es un ámbito de alto riesgo del Reglamento de IA y le aplica el artículo 22 del RGPD. Autonomía máxima N1, intervención humana efectiva y evaluación desglosada por grupos ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 
 ### A8 · Vigilancia y alerta
 
@@ -95,7 +98,7 @@ El [ejemplo con OpenCode](../ejemplos/opencode/marco.md#niveles-de-autonomía) c
 - **Comprobación:** Por rúbrica: alertas etiquetadas como útiles o no, y cambios importantes sembrados en las fuentes para medir los que se escapan.
 - **Autonomía máxima:** N3 para alertar. Cualquier acción posterior pasa a A6, con su propio control.
 - **Métrica:** *Recall* de cambios relevantes · alertas útiles sobre el total (precisión) · tiempo hasta la alerta
-- **Cuándo no:** Basta una regla fija, como un umbral numérico o un estado que ya informa el sistema. Nadie va a atender las alertas. Las fuentes son contenido hostil y el flujo tiene acceso a datos valiosos: lectura en cuarentena ([seguridad](10-seguridad.md)).
+- **Cuándo no:** Basta una regla fija, como un umbral numérico o un estado que ya informa el sistema. Nadie va a atender las alertas. Las fuentes son contenido hostil y el flujo tiene acceso a datos valiosos: lectura en cuarentena ([seguridad](10-seguridad.md)). Vigilar a personas (rendimiento o comportamiento de trabajadores) es otro problema: alto riesgo y protección de datos ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 - **Instancias:** Vigilancia normativa, seguimiento de competidores, problemas que crecen en los logs de despliegue, anomalías en métricas de negocio, vencimientos de contratos y certificados
 
 > A1 da salida a cada entrada que llega; A8 observa unas fuentes y casi siempre concluye que no hay nada que contar. Si hay que dar salida a cada elemento, es A1. Si lo habitual es descartar casi todo y el valor está en no perderse lo importante, es A8. Sus riesgos son distintos: en A1, clasificar mal; en A8, callar ante un cambio importante o alertar tanto que nadie lea las alertas.
@@ -155,7 +158,7 @@ Desarrollado con un caso ficticio en [Análisis exploratorio de datos](../aplica
 - **Comprobación:** Por rúbrica: hallazgos contra la norma, con una muestra revisada por una persona experta para medir el *recall*.
 - **Autonomía máxima:** N2 para informar; la decisión es humana.
 - **Métrica:** *Recall* frente a revisión experta · falsos positivos
-- **Cuándo no:** Normas ambiguas sin criterio que se pueda aplicar caso por caso. Decisiones con efectos jurídicos sobre personas: el flujo prepara, decide una persona (ver [marco legal](11-marco-legal.md)).
+- **Cuándo no:** Normas ambiguas sin criterio que se pueda aplicar caso por caso. Decisiones con efectos jurídicos sobre personas: el flujo prepara, decide una persona (ver [marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 - **Instancias:** Contratos, facturas, auditoría de gastos, revisión de código, accesibilidad
 
 Caso aplicado en composición con A5: [ficha de anonimización](../fichas/anonimizacion.md).
@@ -195,10 +198,10 @@ Caso de uso de referencia: [gestión de facturas de proveedores](04-casos-de-uso
 - **Fórmula:** P1 (P3 si hay dominios distintos; P8 si el caso pasa entre especialistas) + S2[base de conocimiento] + H2[sistemas, solo lectura por defecto] + C3[memoria con política] + G1 + O4[escalado] + G2[conversaciones de prueba]
 - **Parámetros:** `audiencia` · `ámbito permitido` · `fuentes de conocimiento` · `acciones permitidas` · `criterio de escalado` · `memoria y retención` · `canal`
 - **Comprobación:** Por rúbrica, sobre conversaciones de prueba y una muestra de conversaciones reales. Humana para los casos sensibles.
-- **Autonomía máxima:** N2 para informar desde fuentes aprobadas. Las acciones en sistemas, como en A6.
+- **Autonomía máxima:** N2 para informar desde fuentes aprobadas. Las acciones en sistemas, como en A6. La persona sabe desde el principio que habla con un sistema de IA.
 - **Métrica:** Consultas resueltas sin escalar · escalados correctos · respuestas con la fuente correcta · satisfacción
 - **Cuándo no:** Las entradas llegan por un canal asíncrono y solo hay que repartirlas (A1). La respuesta exige criterio profesional con responsabilidad (jurídico, médico): el asistente ayuda a quien responde, no responde por él.
-- **Riesgos propios:** Memoria persistente con datos personales (C3), suplantación de la persona usuaria, instrucciones ocultas en los documentos de la base de conocimiento.
+- **Riesgos propios:** Memoria persistente con datos personales (C3), suplantación de la persona usuaria, instrucciones ocultas en los documentos de la base de conocimiento. Obligación de informar de que se interactúa con una IA ([marco legal](11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)).
 - **Instancias:** Atención al cliente de primer nivel, asistente interno de RR. HH., mesa de ayuda de TI, asistente de formación
 
 Desarrollado con un caso ficticio en [Asistente conversacional](../aplicaciones/asistente-conversacional.md).

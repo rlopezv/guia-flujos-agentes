@@ -41,7 +41,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 
 - [x] Documentos desarrollados de A10 y A11, cada uno con un caso aplicado (RC-07).
 - [x] Separar el contenido volátil de la ficha de anonimización y del marco con OpenCode en anexos con fecha de consulta, para que la revisión trimestral sea abarcable (RC-24).
-- [ ] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md).
+- [x] Verificar el estado actual de ADIA en el [perfil AGE](docs/perfiles/age.md): queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos. No se abre una búsqueda general de soluciones equivalentes en la AGE: no se puede demostrar que no existan soluciones internas.
 - [ ] Revisión trimestral de todo lo marcado como *[Volátil]* (marzo de 2027).
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
 - [ ] Plantilla de registro de decisiones de arquitectura, alineada con `ai-assisted-docs-spec`, y creación de `docs/decisiones/`, que la hoja de ruta ya cita (RC-26).
@@ -52,6 +52,7 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [ ] Pasarela de control (componente): construir dos instancias más, filtro de inyección de instrucciones y control de acciones irreversibles.
 - [x] Revisar los anglicismos con la norma y el glosario de [`CONTRIBUTING.md`](CONTRIBUTING.md#estilo) (RC-25).
 - [ ] Posibles perfiles adicionales: sector regulado (banca, sanidad).
+- [ ] Recontar automáticamente la tabla resumen del registro de carencias y comprobar su coherencia con esta hoja de ruta (RC-40).
 
 ## 4. Publicación
 

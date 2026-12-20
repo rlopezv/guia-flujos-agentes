@@ -11,6 +11,9 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - Segunda revisión de calidad (RC-29 a RC-36) en `docs/validacion/revision-calidad-2026-12.md`.
 - Arquetipo **A8 · Vigilancia y alerta**: observar fuentes de forma continua y alertar solo de lo nuevo o de lo que empeora, con memoria de lo ya visto. Documento de aplicación con un log sintético de Argo CD, simulación reproducible de siete ejecuciones diarias (`docs/aplicaciones/caso-a8/`), frontera con el triaje y pruebas que comprueban log y cifras. Caso de uso «Vigilancia de logs de despliegue».
 - **RC-37:** ampliado el alcance de la carencia de arquitectura: contratos e identidad, ejecución y sesión, componentes, composición, alternativas de implementación y organización neutral de ficheros.
+- **RC-38:** el marco legal cubre los flujos que tratan datos de personas o deciden sobre ellas: cuatro preguntas previas, artículos 22 y 35 del RGPD, anexo III y artículos 27 y 50 del Reglamento de IA, y el criterio de la guía (N1 para decisiones sobre personas, registro de la decisión humana, evaluación por grupos). Advertencias en A1, A4, A8 y A11, campo nuevo en la plantilla de ficha de flujo y transparencia en el caso de A11.
+- **RC-39:** la página 12 pasa a «Buenas prácticas y antipatrones», con cada práctica junto al error que evita, cómo se comprueba y dónde se explica. `comprobar.py` verifica su estructura.
+- Registro de RC-38 a RC-40 en la revisión de calidad.
 
 ### Cambiado
 
@@ -23,6 +26,8 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-35:** las referencias a secciones antiguas del marco (7.2, 7.3, 7.5) pasan a enlaces con nombre.
 - **RC-36:** «grounded» sustituido por «basada en fuentes aprobadas». La página 13 recoge la nota de Anthropic que remite a Managed Agents.
 - El código **A8**, reservado desde que la pasarela de control dejó de ser candidata, se reasigna a Vigilancia y alerta. `CONTRIBUTING.md` admite reasignar una sola vez el código de un candidato que nunca se consolidó. «Vigilancia normativa» pasa de las instancias de A3 a las de A8.
+- Perfil AGE: ADIA queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos de la AGE, con fuentes del Ministerio. Se cierra el punto de la hoja de ruta sobre ADIA sin abrir una búsqueda general de soluciones equivalentes. Se añaden las obligaciones del Reglamento de IA para organismos que despliegan sistemas de alto riesgo o atienden a la ciudadanía.
+- En A1, «cribado de CVs» pasa a «cribado de candidaturas», con la advertencia de alto riesgo.
 
 ### Corregido
 

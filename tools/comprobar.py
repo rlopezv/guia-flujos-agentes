@@ -14,6 +14,7 @@ Contenido (siempre):
  7. Las fichas de elementos y de arquetipos tienen todos sus campos.
  8. Los perfiles tienen las diez secciones comunes, en orden.
  9. Los documentos con contenido volátil tienen sección de fuentes.
+    Cada fila de buenas prácticas tiene sus cuatro campos y enlaza a dónde se explica.
 10. CHANGELOG.md tiene «Sin publicar» y versiones ordenadas, y ninguna fecha de
     revisión es posterior a la última versión salvo que haya cambios sin publicar.
     Ni ROADMAP.md ni README.md repiten el número de versión.
@@ -53,6 +54,7 @@ TAREAS = range(1, 15)  # T01–T14
 CAMPOS_ELEMENTO = ["Qué es", "Cuándo", "Evitar", "Ejemplo"]
 CAMPOS_ARQUETIPO = ["Señal", "Secuencia", "Fórmula", "Parámetros", "Comprobación",
                     "Autonomía máxima", "Métrica", "Cuándo no", "Instancias"]
+CABECERA_PRACTICAS = ["Haz", "Evita", "Cómo sabes que lo cumples", "Dónde"]
 SECCIONES_PERFIL = ["Qué cambia", "Marco aplicable", "Matriz de accesos", "Cuentas personales",
                     "Datos y anonimización", "Modelos", "Proveedores", "Código generado y seguridad",
                     "Desarrollo guiado por especificaciones", "Lista de comprobación"]
@@ -242,6 +244,26 @@ class Comprobador:
                 if not re.search(rf"^- \*\*{re.escape(campo)}:\*\*", bloque, re.M):
                     self.error(ruta, f"la ficha «{m.group(1)}» no tiene el campo «{campo}»")
 
+    def buenas_practicas(self):
+        ruta = self.raiz / "docs/guia/12-antipatrones.md"
+        texto = sin_codigo(ruta.read_text(encoding="utf-8"))
+        filas = 0
+        for tabla in re.findall(r"(?:^\|.*\|[ \t]*\n?)+", texto, re.M):
+            lineas = [l for l in tabla.strip().splitlines() if not re.match(r"^\|[-:| ]+\|$", l)]
+            cabecera = [c.strip() for c in lineas[0].strip("|").split("|")]
+            if cabecera != CABECERA_PRACTICAS:
+                continue
+            for linea in lineas[1:]:
+                filas += 1
+                celdas = [c.strip() for c in re.sub(r"`[^`]*`", "x", linea).strip().strip("|").split("|")]
+                if len(celdas) != 4 or not all(celdas):
+                    self.error(ruta, f"práctica incompleta (Haz · Evita · Cómo sabes que lo cumples · Dónde; "
+                                     f"usa «—» si no evita nada): {linea[:60]}")
+                elif "](" not in celdas[3]:
+                    self.error(ruta, f"la práctica no enlaza a dónde se explica: {celdas[0][:60]}")
+        if not filas:
+            self.error(ruta, "no hay tablas de buenas prácticas (| Haz | Evita | Cómo sabes que lo cumples | Dónde |)")
+
     # --- 8. perfiles -----------------------------------------------------------
     def perfiles(self):
         for ruta in sorted((self.raiz / "docs/perfiles").glob("*.md")):
@@ -346,6 +368,7 @@ class Comprobador:
         self.fichas(self.raiz / "docs/guia/03-elementos.md", r"#{3} ([MHSCPOG]\d+ · [^\n]+)", CAMPOS_ELEMENTO)
         self.fichas(self.raiz / "docs/guia/07-arquetipos.md", r"#{3} (A\d+ · [^\n]+)", CAMPOS_ARQUETIPO)
         self.perfiles()
+        self.buenas_practicas()
         self.changelog()
         if base:
             self.cambios(base)

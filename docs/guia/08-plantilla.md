@@ -51,6 +51,8 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 - Contenido no confiable que lee el flujo:
 - Canales de salida y cómo se controlan:
 - Servidores MCP, plugins y skills de terceros:
+- Personas afectadas: ¿trata datos personales? ¿decide o influye en decisiones sobre personas? ¿conversa con ellas? ¿publica contenido generado?
+- Obligaciones que se derivan y cómo se cumplen (marco legal):
 
 ## 7. Evaluación
 - Nº de casos de prueba:

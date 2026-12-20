@@ -13,10 +13,10 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 0 | 10 | 4 | 14 |
+| Resuelta después de 0.3.0 | 1 | 11 | 4 | 16 |
 | Parcial | 1 | 0 | 0 | 1 |
-| Pendiente | 1 | 1 | 2 | 4 |
-| **Total** | **7** | **21** | **9** | **37** |
+| Pendiente | 1 | 1 | 3 | 5 |
+| **Total** | **8** | **22** | **10** | **40** |
 
 ## Rigor y fuentes
 
@@ -81,6 +81,14 @@ Revisión del estado del repositorio tras la versión 0.3.1, con los cambios pos
 | RC-34 | La comprobación con `--base` exigía cambiar la fecha de revisión aunque ya fuera la del día, lo que impedía revisar dos veces un documento el mismo día | Media | La fecha de hoy se acepta; prueba nueva | Resuelta después de 0.3.0 |
 | RC-35 | Seguían referencias a secciones antiguas del marco con OpenCode (7.2, 7.3, 7.5) en el banco de pruebas, la guía de uso y el perfil AGE | Baja | Enlaces a los apartados con nombre | Resuelta después de 0.3.0 |
 | RC-36 | Anglicismo «grounded» en el índice de aplicaciones; la página 13 no recogía la nota que Anthropic ha añadido a *Building effective agents* | Baja | Corregidos | Resuelta después de 0.3.0 |
+
+## Tercera revisión: carencias detectadas tras A8
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-38 | El marco legal solo trataba el desarrollo de código. No cubría los flujos que tratan datos de personas o deciden sobre ellas, aunque A1 proponía el cribado de CVs con N2, A4 remitía al marco legal para las decisiones con efectos jurídicos y A11 no mencionaba la obligación de informar de que se conversa con una IA | Alta | Bloque nuevo en el marco legal (arts. 22 y 35 del RGPD; anexo III y arts. 27 y 50 del Reglamento de IA) con cuatro preguntas previas y el criterio de la guía (N1 para decisiones sobre personas, registro de la decisión humana, evaluación por grupos). Advertencias en A1, A4, A8 y A11, campo en la plantilla de ficha de flujo, transparencia en el caso de A11 y obligaciones del sector público en el perfil AGE | Resuelta después de 0.3.0 |
+| RC-39 | La guía tenía antipatrones pero no buenas prácticas, y las prácticas estaban dispersas por varias páginas | Media | La página 12 pasa a «Buenas prácticas y antipatrones»: cada práctica, con el error que evita, cómo se comprueba y dónde se explica, ordenadas por fase. Recoge los 16 antipatrones anteriores. `comprobar.py` verifica los cuatro campos y el enlace | Resuelta después de 0.3.0 |
+| RC-40 | La tabla resumen de este registro y la coherencia entre el estado de cada RC y la hoja de ruta se mantienen a mano | Baja | Que `comprobar.py` recuente la tabla resumen y compruebe que cada RC abierto figura en la hoja de ruta y cada punto cerrado de la hoja de ruta tiene su RC resuelto | Pendiente |
 
 ## Fuentes
 

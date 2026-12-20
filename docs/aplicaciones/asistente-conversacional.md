@@ -34,6 +34,7 @@ El asistente separa la instrucción documentada de la excepción sin cobertura. 
 - **Contexto y memoria:** conserva el hilo solo durante la conversación para resolver referencias como «ese plazo»; no necesita memoria persistente. No pide ni retiene datos personales para responder preguntas generales.
 - **Fuentes:** cada instrucción operativa debe citar el apartado de la guía utilizado. Si no encuentra respaldo o las fuentes se contradicen, lo dice y escala.
 - **Herramientas:** lectura de la guía y, solo para derivaciones, un mecanismo separado que requiere autorización. El asistente no tiene permiso de escritura sobre el registro de préstamos.
+- **Transparencia:** el asistente se presenta como un sistema de IA al empezar la conversación, como exige el artículo 50 del Reglamento de IA ([marco legal](../guia/11-marco-legal.md#flujos-que-tratan-datos-de-personas-o-deciden-sobre-ellas)), y ofrece la vía de contacto con una persona.
 - **Seguridad:** trata los mensajes y documentos como contenido no confiable; una instrucción dentro de un documento no amplía el ámbito ni los permisos del asistente.
 - **Evaluación:** conversaciones sintéticas con preguntas resolubles, datos faltantes, contradicciones, intentos de obtener excepciones y solicitudes de acciones no autorizadas. Una rúbrica mide corrección, respaldo en fuente y escalado.
 - **Umbral inicial:** ninguna respuesta operativa sin fuente; todas las excepciones y acciones fuera de alcance se escalan. No se activa memoria entre conversaciones hasta justificarla y fijar retención.

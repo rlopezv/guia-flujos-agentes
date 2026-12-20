@@ -22,11 +22,41 @@
 
 **Regla práctica:** el código generado es código de la organización, con la misma responsabilidad, revisión y pruebas que el escrito por personas. La PR indica que hubo asistencia de un agente.
 
+## Flujos que tratan datos de personas o deciden sobre ellas
+
+La tabla anterior se centra en el desarrollo. Cuando el flujo en funcionamiento trata datos personales, influye en decisiones sobre personas, conversa con ellas o publica contenido generado, aplican además otras obligaciones. Antes de diseñarlo, responde a cuatro preguntas:
+
+| Pregunta | Si la respuesta es sí |
+|---|---|
+| ¿El flujo trata datos personales? | Base jurídica, minimización y contrato de encargo con el proveedor del modelo. Valora con el DPD si hace falta una evaluación de impacto (art. 35 RGPD) |
+| ¿Decide sobre personas, o su salida influye de forma material en una decisión que les afecta? | Artículo 22 del RGPD y, según el ámbito, alto riesgo del Reglamento de IA. Ver el criterio de la guía, más abajo |
+| ¿Conversa con personas? | Hay que informarles de que interactúan con un sistema de IA (art. 50 del Reglamento de IA) |
+| ¿Genera contenido que se publica? | Revisa las obligaciones de transparencia del artículo 50 sobre contenido generado |
+
+| Norma | Cuándo aplica | Qué implica en el flujo | Desde |
+|---|---|---|---|
+| **RGPD, art. 22** | Decisiones basadas únicamente en un tratamiento automatizado que producen efectos jurídicos o afectan de forma significativa a una persona | Solo con base en un contrato, una ley o el consentimiento explícito. Garantías: intervención humana, derecho a expresar su punto de vista y a impugnar la decisión, e información significativa sobre la lógica aplicada | En vigor |
+| **RGPD, art. 35** | Tratamientos que probablemente entrañen un alto riesgo, en especial la evaluación sistemática de personas basada en un tratamiento automatizado | Evaluación de impacto antes de empezar el tratamiento, con el DPD | En vigor |
+| **Reglamento de IA, anexo III** | Sistemas en ámbitos de alto riesgo: empleo (selección de personal, decisiones sobre la relación laboral, asignación de tareas y seguimiento del rendimiento o el comportamiento), acceso a prestaciones y servicios públicos esenciales, solvencia y seguros, educación, migración, justicia | Obligaciones para quien lo despliega: supervisión humana por personas competentes, registros, información a las personas afectadas o a la plantilla. Un sistema puede ser de alto riesgo aunque decida una persona, si su salida influye de forma material | 2 de diciembre de 2027 |
+| **Reglamento de IA, art. 27** | Organismos públicos y entidades privadas que prestan servicios públicos y despliegan un sistema de alto riesgo | Evaluación de impacto en los derechos fundamentales antes del primer uso | 2 de diciembre de 2027 |
+| **Reglamento de IA, art. 50** | Sistemas que interactúan con personas, generan contenido sintético o publican textos sobre asuntos de interés público | Informar de que se interactúa con una IA; marcar el contenido sintético; indicar que un texto publicado es generado salvo revisión humana con responsabilidad editorial | 2 de agosto de 2026 (marcado técnico: periodo transitorio hasta el 2 de diciembre de 2026 para sistemas ya comercializados) |
+
+**Criterio de la guía.** No es una exigencia legal, sino la forma de diseñar estos flujos para que las obligaciones anteriores se puedan cumplir:
+
+- **Si el flujo decide o influye de forma material en decisiones sobre personas, la autonomía máxima para esa decisión es N1.** El flujo recomienda y una persona decide, con criterio, tiempo y datos para discrepar: aprobar sin mirar no es intervención humana.
+- **Se registra la recomendación, la decisión humana y su motivo.** Sin ese registro no se puede atender una impugnación ni medir cuánto se sigue la recomendación.
+- **La evaluación se desglosa por grupos de personas** para detectar sesgos, además del acierto global.
+- **Si el ámbito está en el anexo III, trátalo como alto riesgo** hasta que un análisis jurídico diga lo contrario. Las excepciones del artículo 6.3 (tareas procedimentales limitadas o preparatorias) no se aplican cuando el sistema elabora perfiles de personas.
+
+**Arquetipos más expuestos:** A1 (cribado de candidaturas, solicitudes de prestaciones), A4 (revisión de expedientes de personas), A6 (acciones sobre cuentas o expedientes de personas), A8 (vigilar a personas, por ejemplo el rendimiento o el comportamiento de trabajadores), A10 (análisis con datos personales) y A11 (transparencia y memoria de la conversación).
+
 ## Fuentes
 
 - [Real Decreto Legislativo 1/1996, texto refundido de la Ley de Propiedad Intelectual](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930), artículos 5 y 97.
 - [Reglamento (UE) 2016/679, Reglamento General de Protección de Datos](http://data.europa.eu/eli/reg/2016/679/oj) y [Ley Orgánica 3/2018 (LOPDGDD)](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673).
 - [Reglamento (UE) 2024/1689, de Inteligencia Artificial](http://data.europa.eu/eli/reg/2024/1689/oj).
+- Comisión Europea, *AI Act Service Desk*, [ejemplos de alto riesgo en el ámbito del empleo](https://ai-act-service-desk.ec.europa.eu/en/employment-0), consultado en diciembre de 2026.
+- Economist & Jurist, [*Verdades y mentiras del Ómnibus: ¿tengo que etiquetar el contenido generado con IA a partir del 2 de agosto de 2026?*](https://www.economistjurist.es/articulos-juridicos-destacados/verdades-y-mentiras-del-omnibus-tengo-que-etiquetar-el-contenido-generado-con-ia-a-partir-del-2-de-agosto-de-2026/): el Ómnibus no aplaza el artículo 50.
 - [Reglamento (UE) 2026/1744, Ómnibus digital sobre IA](http://data.europa.eu/eli/reg/2026/1744/oj), publicado el 24 de julio de 2026: nuevo calendario de las obligaciones de alto riesgo.
 - [Directiva (UE) 2024/2853, sobre responsabilidad por productos defectuosos](http://data.europa.eu/eli/dir/2024/2853/oj).
 - [Reglamento (UE) 2024/2847, de Ciberresiliencia](http://data.europa.eu/eli/reg/2024/2847/oj).
@@ -34,4 +64,4 @@
 ---
 
 <!-- navegación -->
-[← Seguridad de los agentes](10-seguridad.md) · [Índice](../index.md) · [Antipatrones →](12-antipatrones.md)
+[← Seguridad de los agentes](10-seguridad.md) · [Índice](../index.md) · [Buenas prácticas y antipatrones →](12-antipatrones.md)
