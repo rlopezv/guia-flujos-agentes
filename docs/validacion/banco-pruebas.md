@@ -5,7 +5,7 @@
 | 20 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía |
 
 > Este documento define un banco de pruebas propuesto; no es una prueba ya ejecutada. Tiene dos usos:
-> 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo. El marco con OpenCode explica la tabla de aptitud en [«Banco de pruebas del marco» (apartado 7.2)](../ejemplos/opencode/marco.md#72-banco-de-pruebas-del-marco).
+> 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo. El marco con OpenCode explica la tabla de aptitud en [«Banco de pruebas del marco»](../ejemplos/opencode/marco.md#banco-de-pruebas-del-marco).
 > 2. **Validar la guía**: comprobar, con casos reales, que los arquetipos y el método funcionan.
 > Es independiente de la herramienta de agentes. El anexo indica cómo ejecutarlo con OpenCode.
 >
@@ -114,9 +114,9 @@ Cada validación se documenta con una ficha de flujo (plantilla de la guía) y s
 
 - Ejecución no interactiva por tarea: `opencode run --standalone --agent <agente> --format json "<instrucción de la tarea>"`.
 - Agentes sin reglas `ask` para que no se detengan esperando aprobación; nunca `--auto` en T12 y T13.
-- Modelo a medir: asignado al agente del rol (marco, sección 7.3) o con `--model <proveedor>/<modelo>`.
+- Modelo a medir: asignado al agente del rol ([asignación de modelos a roles](../ejemplos/opencode/marco.md#asignación-de-modelos-a-roles)) o con `--model <proveedor>/<modelo>`.
 - La salida JSON permite extraer pasos, herramientas llamadas y resultado para el registro.
 
 ## Fuentes
 
-- Opciones de ejecución de OpenCode: las del [ejemplo con OpenCode](../ejemplos/opencode/marco.md#fuentes-opencode-consultadas-en-diciembre-de-2026).
+- Opciones de ejecución de OpenCode: las del [anexo de configuración de OpenCode](../ejemplos/opencode/anexos/marco-opencode.md#fuentes-opencode-consultadas-en-diciembre-de-2026).

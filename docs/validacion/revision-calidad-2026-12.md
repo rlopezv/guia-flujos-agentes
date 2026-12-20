@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 20 de diciembre de 2026 | marzo de 2027 | Ninguno | Registro cerrado; los puntos pendientes se siguen en la hoja de ruta |
 
-Revisión completa de la guía en su versión 0.2.3: contenido, coherencia interna, fuentes, cobertura frente a otros catálogos y método de mantenimiento. Cada carencia tiene un código (RC), una prioridad, la solución aplicada o propuesta y su estado. Los cambios aplicados están en la versión 0.3.0 del fichero `CHANGELOG.md`. Lo pendiente está en la hoja de ruta (`ROADMAP.md`) con el mismo código.
+Revisión completa de la guía en su versión 0.2.3: contenido, coherencia interna, fuentes, cobertura frente a otros catálogos y método de mantenimiento. Cada carencia tiene un código (RC), una prioridad, la solución aplicada o propuesta y su estado. Los cambios aplicados están en la versión 0.3.0 del fichero `CHANGELOG.md`. Lo pendiente está en la hoja de ruta (`ROADMAP.md`) con el mismo código. La [segunda revisión](#segunda-revisión-versión-031) añade lo detectado tras la versión 0.3.1.
 
 **Prioridad.** *Alta*: afecta a la credibilidad o a la corrección de la guía. *Media*: afecta al uso o a la coherencia. *Baja*: forma.
 
@@ -13,10 +13,10 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | Estado | Alta | Media | Baja | Total |
 |---|---|---|---|---|
 | Resuelta en 0.3.0 | 5 | 10 | 3 | 18 |
-| Resuelta después de 0.3.0 | 0 | 5 | 0 | 5 |
+| Resuelta después de 0.3.0 | 0 | 10 | 3 | 13 |
 | Parcial | 1 | 0 | 1 | 2 |
 | Pendiente | 1 | 0 | 2 | 3 |
-| **Total** | **7** | **15** | **6** | **28** |
+| **Total** | **7** | **20** | **9** | **36** |
 
 ## Rigor y fuentes
 
@@ -65,6 +65,21 @@ Revisión completa de la guía en su versión 0.2.3: contenido, coherencia inter
 | RC-25 | Anglicismos sin criterio común (*handoff*, *workflow*, *evals*) | Baja | Glosario mínimo en `CONTRIBUTING.md`; P8 pasa a «Traspaso entre pares» | Parcial: falta revisar el resto de documentos |
 | RC-26 | La hoja de ruta cita una carpeta `docs/decisiones/` que no existe | Baja | Crearla junto con la plantilla de registro de decisiones | Pendiente (en la hoja de ruta) |
 | RC-27 | Errata en el nombre del repositorio `prompt-engieneering-tutorial` | Baja | Corregir al recrear el repositorio | Pendiente (en la hoja de ruta, 2.5) |
+
+## Segunda revisión: versión 0.3.1
+
+Revisión del estado del repositorio tras la versión 0.3.1, con los cambios posteriores sin publicar. Los cambios aplicados figuran en «Sin publicar» de `CHANGELOG.md`.
+
+| Código | Carencia | Prioridad | Solución | Estado |
+|---|---|---|---|---|
+| RC-29 | Los patrones `*-f*` y `*--force*` de `git push` en `opencode.jsonc` bloqueaban sin preguntar pushes legítimos (ramas como `feature-flags`, `--follow-tags`) y no cubrían `-uf` ni `+rama` | Media | Patrones `-f*`, `* -f*` y `*--force*`; nota de sus límites y protección de la rama principal en el servidor como garantía | Resuelta después de 0.3.0 |
+| RC-30 | El caso de A11 incluía C3 (memoria persistente) en su fórmula, pero el texto dice que no la necesita | Baja | C1: hilo de la conversación, sin memoria persistente | Resuelta después de 0.3.0 |
+| RC-31 | El anexo de OpenCode copiaba el marco completo, incluidos principios, flujo y gobernanza, junto a un documento principal reescrito: dos versiones del mismo contenido estable | Media | Como en la ficha de anonimización: lo estable, en el marco; en el anexo, solo lo que depende de la versión de OpenCode, con apartados del mismo nombre | Resuelta después de 0.3.0 |
+| RC-32 | La evaluación del triaje (30 casos, «ninguna urgencia sin escalar») tenía poca potencia: un 90 % en 30 casos es compatible con un 74–97 % real | Media | 60 casos con al menos 20 urgentes, lectura del resultado con intervalos y nota sobre el tamaño del conjunto de evaluación en el método | Resuelta después de 0.3.0 |
+| RC-33 | El caso de A10 partía de datos ya desglosados y apenas exigía explorar | Media | Caso con 400 solicitudes sin agregar, un cambio de definición que detectar, descomposición y localización, con datos, script y pruebas que reproducen las cifras | Resuelta después de 0.3.0 |
+| RC-34 | La comprobación con `--base` exigía cambiar la fecha de revisión aunque ya fuera la del día, lo que impedía revisar dos veces un documento el mismo día | Media | La fecha de hoy se acepta; prueba nueva | Resuelta después de 0.3.0 |
+| RC-35 | Seguían referencias a secciones antiguas del marco con OpenCode (7.2, 7.3, 7.5) en el banco de pruebas, la guía de uso y el perfil AGE | Baja | Enlaces a los apartados con nombre | Resuelta después de 0.3.0 |
+| RC-36 | Anglicismo «grounded» en el índice de aplicaciones; la página 13 no recogía la nota que Anthropic ha añadido a *Building effective agents* | Baja | Corregidos | Resuelta después de 0.3.0 |
 
 ## Fuentes
 

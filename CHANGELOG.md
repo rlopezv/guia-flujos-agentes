@@ -7,10 +7,22 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 ### Añadido
 
 - **RC-07:** documentos de aplicación para A10 y A11, cada uno con un caso sintético y sus criterios de evaluación y control.
+- **RC-33:** el caso de A10 parte de 400 solicitudes sin agregar, con un cambio de definición que el agente debe detectar, descomposición del aumento y localización. Datos, generador y script en `docs/aplicaciones/caso-a10/`; pruebas que comprueban que los datos se regeneran igual y que las cifras del documento coinciden con el cálculo.
+- Segunda revisión de calidad (RC-29 a RC-36) en `docs/validacion/revision-calidad-2026-12.md`.
 
 ### Cambiado
 
 - Recuperado el diagrama Mermaid y la tabla resumen del caso de triaje. Los anexos volátiles usan nombres estables; su fecha de consulta y el aviso de vigencia quedan dentro de cada documento.
+- **RC-31:** el marco con OpenCode recupera todo el diseño estable (agentes y comandos, flujo, roles de modelo, banco, degradación, tipos de acceso, distribución, pipeline, gobernanza, adopción e información para implantar). El anexo queda solo con lo que depende de la versión de OpenCode, en apartados con el mismo nombre que el marco.
+- **RC-32:** la evaluación del triaje pasa a 60 casos con al menos 20 urgentes, con lectura del resultado mediante intervalos. El método advierte del margen de error con pocos casos.
+- **RC-35:** las referencias a secciones antiguas del marco (7.2, 7.3, 7.5) pasan a enlaces con nombre.
+- **RC-36:** «grounded» sustituido por «basada en fuentes aprobadas». La página 13 recoge la nota de Anthropic que remite a Managed Agents.
+
+### Corregido
+
+- **RC-29:** los patrones de `git push` en las políticas de OpenCode ya no bloquean ramas con «-f» en el nombre ni `--follow-tags`; sus límites se documentan y se recomienda proteger la rama principal en el servidor.
+- **RC-30:** la fórmula del caso de A11 usa C1, no C3 (memoria persistente).
+- **RC-34:** `tools/comprobar.py --base` acepta un documento cuya fecha de revisión ya es la del día.
 
 ## 0.3.1 · 20 de diciembre de 2026
 

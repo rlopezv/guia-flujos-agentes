@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 8 de diciembre de 2026 | marzo de 2027 | Comandos, rutas e instalación de OpenCode 2 (pasos 1, 3, 4, 6 y sección 9). Los pasos y el orden son estables | Sin validar en un caso real |
+| 20 de diciembre de 2026 | marzo de 2027 | Comandos, rutas e instalación de OpenCode 2 (pasos 1, 3, 4, 6 y sección 9). Los pasos y el orden son estables | Sin validar en un caso real |
 
 > **Ejemplo de aplicación**, complemento del [marco con OpenCode](marco.md). Para quien desarrolla. Explica, paso a paso, cómo dejar tu equipo listo para trabajar con agentes según el **marco común de desarrollo** ([marco](marco.md)), cómo empezar en un repositorio existente y cómo arrancar un proyecto desde cero.
 > Redactada para **OpenCode 2** (diciembre de 2026). Si algo no coincide con lo que ves, comprueba tu versión y consulta el marco.
@@ -22,7 +22,7 @@ El acceso a modelos no es igual para todo el mundo. Lo que tienes que hacer depe
 
 Antes de seguir, averigua también:
 - **La clasificación de los repositorios** en los que vas a trabajar (público, interno general, confidencial, restringido).
-- **Qué tipos de acceso admite cada clasificación** en tu organización (matriz del marco, sección 7.5).
+- **Qué tipos de acceso admite cada clasificación** en tu organización ([matriz del marco](marco.md#7-clasificación-acceso-y-seguridad)).
 
 Si trabajas con una cuenta personal en un repositorio cuya clasificación no la admite, no conectes ese acceso para ese repositorio.
 

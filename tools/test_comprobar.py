@@ -183,7 +183,13 @@ class CambiosConBase(Copia):
         self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
-        self.detecta("actualiza «Revisado»", base="base")
+        self.detecta("actualiza «Revisado»", hoy=datetime.date(2026, 12, 21), base="base")
+
+    def test_segunda_revision_el_mismo_dia(self):
+        self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
+        self.cambiar_sin_publicar("- Texto nuevo.")
+        self.confirmar()
+        self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 20), base="base"), [])
 
     def test_cambio_completo(self):
         self.cambiar("docs/guia/12-antipatrones.md", "## Generales\n", "## Generales\n\nTexto nuevo.\n")
@@ -191,6 +197,28 @@ class CambiosConBase(Copia):
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
+
+
+class CasoA10(Copia):
+    """El caso de A10 se puede reproducir y el documento coincide con el cálculo."""
+
+    def test_datos_deterministas(self):
+        carpeta = self.raiz / "docs/aplicaciones/caso-a10"
+        original = (carpeta / "solicitudes.csv").read_bytes()
+        subprocess.run([sys.executable, "-I", str(carpeta / "generar_datos.py")], check=True, capture_output=True)
+        self.assertEqual((carpeta / "solicitudes.csv").read_bytes(), original)
+
+    def test_cifras_del_documento(self):
+        carpeta = RAIZ / "docs/aplicaciones/caso-a10"
+        salida = subprocess.run([sys.executable, "-I", str(carpeta / "analisis.py")], check=True,
+                                capture_output=True, text=True).stdout
+        documento = (RAIZ / "docs/aplicaciones/analisis-exploratorio-datos.md").read_text(encoding="utf-8")
+        for cifra in ["media informada 5,6 h", "media informada 3,0 h", "media informada 13,4 h",
+                      "Semana 2: 4,6 h", "Efecto composición 0,4 h", "efecto tiempo por tipo 0,6 h",
+                      "compleja formulario: 20, media 16,0 h, mediana 16,0 h"]:
+            self.assertIn(cifra, salida)
+        for cifra in ["5,6 h", "3,0 h", "13,4 h", "4,6 h", "0,4 h", "0,6 h", "16,0 h", "12,4 h"]:
+            self.assertIn(cifra, documento)
 
 
 class Utilidades(unittest.TestCase):

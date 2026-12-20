@@ -11,7 +11,7 @@ El orden importa: cada paso depende del anterior. Documenta cada respuesta en la
 3. **Identifica el arquetipo y elige el patrón.** Pregúntate qué produce el flujo y comprueba si encaja en un [arquetipo](07-arquetipos.md#elegir-un-arquetipo); si no, usa el [árbol de decisión](06-elegir-patron.md). Si dudas entre dos, empieza por el más simple y sube solo si las evaluaciones lo justifican.
 4. **Asigna capacidades y conocimiento.** Para cada paso: qué herramientas (H) necesita, qué skills o documentos (S) y qué modelo (M1). Mínimo privilegio desde el inicio.
 5. **Diseña contexto y puntos de control.** Qué información entra en cada paso (C), dónde para a validar una persona (O4) y qué reglas fijas aplican los hooks (O2). Fija el nivel de autonomía a partir del [tipo de comprobación](07-arquetipos.md#comprobación-y-autonomía) disponible y del riesgo de cada acción.
-6. **Construye un conjunto de evaluación.** 20–50 casos reales, incluidos los difíciles y los que deben escalarse. Define cómo se puntúa cada uno.
+6. **Construye un conjunto de evaluación.** 20–50 casos reales, incluidos los difíciles y los que deben escalarse. Define cómo se puntúa cada uno. Con pocos casos el resultado es orientativo: con 30, un 90 % de acierto es compatible con un acierto real de entre el 74 % y el 97 %. Para los casos críticos (urgencias, los que deben escalarse) incluye al menos 20 ejemplos de cada tipo, aunque haya que sobrerrepresentarlos.
 7. **Prototipa, mide e itera.** Ejecuta, revisa trazas (G3), corrige instrucciones y herramientas antes que añadir complejidad. Pasa a producción con disparador (O3) y monitorización.
 
 ## Ejemplo completo

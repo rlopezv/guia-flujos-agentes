@@ -9,6 +9,9 @@ Los patrones y elementos de esta guía no son nuevos: reorganizan lo que describ
 > [!NOTE]
 > Un mismo nombre puede significar cosas distintas según el catálogo. *Swarm* es un traspaso entre pares en LangGraph y una colaboración iterativa entre agentes en Google. *Handoff* incluye el enrutamiento en Microsoft. Por eso la guía usa códigos.
 
+> [!NOTE]
+> *Building effective agents* lleva ahora una nota de Anthropic: buena parte de las herramientas que describe ha cambiado desde diciembre de 2024, y remite a su artículo sobre Claude Managed Agents y a la documentación de Managed Agents. Los patrones P1–P7 siguen siendo válidos como formas de flujo; lo que ha cambiado son las herramientas para construirlos.
+
 ## Patrones
 
 | Guía | Anthropic | OpenAI | Microsoft | Google | LangGraph | Andrew Ng | Liu et al. |
@@ -56,7 +59,7 @@ Los arquetipos son propios de esta guía y clasifican por **lo que produce** el 
 
 ## Fuentes
 
-- Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024.
+- Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024, con nota de actualización consultada en diciembre de 2026, y [*Managed Agents*](https://platform.claude.com/docs/en/managed-agents/overview) (documentación).
 - OpenAI, [*A practical guide to building agents*](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf), abril de 2025, y la [guía de orquestación del Agents SDK](https://developers.openai.com/api/docs/guides/agents/orchestration).
 - Microsoft, [*AI agent orchestration patterns*](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns), Azure Architecture Center.
 - Google Cloud, [*Choose a design pattern for your agentic AI system*](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system), y [*Developer's guide to multi-agent patterns in ADK*](https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/), diciembre de 2025.

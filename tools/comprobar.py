@@ -321,7 +321,10 @@ class Comprobador:
                 continue  # documento nuevo
             _, fila_antes = tabla_revision(anterior)
             _, fila_ahora = tabla_revision(actual.read_text(encoding="utf-8"))
-            if fila_antes and fila_ahora and fila_antes[0] == fila_ahora[0]:
+            # Basta con que la fecha sea la de hoy: un documento se puede revisar
+            # varias veces el mismo día.
+            if fila_antes and fila_ahora and fila_antes[0] == fila_ahora[0] \
+                    and fecha(fila_ahora[0]) != self.hoy:
                 self.errores.append(f"{nombre}: has cambiado el documento; actualiza «Revisado» "
                                     f"(sigue en {fila_ahora[0]})")
 

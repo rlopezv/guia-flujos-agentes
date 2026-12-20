@@ -29,7 +29,11 @@
     // Nunca, aunque se apruebe en la sesión
     { "action": "tool.use", "resource": "read:*.env", "effect": "deny" },
     { "action": "tool.use", "resource": "read:*.env.*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git push *--force*", "effect": "deny" },
-    { "action": "tool.use", "resource": "shell:git push *-f*", "effect": "deny" }
+    // Push forzado: -f en cualquier posición y --force (incluido --force-with-lease).
+    // No cubre -uf ni +rama: esos piden aprobación por la regla shell "ask".
+    // La garantía es la protección de la rama principal en el servidor.
+    { "action": "tool.use", "resource": "shell:git push -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push * -f*", "effect": "deny" },
+    { "action": "tool.use", "resource": "shell:git push *--force*", "effect": "deny" }
   ]
 }

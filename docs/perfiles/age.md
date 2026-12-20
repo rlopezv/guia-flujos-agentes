@@ -14,7 +14,7 @@
 
 | Tema del marco | En la AGE |
 |---|---|
-| Matriz clasificación × tipo de acceso (marco, 7.5) | La clasificación del repositorio se deriva de la **categoría ENS** del sistema al que pertenece el código (sección 3) |
+| Matriz clasificación × tipo de acceso ([marco](../ejemplos/opencode/marco.md#7-clasificación-acceso-y-seguridad)) | La clasificación del repositorio se deriva de la **categoría ENS** del sistema al que pertenece el código (sección 3) |
 | Modelos públicos y cuentas personales (situación C de la guía de uso) | **Solo para consultas generales con suficiente nivel de abstracción** y para código ya publicado como abierto; nunca código, datos ni información del servicio (sección 4) |
 | Modelos on-premise y corporativos | Preferencia por **servicios comunes** y modelos bajo control público; los de proveedores, solo con contrato y servicio con certificación ENS adecuada (secciones 6 y 7) |
 | Requisitos del código (contrato mínimo del repositorio) | Se añaden ENS (desarrollo seguro), accesibilidad, interoperabilidad y lenguas cooficiales en `AGENTS.md` y en el agente revisor (sección 8) |

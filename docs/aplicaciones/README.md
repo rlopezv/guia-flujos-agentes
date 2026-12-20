@@ -15,7 +15,7 @@ de detalle que necesita su tema.
 | [Desarrollo agéntico](desarrollo-agentico.md) | A9 | Preparación del entorno, flujo de desarrollo y marco común |
 | [Migración asistida](migracion-asistida.md) | A7 | Modelo para transformar muchas unidades con un destino conocido |
 | [Análisis exploratorio de datos](analisis-exploratorio-datos.md) | A10 | Exploración y cálculo reproducible con datos sintéticos |
-| [Asistente conversacional](asistente-conversacional.md) | A11 | Conversación grounded en fuentes aprobadas, con aclaración y escalado |
+| [Asistente conversacional](asistente-conversacional.md) | A11 | Conversación basada en fuentes aprobadas, con aclaración y escalado |
 
 ## Casos aplicados
 

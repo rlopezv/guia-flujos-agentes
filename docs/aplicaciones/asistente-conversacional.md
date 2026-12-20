@@ -29,7 +29,7 @@ El asistente separa la instrucción documentada de la excepción sin cobertura. 
 
 ### Diseño del flujo
 
-- **Fórmula:** P1 + S2[guía aprobada] + H2[consulta de solo lectura] + C3[memoria con retención mínima] + G1 + O4[escalado] + G2[conversaciones de prueba].
+- **Fórmula:** P1 + S2[guía aprobada] + H2[consulta de solo lectura] + C1[hilo de la conversación, sin memoria persistente] + G1 + O4[escalado] + G2[conversaciones de prueba].
 - **Ámbito:** explicar el procedimiento publicado y ayudar a encontrar información. Fuera de alcance: aprobar excepciones, cambiar fechas, registrar devoluciones o dar garantías no presentes en la guía.
 - **Contexto y memoria:** conserva el hilo solo durante la conversación para resolver referencias como «ese plazo»; no necesita memoria persistente. No pide ni retiene datos personales para responder preguntas generales.
 - **Fuentes:** cada instrucción operativa debe citar el apartado de la guía utilizado. Si no encuentra respaldo o las fuentes se contradicen, lo dice y escala.

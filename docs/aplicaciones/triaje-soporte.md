@@ -35,7 +35,7 @@ flowchart LR
 3. **Elige arquetipo y patrón.** El flujo produce una decisión por entrada: encaja con **A1 · Triaje**. Las categorías son conocidas, por lo que se usa **P3 · Enrutamiento**, seguido de una secuencia corta **P2** en cada ruta. No hace falta un agente autónomo.
 4. **Asigna capacidades.** Un modelo clasifica con una taxonomía y ejemplos; la ruta consulta solo la documentación necesaria y genera un borrador con plantilla.
 5. **Diseña controles.** La salida tiene un esquema fijo. Si la categoría no está clara o parece urgente, se escala. Una persona revisa cada borrador antes de enviarlo.
-6. **Prepara evaluación.** Se proponen 30 solicitudes sintéticas etiquetadas, incluyendo casos ambiguos, urgentes y fuera de categoría.
+6. **Prepara evaluación.** Se proponen 60 solicitudes sintéticas etiquetadas, con al menos 20 urgentes y casos ambiguos y fuera de categoría. Las urgencias se sobrerrepresentan a propósito: con pocos ejemplos, «ninguna urgencia sin escalar» no demuestra casi nada.
 7. **Prototipa e itera.** Primero se prueba en modo asistido. Solo se sube a N2 para clasificar y asignar si se alcanzan los umbrales; la respuesta externa sigue requiriendo aprobación humana.
 
 ## Ficha de flujo resultante
@@ -89,9 +89,10 @@ flowchart LR
 
 ### 7. Evaluación
 
-- **Casos:** 30 sintéticos etiquetados; aumentar el conjunto con errores y casos nuevos del piloto, debidamente abstraídos.
+- **Casos:** 60 sintéticos etiquetados, al menos 20 de ellos urgentes; aumentar el conjunto con errores y casos nuevos del piloto, debidamente abstraídos.
 - **Métrica principal:** acierto de categoría; se mide aparte la detección de urgencias y el escalado de casos ambiguos.
 - **Umbral inicial:** ≥ 90 % de acierto y 100 % de urgencias detectadas en el conjunto. Si no se alcanza, se mantiene N1 y se corrigen categorías, instrucciones o ejemplos.
+- **Cómo leer el resultado:** con 60 casos, un 90 % de acierto es compatible con un acierto real de entre el 80 % y el 95 %; con 20 urgencias detectadas de 20, la tasa real de detección es, como mínimo, del 84 % (intervalo de Wilson al 95 %). Basta para decidir el piloto, no para pasar a N2: esa decisión se toma con los casos reales del piloto, medidos con el mismo criterio.
 
 ### 8. Operación
 
