@@ -27,14 +27,14 @@ Ciclo de vida de una definición: se escribe, se revisa como código sensible ([
 | **Modelo** | Genera texto y decide qué herramienta llamar | El *harness* | No | `M1` |
 | ***Harness*** | El programa que ejecuta el bucle: monta el contexto, llama al modelo, ejecuta herramientas, aplica permisos y *hooks*, guarda la sesión | Una persona o un disparador | Su código sí; lo que hace el modelo dentro, no | `M3` `G1` `O3` |
 | **Instrucciones** | Texto que se carga siempre: rol, objetivo, criterios y límites, del agente y del proyecto | El *harness*, al arrancar | — | `M2` |
-| **Herramienta** | Función con nombre, descripción y parámetros | El modelo, al decidir llamarla | La ejecución sí; la decisión de llamarla, no | `H1` `H3` |
-| **Servidor MCP** | Paquete de herramientas y datos de un sistema, con un protocolo estándar | El modelo, a través de sus herramientas | Igual que una herramienta | `H2` |
+| **Herramienta** | Función con nombre, descripción y parámetros | El modelo solicita la llamada; el *harness* la ejecuta | La ejecución sí; la decisión de llamarla, no | `H1` `H3` |
+| **Servidor MCP** | Servicio que expone herramientas, recursos o instrucciones mediante un protocolo estándar | El modelo elige una herramienta expuesta; el cliente MCP del *harness* llama al servidor | La ejecución sí; la decisión de llamarla, no | `H2` |
 | ***Skill*** | Procedimiento con instrucciones y, opcionalmente, scripts, plantillas y referencias. Solo se carga entero cuando hace falta | El modelo, por su descripción, o la persona | Las instrucciones no; sus scripts, sí | `S1` `S3` |
 | **Script** | Código que hace una parte del trabajo de forma exacta y repetible | El modelo (como herramienta), un comando o un *hook* | Sí | `H3` |
 | **Comando** | Punto de entrada que lanza la persona con instrucciones fijas; puede ejecutar scripts antes de pasar el resultado al modelo | La persona | La parte que ejecuta scripts, sí | `M2` `O3` |
 | ***Hook*** | Código que el *harness* ejecuta ante un evento: antes o después de una herramienta, al terminar, al compactar | El *harness*, siempre | Sí | `O2` |
 | **Subagente** | Otra definición que trabaja en su propio contexto y devuelve un resultado | El modelo, al delegar, o la persona | No | `O1` |
-| ***Plugin*** | Unidad de distribución que agrupa *skills*, agentes, *hooks*, servidores MCP o código que reacciona a eventos | Quien lo instala o la administración | Depende de lo que contiene | `G1` (cadena de suministro) |
+| ***Plugin*** | Unidad de distribución que puede agrupar *skills*, agentes, *hooks*, servidores MCP o código que reacciona a eventos | Quien lo instala o la administración | Depende de lo que contiene | `G1` (cadena de suministro) |
 | **Adaptador** | Pieza que traduce entre el *harness* y algo externo: un proveedor de modelos (pasarela), una API sin MCP o el formato de otra herramienta | Se configura; actúa en cada llamada | Sí | `H1` `H2` `M1` |
 
 La columna «Quién lo activa» es la que importa para el diseño. Lo que activa el modelo puede no ocurrir. Lo que activa el *harness* ocurre siempre.
@@ -126,6 +126,7 @@ proyecto/
 ## Fuentes
 
 - Anthropic, [*Building effective agents*](https://www.anthropic.com/engineering/building-effective-agents), diciembre de 2024: herramientas, subagentes y la recomendación de empezar por lo más simple.
+- Model Context Protocol, [*What is MCP?*](https://modelcontextprotocol.io/introduction): protocolo abierto para conectar aplicaciones de IA con herramientas y fuentes de datos.
 - Anthropic, [*Extend Claude with skills*](https://code.claude.com/docs/en/skills), documentación de Claude Code: las *skills* siguen el estándar abierto Agent Skills, que usan varias herramientas.
 - OpenAI, [*Customization*](https://developers.openai.com/codex/concepts/customization), documentación de Codex: instrucciones del proyecto, *skills*, MCP y subagentes como piezas complementarias.
 - Las rutas y los detalles de cada herramienta, con su fecha de consulta, están en el [anexo de correspondencias](anexos/correspondencias-herramientas.md).
