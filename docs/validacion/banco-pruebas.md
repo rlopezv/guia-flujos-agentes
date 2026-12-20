@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía; V6 tiene muestra y protocolo preparados |
+| 20 de diciembre de 2026 | tras la primera ejecución | Umbrales orientativos, que se ajustarán con los primeros resultados | **Definido, no ejecutado.** Ningún modelo ni caso de la guía se ha validado todavía; V6 tiene un resultado provisional |
 
 > Este documento define un banco de pruebas propuesto; no es una prueba ya ejecutada. Tiene dos usos:
 > 1. **Medir modelos**: decidir para qué rol y nivel de autonomía es apto cada modelo. El marco con OpenCode explica la tabla de aptitud en [«Banco de pruebas del marco»](../ejemplos/opencode/marco.md#banco-de-pruebas-del-marco).
@@ -104,7 +104,7 @@ La guía y el marco son plausibles, pero no están demostrados. Validación mín
 | V3 | A9 desde cero | Un proyecto nuevo pequeño siguiendo la variante de arranque | Criterios de aceptación cubiertos por tests antes de implementar; incrementos en verde | Pendiente |
 | V4 | A7 · Migración asistida | Piloto de una campaña en modo simulación sobre 5–10 repositorios | Cambios propuestos aceptados por los equipos en ≥ 70 % de los casos | Pendiente |
 | V5 | Guía de uso | Tres personas en situaciones distintas (A, B, D) preparan su entorno solo con la guía | Completan los pasos sin ayuda; se recogen los puntos de bloqueo | Pendiente |
-| V6 | Cobertura de los arquetipos | Dos personas clasifican por separado en A1–A11 (o en una composición) una muestra aleatoria de 100 casos del [catálogo público de casos de uso de Google Cloud](https://blog.google/products/google-cloud/gen-ai-business-use-cases/) y concilian las diferencias. No necesita modelos. Véase el [protocolo V6](v6/protocolo.md) | ≥ 80 % de los casos asignados; acuerdo inicial entre personas ≥ 80 %. Los casos que no encajan se analizan como candidatos a arquetipo | En curso: muestra y protocolo preparados; falta la clasificación |
+| V6 | Cobertura de los arquetipos | Dos personas clasifican por separado en A1–A11 (o en una composición) una muestra aleatoria de 100 casos del [catálogo público de casos de uso de Google Cloud](https://blog.google/products/google-cloud/gen-ai-business-use-cases/) y concilian las diferencias. No necesita modelos. Véase el [protocolo V6](v6/protocolo.md) | ≥ 80 % de los casos asignados; acuerdo inicial entre personas ≥ 80 %. Los casos que no encajan se analizan como candidatos a arquetipo | Provisional: cobertura 83 %, acuerdo inicial 71 % entre una persona y una sesión de modelo sin contexto ([resultados](v6/resultados.md)); falta una segunda persona |
 
 Cada validación se documenta con una ficha de flujo (plantilla de la guía) y sus resultados. Lo que no funcione se corrige en la guía antes de declararla validada.
 

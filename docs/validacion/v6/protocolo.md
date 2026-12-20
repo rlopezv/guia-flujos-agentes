@@ -2,7 +2,7 @@
 
 | Revisado | Próxima revisión | Contenido volátil | Estado |
 |---|---|---|---|
-| 20 de diciembre de 2026 | marzo de 2027 | El catálogo de Google cambia: la muestra queda fijada por la copia con actualización del 22 de abril de 2026 y las huellas de `muestra.csv` | En curso: muestra preparada; falta la clasificación |
+| 20 de diciembre de 2026 | marzo de 2027 | El catálogo de Google cambia: la muestra queda fijada por la copia con actualización del 22 de abril de 2026 y las huellas de `muestra.csv` | Aplicado con una desviación: [resultados provisionales](resultados.md) |
 
 Comprueba si los arquetipos A1–A11 sirven para ordenar los casos de uso que publican las organizaciones. Es la validación V6 del [banco de pruebas](../banco-pruebas.md#7-plan-de-validación-de-la-guía) y la que cierra RC-05 en la [revisión de calidad](../revision-calidad-2026-12.md). Este protocolo se fija antes de clasificar: cambiarlo después invalidaría el resultado.
 
@@ -64,6 +64,8 @@ Las hojas de cada persona y la conciliación llevan los textos del catálogo y n
 | `muestra.csv` | Los 100 casos de la muestra, por identificador y huella |
 | `preparar.py` | Extrae el catálogo guardado, saca la muestra, comprueba las huellas y escribe la hoja |
 | `concordancia.py` | Cobertura, acuerdo, kappa, conciliación y resultado final |
+| `resultados.md` | Resultado provisional y desviación del protocolo |
+| `clasificacion-persona.csv`, `clasificacion-sesion.csv`, `conciliacion.csv` | Clasificaciones por identificador, sin textos ni notas |
 
 ## Fuentes
 

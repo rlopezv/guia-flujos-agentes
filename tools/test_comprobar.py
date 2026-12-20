@@ -183,8 +183,11 @@ class RegistroCalidad(Copia):
         self.fail(f"no se encuentra {codigo}")
 
     def test_resumen_debe_coincidir_con_las_carencias(self):
-        self.cambiar("docs/validacion/revision-calidad-2026-12.md",
-                     "| Pendiente | 1 | 2 | 2 | 5 |", "| Pendiente | 1 | 2 | 3 | 6 |")
+        ruta = "docs/validacion/revision-calidad-2026-12.md"
+        texto = (self.raiz / ruta).read_text(encoding="utf-8")
+        fila = re.search(r"^\| Pendiente \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$", texto, re.M)
+        alta, media, baja, total = (int(n) for n in fila.groups())
+        self.cambiar(ruta, fila.group(0), f"| Pendiente | {alta} | {media} | {baja + 1} | {total + 1} |")
         self.detecta("el resumen de «Pendiente» no coincide")
 
     def test_carencia_abierta_debe_figurar_en_roadmap(self):
@@ -332,6 +335,24 @@ class ValidacionV6(unittest.TestCase):
         final = self.ejecutar("--final", self.hoja("final.csv", a))
         self.assertEqual(final.returncode, 0, final.stderr)
         self.assertIn("Criterio de cobertura (≥ 80,0 % sobre 100): cumple", final.stdout)
+
+    def test_resultados_reproducibles(self):
+        salida = self.ejecutar(self.CARPETA / "clasificacion-persona.csv",
+                               self.CARPETA / "clasificacion-sesion.csv").stdout
+        final = self.ejecutar("--final", self.CARPETA / "conciliacion.csv").stdout
+        documento = (self.CARPETA / "resultados.md").read_text(encoding="utf-8")
+        for cifra in ["Acuerdo inicial en el arquetipo principal: 71 de 100 (71,0 %); kappa de Cohen 0,67",
+                      "Acuerdo en la clasificación completa (con composición): 62 de 100"]:
+            self.assertIn(cifra, salida)
+        for cifra in ["Cobertura conciliada: 83 de 100 asignados (83,0 %); sobre los clasificables, "
+                      "83 de 89 (93,3 %)",
+                      "Arquetipo principal: A2 23, A11 15, A10 12, A5 10, A1 5, A3 4, A6 4, A8 4, A9 4, A4 2",
+                      "Composiciones: 16"]:
+            self.assertIn(cifra, final)
+        for cifra in ["83 de 100 (83 %)", "71 de 100 (71 %)", "0,67", "62 de 100", "83 de 89 (93,3 %)",
+                      "A2 23 · A11 15 · A10 12 · A5 10 · A1 5 · A3 4 · A6 4 · A8 4 · A9 4 · A4 2",
+                      "Hay 16 composiciones"]:
+            self.assertIn(cifra, documento)
 
     def test_detecta_codigo_no_valido(self):
         a = ["A12"] + ["A1"] * 99

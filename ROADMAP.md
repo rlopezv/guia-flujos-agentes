@@ -16,7 +16,8 @@ La guía es plausible pero no está demostrada. Plan completo en [`docs/validaci
 - [ ] **V5 · Guía de uso.** Pedir a personas en situaciones distintas que preparen su entorno solo con la [guía de uso](docs/ejemplos/opencode/guia-uso.md) y recoger los puntos de bloqueo.
 - [ ] **V3 · Desde cero.** Un proyecto nuevo pequeño con la variante de arranque, junto con el piloto de las plantillas de documentación (ver 2.1).
 - [ ] **V4 · Migración asistida.** Piloto de campaña en modo simulación.
-- [ ] **V6 · Cobertura de los arquetipos** (RC-05). Clasificar 100 casos publicados en A1–A11. No necesita modelos: es la validación más barata y conviene hacerla primero. Muestra y [protocolo](docs/validacion/v6/protocolo.md) preparados; falta que dos personas clasifiquen por separado.
+- [ ] **V6 · Cobertura de los arquetipos** (RC-05). Resultado [provisional](docs/validacion/v6/resultados.md): cobertura 83 %, acuerdo inicial 71 % entre una persona y una sesión de modelo sin contexto. Falta que clasifique una segunda persona y repetir el acuerdo tras RC-45.
+  - [ ] Criterios de desempate entre arquetipos, regla del principal de una composición, alcance de la recomendación, la predicción y la investigación científica, y correspondencia de la página 13 (RC-45).
 
 ## 2. Integrar repositorios relacionados
 
