@@ -27,7 +27,7 @@ Referencia de partida: el [*OWASP Top 10 for Agentic Applications 2026*](https:/
 
 | Control | Qué hacer | Elementos |
 |---|---|---|
-| **Mínimo privilegio** | Comandos permitidos explícitos; el resto, con aprobación o denegado. Sin acceso a ficheros fuera del proyecto sin aviso | `G1` |
+| **Mínimo privilegio** | Comandos permitidos explícitos; el resto, con aprobación o denegado. Sin acceso a ficheros fuera del proyecto sin aviso. Herramientas que devuelven solo los campos que el paso necesita | `G1` `H1` |
 | **Canales de salida bajo control** | Peticiones web, búsquedas, envío de mensajes, comentarios y `push` con aprobación, o denegados en los agentes que leen contenido no confiable | `G1` `O4` |
 | **Cuarentena del contenido no confiable** | Un subagente sin herramientas de escritura ni de salida lee la incidencia o la web y devuelve un resumen. El agente que edita no lee el original | `O1` |
 | **Búsqueda sin contexto interno** | La búsqueda externa la hace un subagente sin acceso a datos internos, a partir de una pregunta abstracta; la consulta pasa por el filtro de salida. Es la cuarentena al revés: protege lo que sale, no lo que entra ([cuando falta un dato](#cuando-al-agente-le-falta-un-dato)) | `O1` `O2` `G1` |

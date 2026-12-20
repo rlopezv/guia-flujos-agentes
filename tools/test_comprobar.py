@@ -146,13 +146,22 @@ class Contenido(Copia):
 
 
 class Changelog(Copia):
+    def ultima_version(self):
+        texto = (self.raiz / "CHANGELOG.md").read_text(encoding="utf-8")
+        return re.search(r"^## (\d+\.\d+\.\d+) · 20 de diciembre de 2026$", texto, re.M).group(1)
+
+    def adelantar_ultima_version(self):
+        version = self.ultima_version()
+        self.cambiar("CHANGELOG.md", f"## {version} · 20 de diciembre de 2026",
+                     f"## {version} · 19 de diciembre de 2026")
+
     def test_revision_posterior_a_la_version(self):
         self.cambiar_sin_publicar("Nada por ahora.")
-        self.cambiar("CHANGELOG.md", "## 0.3.1 · 20 de diciembre de 2026", "## 0.3.1 · 19 de diciembre de 2026")
+        self.adelantar_ultima_version()
         self.detecta("después de la última versión")
 
     def test_revision_posterior_con_cambios_pendientes(self):
-        self.cambiar("CHANGELOG.md", "## 0.3.1 · 20 de diciembre de 2026", "## 0.3.1 · 19 de diciembre de 2026")
+        self.adelantar_ultima_version()
         self.cambiar_sin_publicar("- Cambio pendiente.")
         self.assertFalse(any("última versión" in e for e in self.errores()))
 
@@ -190,16 +199,18 @@ class RegistroCalidad(Copia):
         self.detecta("el resumen de «Pendiente» no coincide")
 
     def test_carencia_abierta_debe_figurar_en_roadmap(self):
-        self.cambiar("ROADMAP.md", "herramientas (RC-43).", "herramientas.")
-        self.detecta("RC-43: está pendiente pero no figura en ROADMAP.md")
+        # RC-27 está resuelta y la hoja de ruta no la cita; reabrirla debe exigir que figure.
+        self.estado_rc("RC-27", "Pendiente")
+        self.detecta("RC-27: está pendiente pero no figura en ROADMAP.md")
 
     def test_tarea_cerrada_exige_carencia_resuelta(self):
         self.estado_rc("RC-22", "Pendiente")
         self.detecta("RC-22: la tarea está marcada [x], pero su estado es pendiente")
 
     def test_tarea_abierta_no_puede_citar_carencia_resuelta(self):
-        self.estado_rc("RC-44", "Resuelta después de 0.3.0")
-        self.detecta("RC-44: la tarea sigue [ ], pero su estado es resuelta después de 0.3.0")
+        # RC-04 sigue abierta y la tarea de V2, sin marcar, la cita.
+        self.estado_rc("RC-04", "Resuelta después de 0.3.0")
+        self.detecta("RC-04: la tarea sigue [ ], pero su estado es resuelta después de 0.3.0")
 
 
 class CambiosConBase(Copia):
@@ -233,12 +244,33 @@ class CambiosConBase(Copia):
         self.confirmar()
         self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 20), base="base"), [])
 
+    def test_registro_v2_no_exige_changelog(self):
+        self.anadir("docs/validacion/v2/registro.csv", RegistroV2.FILA)
+        self.confirmar()
+        self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
+
     def test_cambio_completo(self):
         self.cambiar("docs/guia/12-antipatrones.md", "## Diseño\n", "## Diseño\n\nTexto nuevo.\n")
         self.cambiar("docs/guia/12-antipatrones.md", "| 20 de diciembre de 2026 |", "| 21 de diciembre de 2026 |")
         self.cambiar_sin_publicar("- Texto nuevo.")
         self.confirmar()
         self.assertEqual(self.errores(hoy=datetime.date(2026, 12, 21), base="base"), [])
+
+
+class RegistroV2(Copia):
+    FILA = "2026-12-21,Corregir un enlace,corrección,OpenCode y modelo de ejemplo,N2,pasa,aceptada,no,5,,,\n"
+
+    def test_fila_valida(self):
+        self.anadir("docs/validacion/v2/registro.csv", self.FILA)
+        self.assertEqual(self.errores(), [])
+
+    def test_valor_no_previsto(self):
+        self.anadir("docs/validacion/v2/registro.csv", self.FILA.replace(",N2,", ",N5,"))
+        self.detecta("«N5» no es un valor de nivel")
+
+    def test_columnas_cambiadas(self):
+        self.cambiar("docs/validacion/v2/registro.csv", "fecha,tarea", "dia,tarea")
+        self.detecta("columnas distintas de las previstas")
 
 
 class CasoA10(Copia):

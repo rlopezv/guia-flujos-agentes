@@ -32,15 +32,7 @@ flowchart LR
 
 ## Del proceso al flujo
 
-Diseñar un flujo no empieza eligiendo un modelo ni decidiendo cuántos agentes usar. Empieza por el resultado y avanza hacia la solución más sencilla que lo pueda producir y comprobar:
-
-1. **Define qué resultado necesita la persona destinataria.** Si no se puede describir cómo distinguir un resultado correcto de uno incorrecto, todavía no hay una tarea que se pueda delegar.
-2. **Elige el arquetipo por lo que produce el flujo.** Clasificar entradas, responder una pregunta, transformar datos o actuar en sistemas son resultados distintos.
-3. **Elige el patrón que organiza los pasos.** No añadas un agente autónomo, paralelismo o varios especialistas si basta una secuencia fija o una llamada con buen contexto.
-4. **Añade capacidades, conocimiento y controles.** Da acceso solo a las herramientas y datos necesarios. Decide qué valida el resultado, qué acciones requieren aprobación y qué queda registrado.
-5. **Prueba antes de ampliar la autonomía.** Define casos de evaluación, mide errores y coste, y deja que la evidencia determine si se puede automatizar más.
-
-El recorrido detallado está en el [método](05-metodo.md). El [ejemplo completo de triaje](../aplicaciones/triaje-soporte.md) muestra cómo se pasa de una necesidad ficticia a una ficha de flujo terminada.
+Diseñar un flujo no empieza eligiendo un modelo ni decidiendo cuántos agentes usar: empieza por el resultado y avanza hacia la solución más sencilla que lo pueda producir y comprobar. El [inicio rápido](../inicio-rapido.md) recorre esas decisiones en siete preguntas; el [método](05-metodo.md) las desarrolla, y el [ejemplo completo de triaje](../aplicaciones/triaje-soporte.md) muestra una ficha de flujo terminada.
 
 ## Cómo leer la guía
 
@@ -53,6 +45,7 @@ El recorrido detallado está en el [método](05-metodo.md). El [ejemplo completo
 | Ver ejemplos desarrollados por arquetipo | [Mapa de casos de uso aplicados](../aplicaciones/README.md) |
 | Implementar un agente: componentes, contratos, composición y ficheros | [Arquitectura de un agente implementado](15-arquitectura.md) |
 | Adaptar o implantar un flujo | [Perfiles](../perfiles/personal.md) y [ejemplo con OpenCode](../ejemplos/opencode/marco.md) |
+| Verificar resultados, calibrar un juez o medir la variación | [Verificar el trabajo de los agentes](16-verificacion.md) |
 | Saber si el marco funciona | [Banco de pruebas y plan de validación](../validacion/banco-pruebas.md) |
 
 ## Tres niveles de decisión

@@ -20,16 +20,19 @@ Contenido (siempre):
     Ni ROADMAP.md ni README.md repiten el número de versión.
 11. El resumen de las carencias de calidad coincide con sus filas; los puntos
     abiertos aparecen en ROADMAP.md y los puntos cerrados citan carencias resueltas.
+12. El registro de V2 tiene las columnas y los valores previstos.
 
 Cambios (solo con --base REF, en las pull requests):
-12. Si cambia el contenido, cambia CHANGELOG.md.
-13. Cada documento modificado actualiza su fecha de revisión.
+13. Si cambia el contenido, cambia CHANGELOG.md. El registro de V2 es un dato, no
+    contenido: añadir filas no exige entrada.
+14. Cada documento modificado actualiza su fecha de revisión.
 
 Uso:
   python tools/comprobar.py               (código de salida 1 si hay errores)
   python tools/comprobar.py --base origin/main
 """
 import argparse
+import csv
 import datetime
 import pathlib
 import re
@@ -63,6 +66,16 @@ SECCIONES_PERFIL = ["Qué cambia", "Marco aplicable", "Matriz de accesos", "Cuen
 # Ficheros cuyo cambio exige una entrada en CHANGELOG.md.
 RUTAS_CON_CAMBIOS = ("docs/", "tools/", "AGENTS.md", "README.md", "ROADMAP.md", "CONTRIBUTING.md",
                      "LICENSE.md", "opencode.jsonc", ".github/")
+# Registro de uso de V2: datos que se añaden con cada tarea, no contenido de la guía.
+REGISTRO_V2 = "docs/validacion/v2/registro.csv"
+COLUMNAS_V2 = ["fecha", "tarea", "tipo", "herramienta", "nivel", "comprobacion", "resultado",
+               "incidente", "minutos", "ayudo", "estorbo", "cambio_guia"]
+VALORES_V2 = {
+    "tipo": {"contenido", "comprobaciones", "plantillas", "corrección", "revisión", "otro"},
+    "nivel": {"N0", "N1", "N2", "N3"},
+    "comprobacion": {"pasa", "falla", "no aplica"},
+    "resultado": {"aceptada", "cambios menores", "cambios mayores", "descartada", "pendiente"},
+}
 
 
 # --- utilidades ---------------------------------------------------------------
@@ -266,6 +279,25 @@ class Comprobador:
         if not filas:
             self.error(ruta, "no hay tablas de buenas prácticas (| Haz | Evita | Cómo sabes que lo cumples | Dónde |)")
 
+    def registro_v2(self):
+        ruta = self.raiz / REGISTRO_V2
+        if not ruta.exists():
+            return
+        with ruta.open(encoding="utf-8", newline="") as fichero:
+            lector = csv.DictReader(fichero)
+            if lector.fieldnames != COLUMNAS_V2:
+                self.error(ruta, "columnas distintas de las previstas: " + ", ".join(COLUMNAS_V2))
+                return
+            for n, fila in enumerate(lector, start=2):
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", fila["fecha"] or ""):
+                    self.error(ruta, f"fila {n}: fecha con formato AAAA-MM-DD")
+                if not (fila["tarea"] or "").strip():
+                    self.error(ruta, f"fila {n}: falta la tarea")
+                for campo, validos in VALORES_V2.items():
+                    if fila[campo] not in validos:
+                        self.error(ruta, f"fila {n}: «{fila[campo]}» no es un valor de {campo} "
+                                         f"({' / '.join(sorted(validos))})")
+
     # --- 8. perfiles -----------------------------------------------------------
     def perfiles(self):
         for ruta in sorted((self.raiz / "docs/perfiles").glob("*.md")):
@@ -431,7 +463,7 @@ class Comprobador:
         except subprocess.CalledProcessError as e:
             self.errores.append(f"git: no se puede comparar con {base}: {e.stderr.strip()}")
             return
-        contenido = [n for n in nombres if n.startswith(RUTAS_CON_CAMBIOS)]
+        contenido = [n for n in nombres if n.startswith(RUTAS_CON_CAMBIOS) and n != REGISTRO_V2]
         if contenido and "CHANGELOG.md" not in nombres:
             self.errores.append("CHANGELOG.md: el cambio toca " + ", ".join(contenido[:5])
                                 + ("…" if len(contenido) > 5 else "")
@@ -476,6 +508,7 @@ class Comprobador:
         self.buenas_practicas()
         self.changelog()
         self.registro_calidad()
+        self.registro_v2()
         if base:
             self.cambios(base)
         return self.errores

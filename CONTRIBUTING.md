@@ -51,7 +51,7 @@ Todo documento de `docs/` y la hoja de ruta empiezan, justo después del título
 | V, T, R | V1–V6, T01–T14, R1–R4 | `docs/validacion/banco-pruebas.md` |
 
 - Los códigos son estables: no se renumeran ni se reutilizan. Un código retirado queda reservado.
-- Excepción: el código de un **candidato** que nunca llegó a consolidarse se puede reasignar una sola vez, con una nota en la página que lo define y una entrada en `CHANGELOG.md`. Así se reasignó A8, de la pasarela de control candidata a Vigilancia y alerta.
+- Excepción: el código de un **candidato** que nunca llegó a consolidarse se puede reasignar una sola vez, con una nota en la página que lo define y una entrada en `CHANGELOG.md`. Como el candidato nunca fue estable, la reasignación no cuenta como cambio de significado a efectos de versión. Así se reasignó A8, de la pasarela de control candidata a Vigilancia y alerta.
 - Para añadir uno: definirlo en su página, añadirlo a la portada (`docs/index.md`) y a la taxonomía si es un elemento, ampliar el rango en `CODIGOS` de `tools/comprobar.py` y anotarlo en `CHANGELOG.md`.
 - Cambiar el significado de un código exige revisar todas las páginas que lo usan (`grep -rn "P5" docs`).
 

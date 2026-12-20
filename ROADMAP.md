@@ -12,6 +12,7 @@ La guía es plausible pero no está demostrada. Plan completo en [`docs/validaci
 
 - [ ] **V2 en este mismo repositorio.** Mantener la guía con OpenCode siguiendo el flujo A9 y el contrato mínimo (`AGENTS.md`, comando de comprobación, `opencode.jsonc`). Registrar qué funciona y qué no: es el primer caso real (RC-04).
   - [x] Comprobación de navegación: pasa con enlaces correctos y detecta uno anterior/siguiente incorrecto.
+  - [x] [Protocolo](docs/validacion/v2/protocolo.md) y registro de tareas preparados; `comprobar.py` valida el registro. Falta usarlo durante cuatro semanas y al menos 20 tareas.
 - [ ] **V1 · Banco de pruebas.** Preparar los repositorios de referencia R1–R4 y ejecutar las tareas T01–T14 con al menos dos modelos de capacidad distinta. Requiere un entorno de modelos (ver 2.4).
 - [ ] **V5 · Guía de uso.** Pedir a personas en situaciones distintas que preparen su entorno solo con la [guía de uso](docs/ejemplos/opencode/guia-uso.md) y recoger los puntos de bloqueo.
 - [ ] **V3 · Desde cero.** Un proyecto nuevo pequeño con la variante de arranque, junto con el piloto de las plantillas de documentación (ver 2.1).
@@ -49,8 +50,9 @@ Solo se enlazan (desde la guía y desde esta hoja de ruta) los repositorios de m
 - [x] Página de costes: coste por resultado aceptado y cuándo compensa una skill, un flujo o un agente (RC-19).
 - [x] Delimitar qué es y qué no es la guía, aclarar que los repositorios de apoyo son independientes y que las carpetas `docs/decisiones/` y `docs/especificaciones/` son opcionales; no crear una plantilla propia (RC-26).
 - [x] Modelo de arquitectura para agentes implementados: contratos e identidad, ciclo de ejecución y sesión, componentes y extensiones, composición entre agentes, alternativas de implementación y organización conceptual de ficheros con correspondencias por herramienta (RC-37).
-- [ ] Medir la variación entre ejecuciones en las *evals* y minimizar los datos que devuelven las herramientas (RC-43).
-- [ ] Verificación del trabajo de los agentes: verificador separado del ejecutor, rúbricas binarias y calibración del modelo como juez. Cuándo compensa una especificación previa fuera de A9, como opción y no como requisito (RC-44).
+- [x] Página de inicio rápido: de un proceso a una ficha de flujo en siete preguntas (RC-46).
+- [x] Medir la variación entre ejecuciones en las *evals* y minimizar los datos que devuelven las herramientas (RC-43).
+- [x] Verificación del trabajo de los agentes: verificador separado del ejecutor, rúbricas binarias y calibración del modelo como juez. Cuándo compensa una especificación previa fuera de A9, como opción y no como requisito (RC-44).
 
 **Prioridad baja**
 

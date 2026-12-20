@@ -13,6 +13,7 @@ Guía para diseñar flujos de trabajo con agentes de IA. Está escrita en españ
 - Formato: Markdown de GitHub. Avisos con la sintaxis `> [!NOTE]` o `> [!WARNING]`; diagramas en bloques ```` ```mermaid ````.
 - Navegación: cada página de `docs/guia/` termina con enlaces a la anterior, el índice y la siguiente. Al añadir o reordenar páginas, se actualizan.
 - Cada cambio se anota en «Sin publicar» de `CHANGELOG.md` en el mismo commit o pull request, y actualiza «Revisado» en cada documento tocado. La versión solo figura en `CHANGELOG.md`.
+- Validación V2: al proponer un cambio, añade una fila a `docs/validacion/v2/registro.csv` con el resultado «pendiente»; la persona lo completa al revisar ([protocolo](docs/validacion/v2/protocolo.md)).
 - Trabajo pendiente y prioridades: `ROADMAP.md`. Al cerrar un punto, marcarlo allí y citarlo en la entrada del CHANGELOG.
 - Configuración de OpenCode para este repositorio: `opencode.jsonc`.
 

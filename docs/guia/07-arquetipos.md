@@ -69,7 +69,7 @@ El tipo de comprobación disponible es lo que más limita la autonomía de un fl
 | Tipo de comprobación | Qué es | Autonomía máxima recomendada | Patrón habitual |
 |---|---|---|---|
 | **Ejecutable** | Un programa dice si el resultado es correcto: tests, validadores, esquemas, conciliación de totales | N2; N3 solo con evaluaciones (G2) que lo respalden | P7 acotado; P2 con validaciones |
-| **Por rúbrica** | Criterios explícitos que aplica un evaluador, modelo o persona | N1–N2: el evaluador filtra y una persona aprueba lo que sale | P6 |
+| **Por rúbrica** | Criterios explícitos que aplica un evaluador, modelo o persona; si es un modelo, calibrado antes ([verificación](16-verificacion.md)) | N1–N2: el evaluador filtra y una persona aprueba lo que sale | P6 |
 | **Humana** | Solo una persona experta puede juzgar el resultado | N1: el agente propone y la persona decide | O4 en cada salida |
 
 Niveles de autonomía de un flujo:

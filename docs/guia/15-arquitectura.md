@@ -134,4 +134,4 @@ proyecto/
 ---
 
 <!-- navegación -->
-[← Costes y latencia](14-costes.md) · [Índice](../index.md)
+[← Costes y latencia](14-costes.md) · [Índice](../index.md) · [Verificar el trabajo de los agentes →](16-verificacion.md)

@@ -4,6 +4,12 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 
 ## Sin publicar
 
+Nada por ahora.
+
+## 0.4.0 · 20 de diciembre de 2026
+
+Primera validación de la guía (V6, aprobada con condiciones), inicio rápido, verificación y preparación de V2. Detalle de cada carencia en [`docs/validacion/revision-calidad-2026-12.md`](docs/validacion/revision-calidad-2026-12.md).
+
 ### Añadido
 
 - **RC-07:** documentos de aplicación para A10 y A11, cada uno con un caso sintético y sus criterios de evaluación y control.
@@ -25,6 +31,10 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - **RC-26:** se delimita en el README el alcance de la guía y el papel de sus repositorios de apoyo, con enlace a su mapa en la hoja de ruta. Las rutas de decisiones y especificaciones se aclaran como opcionales en el marco, la guía de uso y la plantilla; no se añade una plantilla propia.
 - **RC-27:** se corrige en la hoja de ruta `prompt-engieneering-tutorial` por `prompt-engineering-tutorial`.
 - **V6 · Cobertura de los arquetipos:** protocolo y resumen de resultados en `docs/validacion/v6/`. La muestra, los scripts y las hojas de clasificación fueron ficheros de trabajo y no se conservan en el repositorio.
+- **RC-46:** página de [inicio rápido](docs/inicio-rapido.md), con siete preguntas desde el resultado hasta la ficha de flujo, enlazada desde la portada y el README.
+- **RC-44:** página 16, «Verificar el trabajo de los agentes»: verificador separado del ejecutor, rúbricas binarias con razonamiento y evidencia, sesgos conocidos del modelo como juez, calibración, qué sustituye y qué no, y cuándo compensa una especificación previa, como opción. Plantilla opcional de rúbrica de verificación.
+- **RC-43:** cada caso de las *evals* se ejecuta varias veces y para automatizar cuenta acertar en todas (*pass^k*); las herramientas devuelven solo los campos que el paso necesita.
+- **V2:** protocolo y registro de tareas en `docs/validacion/v2/`. `comprobar.py` valida el registro y no exige entrada en el CHANGELOG al añadir filas; `AGENTS.md` pide registrar cada tarea que proponga un agente.
 
 ### Cambiado
 
@@ -40,6 +50,13 @@ Cada cambio de contenido se anota en «Sin publicar» en la misma pull request q
 - El código **A8**, reservado desde que la pasarela de control dejó de ser candidata, se reasigna a Vigilancia y alerta. `CONTRIBUTING.md` admite reasignar una sola vez el código de un candidato que nunca se consolidó. «Vigilancia normativa» pasa de las instancias de A3 a las de A8.
 - Perfil AGE: ADIA queda como ejemplo sectorial de Justicia, sin disponibilidad confirmada para otros organismos de la AGE, con fuentes del Ministerio. Se cierra el punto de la hoja de ruta sobre ADIA sin abrir una búsqueda general de soluciones equivalentes. Se añaden las obligaciones del Reglamento de IA para organismos que despliegan sistemas de alto riesgo o atienden a la ciudadanía.
 - En A1, «cribado de CVs» pasa a «cribado de candidaturas», con la advertencia de alto riesgo.
+- La visión general remite al inicio rápido y al método en lugar de repetir el recorrido.
+- La ficha de flujo y la plantilla piden por qué se eligió el arquetipo, el verificador de cada criterio y las repeticiones por caso.
+- Banco de pruebas: un modelo como juez solo sustituye a las dos personas si se ha calibrado contra ellas, y para N2 y N3 cuenta acertar en todas las repeticiones.
+- P6, G2, H1, la tabla de comprobación, el control de mínimo privilegio y la página 12, con tres prácticas nuevas, enlazan con la verificación.
+- El README tiene una sola fila para la hoja de ruta, con el mapa de repositorios de apoyo, y presenta el inicio rápido.
+- `CONTRIBUTING.md` aclara que reasignar el código de un candidato no cuenta como cambio de significado a efectos de versión.
+- Las pruebas del CHANGELOG ya no dependen del número de la última versión.
 
 ### Corregido
 

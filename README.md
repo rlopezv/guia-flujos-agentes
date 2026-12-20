@@ -22,8 +22,7 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 | [`docs/ejemplos/opencode/`](docs/ejemplos/opencode/) | Ejemplo de marco de desarrollo agéntico con OpenCode y su guía de uso |
 | [`docs/validacion/`](docs/validacion/) | Banco de pruebas, plan de validación y [revisión de calidad](docs/validacion/revision-calidad-2026-12.md) |
 | [`docs/plantillas/`](docs/plantillas/) | Plantillas reutilizables |
-| [`ROADMAP.md`](ROADMAP.md#2-integrar-repositorios-relacionados) | Mapa de repositorios de apoyo, con función y madurez |
-| [`ROADMAP.md`](ROADMAP.md) | Trabajo pendiente y prioridades |
+| [`ROADMAP.md`](ROADMAP.md) | Trabajo pendiente, prioridades y [mapa de repositorios de apoyo](ROADMAP.md#2-integrar-repositorios-relacionados) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versión vigente y cambios |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Normas de contenido y procedimiento de cambios |
 | [`opencode.jsonc`](opencode.jsonc) | Configuración de OpenCode para trabajar en el repositorio |
@@ -31,7 +30,7 @@ Guía para diseñar flujos de trabajo con agentes de IA: taxonomía de elementos
 
 ## Cómo leerla
 
-Directamente en GitHub: empieza por [`docs/index.md`](docs/index.md), que tiene el mapa de la documentación y los códigos. Cada página de la guía enlaza con la anterior y la siguiente.
+Directamente en GitHub. Si tienes un proceso concreto, empieza por el [inicio rápido](docs/inicio-rapido.md); para el conjunto, por [`docs/index.md`](docs/index.md), que tiene el mapa de la documentación y los códigos. Cada página de la guía enlaza con la anterior y la siguiente.
 
 ## Alcance y repositorios de apoyo
 

@@ -39,7 +39,7 @@ Cada ficha responde a lo mismo: qué es, cuándo usarlo, cuándo evitarlo y un e
 
 - **Qué es:** Funciones con nombre, descripción y parámetros que el modelo puede invocar: buscar, consultar una base de datos, enviar un correo.
 - **Cuándo:** Cuando el agente necesita datos actuales o producir efectos reales.
-- **Evitar:** Herramientas ambiguas o solapadas. Pocas, con nombres claros, errores informativos y salidas compactas.
+- **Evitar:** Herramientas ambiguas o solapadas. Pocas, con nombres claros, errores informativos y salidas compactas. Que devuelvan más datos de los que el paso necesita: devuelve solo los campos útiles y, si hay datos personales, ya seudonimizados. Lo que el modelo no ve no lo puede filtrar ni usar en una búsqueda.
 - **Ejemplo:** `buscar_pedido(id)`, `crear_ticket(titulo, prioridad)`.
 
 ### H2 · Conectores MCP
@@ -213,9 +213,10 @@ flowchart LR
 
 - **Qué es:** Un modelo genera, otro evalúa con criterios explícitos y devuelve correcciones, en bucle.
 - **Cuándo:** Hay criterios de calidad claros y la iteración mejora el resultado.
-- **Evitar:** Evaluadores sin rúbrica concreta, o sin límite de iteraciones.
+- **Evitar:** Evaluadores sin rúbrica concreta, o sin límite de iteraciones. Que el generador se evalúe a sí mismo en el mismo contexto: el evaluador trabaja aparte y no recibe la explicación del generador ([verificación](16-verificacion.md#quién-verifica)).
 - **Ejemplo:** Redactar una propuesta comercial y revisarla contra una lista de requisitos del cliente.
 - **Variantes:**
+  - *Con modelo como juez:* criterios binarios, razonamiento antes del veredicto y calibración contra casos revisados por personas antes de fiarse de él ([calibrar al juez](16-verificacion.md#calibrar-al-juez)).
   - *Con evaluador determinista:* el evaluador es un script, para lo que se puede comprobar sin criterio: que cada cita exista y diga lo citado, que el formato valide, que las cifras cuadren. Más barato y fiable que un modelo; el modelo evalúa solo lo que exige criterio ([cuando falta un dato](10-seguridad.md#cuando-al-agente-le-falta-un-dato)).
 
 ```mermaid
@@ -324,7 +325,7 @@ flowchart LR
 
 - **Qué es:** Conjunto de casos reales con resultado esperado para medir la calidad de forma repetible.
 - **Cuándo:** Antes de cambiar prompts, modelos o herramientas, y para decidir si algo está listo.
-- **Evitar:** Evaluar "a ojo" con dos ejemplos. Empieza con 20–50 casos representativos. Incluye casos cuya respuesta correcta es «no consta»: sin ellos, inventar puntúa.
+- **Evitar:** Evaluar "a ojo" con dos ejemplos. Empieza con 20–50 casos representativos. Incluye casos cuya respuesta correcta es «no consta»: sin ellos, inventar puntúa. Ejecuta cada caso varias veces: lo que solo acierta a veces no es fiable ([variación entre ejecuciones](16-verificacion.md#medir-la-variación-entre-ejecuciones)).
 - **Ejemplo:** 40 tickets históricos etiquetados para medir el acierto del enrutador.
 
 ### G3 · Observabilidad

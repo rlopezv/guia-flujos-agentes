@@ -9,20 +9,22 @@ Una guía para diseñar flujos de trabajo con agentes de IA: una taxonomía de l
 > [!WARNING]
 > **Trabajo personal.** Este repositorio se ha elaborado a título personal, fuera del ejercicio de cualquier función pública y sin medios de ninguna organización. Se basa solo en información pública. No representa la posición de ningún organismo ni empresa. Se ha elaborado con asistencia de IA y lo ha revisado el autor. Nada de lo que contiene es asesoramiento jurídico.
 
+**¿Primera vez?** Empieza por el [inicio rápido](inicio-rapido.md): siete preguntas para pasar de un proceso a una ficha de flujo.
+
 La versión vigente y la lista de cambios están en el fichero `CHANGELOG.md` del repositorio; las carencias conocidas, en la [revisión de calidad](validacion/revision-calidad-2026-12.md).
 
 ## Mapa de la documentación
 
 | Parte | Para quién | Qué contiene |
 |---|---|---|
-| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, buenas prácticas y antipatrones, correspondencia con otros catálogos, costes y arquitectura de un agente implementado, con su [anexo de correspondencias por herramienta](guia/anexos/correspondencias-herramientas.md) |
+| [Guía](guia/01-vision-general.md) | Quien diseña flujos | Taxonomía, elementos, patrones, arquetipos A1–A11, método, plantilla, retos transversales, seguridad, marco legal, buenas prácticas y antipatrones, correspondencia con otros catálogos, costes, arquitectura de un agente implementado y verificación, con su [anexo de correspondencias por herramienta](guia/anexos/correspondencias-herramientas.md) |
 | [Casos de uso aplicados](aplicaciones/README.md) | Quien busca un ejemplo desarrollado | Mapa entre arquetipos A1–A11, casos de referencia y desarrollos disponibles |
 | [Perfiles de organización](perfiles/personal.md) | Quien adapta el marco a un contexto | Tres perfiles de ejemplo con la misma estructura: [personal](perfiles/personal.md), [empresa privada](perfiles/empresa.md) y [Administración General del Estado](perfiles/age.md) |
 | [Ficha de anonimización](fichas/anonimizacion.md) | Plataforma, seguridad, protección de datos | Flujo resuelto de seudonimización de consultas a modelos públicos y [anexo de implementación](fichas/anexos/implementacion.md) |
 | [Ejemplo con OpenCode](ejemplos/opencode/marco.md) | Quien implanta | Marco común de desarrollo agéntico y [anexo de configuración](ejemplos/opencode/anexos/marco-opencode.md), más su [guía de uso](ejemplos/opencode/guia-uso.md) |
 | [Banco de pruebas](validacion/banco-pruebas.md) | Quien evalúa modelos o valida la guía | Tareas, métricas, umbrales, tabla de aptitud y plan de validación |
 | [Revisión de calidad](validacion/revision-calidad-2026-12.md) | Quien mantiene la guía | Carencias detectadas, prioridad, solución y estado |
-| [Plantillas](plantillas/ficha-flujo.md) | Cualquiera | Ficha de flujo, instrucciones de proyecto, especificación y entrada de catálogo |
+| [Plantillas](plantillas/ficha-flujo.md) | Cualquiera | Ficha de flujo, instrucciones de proyecto, especificación, rúbrica de verificación y entrada de catálogo |
 
 ## Códigos
 

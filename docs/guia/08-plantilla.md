@@ -28,6 +28,7 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 
 ## 3. Arquetipo y patrón
 - Arquetipo (A1–A11 o ninguno):
+- Por qué este arquetipo (criterio de desempate aplicado, si lo hubo):
 - Parámetros que lo configuran:
 - Patrón principal (P1–P9):
 - Patrones complementarios:
@@ -57,6 +58,8 @@ Copia esta ficha para cada flujo nuevo. Rellenarla es el entregable de los pasos
 ## 7. Evaluación
 - Nº de casos de prueba:
 - Métrica principal:
+- Verificador de cada criterio (script / modelo calibrado / persona):
+- Repeticiones por caso y regla de paso (todas / alguna):
 - Umbral para pasar a producción:
 
 ## 8. Operación
